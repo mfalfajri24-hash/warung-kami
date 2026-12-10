@@ -3,301 +3,870 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Restorantt Padanggg - Pemesanan Online</title>
+<title>Restoran Padang - Pemesanan Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+    :root {
+        --bg-cream: #FAF7F2;
+        --bg-warm: #F3ECE1;
+        --card-bg: #FFFFFF;
+        --primary-green: #1B4332;
+        --primary-green-light: #2D6A4F;
+        --accent-terracotta: #C85A32;
+        --accent-terracotta-dark: #A64420;
+        --accent-gold: #D4A373;
+        --accent-turmeric: #BC6C25;
+        --text-dark: #1E2421;
+        --text-muted: #66706B;
+        --border-soft: #E8DFD3;
+        --shadow-sm: 0 4px 16px rgba(27, 67, 50, 0.05);
+        --shadow-md: 0 14px 36px rgba(27, 67, 50, 0.10);
+        --radius-lg: 22px;
+        --radius-md: 15px;
+        --radius-sm: 10px;
+    }
+
     * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
-        font-family: 'Segoe UI', Tahoma, sans-serif;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
-        background: linear-gradient(135deg, #fdf6ec 0%, #f5e6d3 100%);
+        background-color: var(--bg-cream);
+        background-image:
+            radial-gradient(rgba(188, 108, 37, 0.09) 1px, transparent 1px),
+            radial-gradient(circle at top right, #F2E7D5 0%, var(--bg-cream) 55%, #EFE5D6 100%);
+        background-size: 24px 24px, 100% 100%;
         min-height: 100vh;
-        padding: 20px;
-        color: #333;
+        padding: 22px 14px 44px;
+        color: var(--text-dark);
     }
 
     .container {
-        max-width: 900px;
+        max-width: 960px;
         margin: 0 auto;
-        background: #fff;
-        border-radius: 16px;
-        box-shadow: 0 10px 40px rgba(139, 69, 19, 0.15);
+        background: var(--card-bg);
+        border-radius: 26px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border-soft);
         overflow: hidden;
     }
 
+    /* ================= HEADER ================= */
     header {
-        background: linear-gradient(135deg, #8b4513, #d2691e);
+        background: linear-gradient(135deg, var(--primary-green) 0%, #224E3B 58%, var(--primary-green-light) 100%);
         color: #fff;
-        padding: 24px;
+        padding: 32px 24px 28px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+        border-bottom: 3px solid var(--accent-gold);
+    }
+
+    header::before {
+        content: "";
+        position: absolute;
+        top: -45px;
+        right: -45px;
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        background: rgba(212, 163, 115, 0.16);
+        pointer-events: none;
+    }
+
+    header::after {
+        content: "";
+        position: absolute;
+        bottom: -55px;
+        left: -35px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: rgba(200, 90, 50, 0.18);
+        pointer-events: none;
+    }
+
+    .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(212, 163, 115, 0.45);
+        padding: 5px 15px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        color: #FCE9C5;
+    }
+
+    header h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 2.45rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+    }
+
+    header p.header-subtitle {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.92);
+        font-weight: 500;
+    }
+
+    .supported-by {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 4px 14px;
+        border-radius: 999px;
+        background: rgba(27, 67, 50, 0.45);
+        border: 1px solid rgba(212, 163, 115, 0.38);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        color: #F7DFB5;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+        background: radial-gradient(circle at top right, #F2E8D8 0%, var(--bg-cream) 55%, #EFE6D8 100%);
+        min-height: 100vh;
+        padding: 20px 14px 40px;
+        color: var(--text-dark);
+    }
+
+    .container {
+        max-width: 960px;
+        margin: 0 auto;
+        background: var(--card-bg);
+        border-radius: 24px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid rgba(230, 221, 208, 0.8);
+        overflow: hidden;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+        background: linear-gradient(135deg, var(--primary-green) 0%, #24553F 60%, var(--primary-green-light) 100%);
+        color: #fff;
+        padding: 28px 24px;
+        position: relative;
+        overflow: hidden;
         text-align: center;
     }
 
-    header h1 { font-size: 3rem; margin-bottom: 4px; }
-    header p { font-size: 1.3rem; opacity: 0.9; }
+    header::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: rgba(217, 155, 38, 0.14);
+        pointer-events: none;
+    }
 
-    #identitas-section { padding: 30px; }
-    #identitas-section h2 { color: #8b4513; margin-bottom: 16px; font-size: 1.2rem; }
+    header::after {
+        content: "";
+        position: absolute;
+        bottom: -50px;
+        left: -30px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(200, 90, 50, 0.18);
+        pointer-events: none;
+    }
 
-    .form-group { margin-bottom: 14px; }
+    .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        color: #FCE9C5;
+    }
+
+    header h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 2.35rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+    }
+
+    header p {
+        font-size: 0.98rem;
+        color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* ================= IDENTITAS PELANGGAN ================= */
+    #identitas-section {
+        padding: 36px 28px;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .welcome-card-title {
+        font-family: 'Playfair Display', serif;
+        color: var(--primary-green);
+        font-size: 1.55rem;
+        margin-bottom: 6px;
+        text-align: center;
+    }
+
+    .welcome-card-sub {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    .promo-banner-login {
+        background: linear-gradient(135deg, #FFF7E8, #FDEBD0);
+        border: 1px dashed var(--accent-gold);
+        border-radius: var(--radius-md);
+        padding: 12px 16px;
+        margin-bottom: 22px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.88rem;
+        color: #7A4F08;
+    }
+
+    .form-group { margin-bottom: 16px; }
 
     .form-group label {
         display: block;
-        margin-bottom: 6px;
-        font-weight: 600;
-        font-size: 0.9rem;
-        color: #5a3a1a;
+        margin-bottom: 7px;
+        font-weight: 700;
+        font-size: 0.88rem;
+        color: var(--primary-green);
     }
 
     .form-group input,
     .form-group select {
         width: 100%;
-        padding: 10px 14px;
-        border: 2px solid #e0d0c0;
-        border-radius: 8px;
-        font-size: 1rem;
-        transition: border-color 0.2s;
+        padding: 12px 15px;
+        border: 2px solid var(--border-soft);
+        border-radius: var(--radius-sm);
+        font-size: 0.98rem;
+        background: #FFFDF9;
+        color: var(--text-dark);
+        transition: all 0.2s;
     }
 
     .form-group input:focus,
     .form-group select:focus {
         outline: none;
-        border-color: #d2691e;
+        border-color: var(--primary-green-light);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.1);
     }
 
+    /* ================= BUTTONS ================= */
     .btn {
-        background: #d2691e;
+        background: var(--accent-terracotta);
         color: #fff;
         border: none;
-        padding: 12px 24px;
-        border-radius: 8px;
-        -size: 1rem;
-        font-weight: 600;
+        padding: 13px 22px;
+        border-radius: var(--radius-sm);
+        font-size: 0.96rem;
+        font-weight: 700;
         cursor: pointer;
-        transition: background 0.2s, transform 0.1s;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
     }
 
-    .btn:hover { background: #b3551a; }
+    .btn:hover {
+        background: var(--accent-terracotta-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(200, 90, 50, 0.25);
+    }
+
     .btn:active { transform: scale(0.98); }
     .btn-block { width: 100%; }
 
-    .btn-secondary { background: #6c757d; }
-    .btn-secondary:hover { background: #5a6268; }
+    .btn-primary-green {
+        background: var(--primary-green);
+    }
+    .btn-primary-green:hover {
+        background: var(--primary-green-light);
+        box-shadow: 0 6px 16px rgba(27, 67, 50, 0.25);
+    }
 
-    .btn-danger { background: #dc3545; }
-    .btn-danger:hover { background: #b02a37; }
+    .btn-secondary { background: #5C6762; }
+    .btn-secondary:hover { background: #46504B; }
 
-    .btn-success { background: #28a745; }
-    .btn-success:hover { background: #1e7e34; }
+    .btn-danger { background: #D63B3B; }
+    .btn-danger:hover { background: #B52B2B; }
 
-    .btn-small { padding: 6px 12px; font-size: 0.85rem; }
+    .btn-success { background: var(--primary-green-light); }
+    .btn-success:hover { background: var(--primary-green); }
 
+    .btn-small { padding: 8px 14px; font-size: 0.84rem; }
+
+    /* ================= APP BAR & NAVIGATION ================= */
     #app-section { display: none; }
 
     .user-info {
-        background: #fff8f0;
-        padding: 16px 24px;
-        border-bottom: 1px solid #f0e0d0;
-        font-size: 0.95rem;
-        color: #5a3a1a;
+        background: var(--bg-warm);
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--border-soft);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
-    .user-info strong { color: #8b4513; }
+    .user-pills {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .pill {
+        background: #fff;
+        border: 1px solid var(--border-soft);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.86rem;
+        color: var(--text-dark);
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .pill strong { color: var(--primary-green); }
+
+    .cart-pill {
+        background: var(--primary-green);
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+    }
+
+    .cart-pill:hover {
+        background: var(--accent-terracotta);
+    }
+
+    .cart-badge-count {
+        background: var(--accent-gold);
+        color: #1E2421;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 800;
+    }
 
     .main-menu {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 10px;
-        padding: 20px;
-        background: #faf5ef;
-        border-bottom: 1px solid #f0e0d0;
+        display: flex;
+        gap: 8px;
+        padding: 14px 20px;
+        background: #fff;
+        border-bottom: 1px solid var(--border-soft);
+        overflow-x: auto;
+        scrollbar-width: none;
     }
 
+    .main-menu::-webkit-scrollbar { display: none; }
+
     .main-menu button {
-        background: #fff;
-        border: 2px solid #e0d0c0;
-        color: #5a3a1a;
-        padding: 12px;
-        border-radius: 10px;
-        font-size: 0.9rem;
-        font-weight: 600;
+        background: var(--bg-cream);
+        border: 1.5px solid var(--border-soft);
+        color: var(--text-dark);
+        padding: 10px 15px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
         cursor: pointer;
         transition: all 0.2s;
-        text-align: left;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 
     .main-menu button:hover {
-        background: #d2691e;
+        border-color: var(--primary-green-light);
+        color: var(--primary-green);
+    }
+
+    .main-menu button.active-nav {
+        background: var(--primary-green);
         color: #fff;
-        border-color: #d2691e;
+        border-color: var(--primary-green);
+        box-shadow: 0 4px 12px rgba(27, 67, 50, 0.2);
     }
 
     .main-menu button.keluar {
-        border-color: #dc3545;
-        color: #dc3545;
+        border-color: #F3C6C6;
+        background: #FFF5F5;
+        color: #C93030;
+        margin-left: auto;
     }
 
     .main-menu button.keluar:hover {
-        background: #dc3545;
+        background: #D63B3B;
+        color: #fff;
+        border-color: #D63B3B;
+    }
+
+    /* ================= CONTENT AREA ================= */
+    .content { padding: 24px; }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--bg-warm);
+    }
+
+    .section-header h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--primary-green);
+        font-size: 1.5rem;
+        margin: 0;
+        border: none;
+        padding: 0;
+    }
+
+    .section-sub {
+        font-size: 0.86rem;
+        color: var(--text-muted);
+    }
+
+    /* ================= CAROUSEL MENU SLIDER ================= */
+    .carousel-wrapper {
+        position: relative;
+        margin: 8px 0 16px;
+    }
+
+    .carousel-track {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        padding: 8px 4px 18px;
+        scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .menu-slide-card {
+        flex: 0 0 285px;
+        scroll-snap-align: center;
+        background: #fff;
+        border-radius: var(--radius-lg);
+        border: 1.5px solid var(--border-soft);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .menu-slide-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--accent-terracotta);
+    }
+
+    .menu-card-visual {
+        position: relative;
+        height: 175px;
+        background: linear-gradient(145deg, #FDF6EA, #F3E5CF);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+        overflow: hidden;
+    }
+
+    .menu-card-visual svg {
+        width: 145px;
+        height: 145px;
+        filter: drop-shadow(0 8px 14px rgba(45, 30, 15, 0.16));
+        transition: transform 0.3s ease;
+    }
+
+    .menu-slide-card:hover .menu-card-visual svg {
+        transform: scale(1.06) rotate(-2deg);
+    }
+
+    .menu-num-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(27, 67, 50, 0.9);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+    }
+
+    .menu-cat-badge {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--accent-terracotta-dark);
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(200, 90, 50, 0.2);
+    }
+
+    .menu-card-body {
+        padding: 16px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .menu-card-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.18rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 6px;
+    }
+
+    .menu-card-desc {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        line-height: 1.45;
+        margin-bottom: 14px;
+        flex: 1;
+    }
+
+    .menu-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border-soft);
+    }
+
+    .menu-card-price {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--primary-green);
+    }
+
+    .carousel-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 4px;
+    }
+
+    .carousel-nav-btns {
+        display: flex;
+        gap: 8px;
+    }
+
+    .carousel-arrow {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border-soft);
+        background: #fff;
+        color: var(--primary-green);
+        font-size: 1.1rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .carousel-arrow:hover {
+        background: var(--primary-green);
+        color: #fff;
+        border-color: var(--primary-green);
+    }
+
+    .carousel-dots {
+        display: flex;
+        align-items: center;
+    .saved-name-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #F4EFE6;
+        border: 1px solid var(--accent-gold);
+        color: var(--primary-green);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .saved-name-chip:hover {
+        background: var(--primary-green);
+        color: #fff;
+        border-color: var(--primary-green);
+    }
+
+    .menu-slide-card {
+        flex: 0 0 285px;
+        scroll-snap-align: center;
+        background: #fff;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-soft);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .menu-slide-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--accent-gold);
+    }
+
+    .menu-card-visual {
+        position: relative;
+        height: 182px;
+        background: linear-gradient(155deg, #FDF8F0 0%, #F4E7D3 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border-soft);
+    }
+    .menu-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border-soft);
+    }
+
+    .menu-card-price-label {
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+    }
+
+    .menu-card-price {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.18rem;
+        font-weight: 800;
+        color: var(--accent-turmeric);
+    }
+
+    .discount-row td {
+        background: #ECFDF3;
+        color: #15693B;
+        font-weight: 700;
+    }
+
+    .total-row td {
+        font-weight: 800;
+        font-size: 1.02rem;
+        color: var(--primary-green);
+        background: #F2EBE0;
+    }
+
+    /* Stepper Control untuk Kelola Keranjang */
+    .stepper-group {
+        display: inline-flex;
+        align-items: center;
+        background: var(--bg-cream);
+        border: 1.5px solid var(--border-soft);
+        border-radius: 999px;
+        padding: 3px;
+        gap: 4px;
+    }
+
+    .stepper-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: none;
+        background: #fff;
+        color: var(--primary-green);
+        font-weight: 800;
+        font-size: 1rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+        transition: all 0.15s;
+    }
+
+    .stepper-btn:hover {
+        background: var(--primary-green);
         color: #fff;
     }
 
-    .content { padding: 24px; }
-
-    .content h2 {
-        color: #8b4513;
-        margin-bottom: 16px;
-        font-size: 1.3rem;
-        border-bottom: 2px solid #f0e0d0;
-        padding-bottom: 8px;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 16px;
-        font-size: 0.9rem;
-    }
-
-    thead { background: #8b4513; color: #fff; }
-
-    th, td {
-        padding: 10px 12px;
-        text-align: left;
-        border-bottom: 1px solid #f0e0d0;
-    }
-
-    th.num, td.num { text-align: right; }
-    th.center, td.center { text-align: center; }
-
-    tbody tr:hover { background: #fdf6ec; }
-
-    .total-row {
-        font-weight: 700;
-        font-size: 1rem;
-        color: #8b4513;
-        background: #fff8f0;
+    .stepper-val {
+        min-width: 32px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 0.92rem;
+        color: var(--text-dark);
     }
 
     .empty-msg {
         text-align: center;
-        padding: 40px 20px;
-        color: #999;
-        font-style: italic;
+        padding: 46px 20px;
+        color: var(--text-muted);
+        background: var(--bg-cream);
+        border-radius: var(--radius-md);
+        border: 1.5px dashed var(--border-soft);
     }
 
-    .qty-input {
-        width: 70px;
-        padding: 6px 8px;
-        border: 2px solid #e0d0c0;
-        border-radius: 6px;
-        text-align: center;
-        font-size: 0.9rem;
+    .empty-msg .empty-icon {
+        font-size: 2.5rem;
+        display: block;
+        margin-bottom: 8px;
     }
 
-    .qty-input:focus { outline: none; border-color: #d2691e; }
-
-    #notif {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        padding: 14px 20px;
-        border-radius: 10px;
-        color: #fff;
-        font-weight: 600;
-        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-        transform: translateX(400px);
-        transition: transform 0.3s ease;
-        z-index: 1000;
-        max-width: 350px;
-    }
-
-    #notif.show { transform: translateX(0); }
-    #notif.success { background: #28a745; }
-    #notif.error { background: #dc3545; }
-    #notif.info { background: #17a2b8; }
-
+    /* ================= DISKON BOX ================= */
     .diskon-box {
-        background: #fff3cd;
-        border-left: 4px solid #ffc107;
-        padding: 12px 16px;
-        border-radius: 8px;
-        margin: 12px 0;
-        color: #856404;
+        background: linear-gradient(135deg, #ECFDF3, #DCFCE7);
+        border: 1.5px solid #86EFAC;
+        padding: 13px 16px;
+        border-radius: var(--radius-md);
+        margin: 14px 0;
+        color: #14532D;
         font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
     }
 
+    .diskon-hint-box {
+        background: #FFF9EB;
+        border: 1.5px dashed #F3C669;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        margin: 14px 0;
+        color: #7C510A;
+        font-size: 0.88rem;
+    }
+
+    /* ================= STRUK & CHECKOUT ================= */
     .struk {
-        background: #f8f9fa;
-        border: 2px dashed #d2691e;
-        border-radius: 12px;
-        padding: 20px;
-        margin-top: 16px;
+        background: #FFFDF9;
+        border: 2px dashed var(--accent-terracotta);
+        border-radius: var(--radius-lg);
+        padding: 22px;
+        margin-top: 12px;
         font-family: 'Courier New', monospace;
     }
 
     .struk h3 {
         text-align: center;
-        color: #8b4513;
-        margin-bottom: 12px;
-        font-size: 1.1rem;
+        color: var(--primary-green);
+        margin-bottom: 14px;
+        font-size: 1.15rem;
+        letter-spacing: 1px;
     }
 
     .struk-line {
         display: flex;
         justify-content: space-between;
-        padding: 4px 0;
+        padding: 5px 0;
         font-size: 0.9rem;
+        gap: 12px;
+    }
+
+    .struk-line.discount-text {
+        color: #15803D;
+        font-weight: 700;
     }
 
     .struk-line.bold {
         font-weight: 700;
-        border-top: 1px dashed #999;
+        border-top: 1px dashed #B8AEA0;
         margin-top: 8px;
         padding-top: 8px;
     }
 
     .struk-line.highlight {
-        color: #8b4513;
-        font-size: 1rem;
+        color: var(--primary-green);
+        font-size: 1.05rem;
     }
 
-    .riwayat-card {
-        background: #faf5ef;
-        border-left: 4px solid #d2691e;
-        border-radius: 8px;
-        padding: 16px 20px;
-        margin-bottom: 16px;
+    /* ================= METODE PEMBAYARAN ================= */
+    .pembayaran-section {
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1.5px dashed var(--border-soft);
     }
 
-    .riwayat-card h3 {
-        color: #8b4513;
-        font-size: 1rem;
-        margin-bottom: 8px;
-    }
-
-    .riwayat-card .detail {
-        font-size: 0.88rem;
-        color: #666;
-        line-height: 1.6;
-    }
-
-    .riwayat-card .detail strong { color: #5a3a1a; }
-
-    /* ====== METODE PEMBAYARAN ====== */
     .metode-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        margin: 16px 0;
+        gap: 14px;
+        margin: 14px 0;
     }
 
     .metode-card {
-        border: 2px solid #e0d0c0;
-        border-radius: 12px;
-        padding: 16px;
+        border: 2px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        padding: 18px 14px;
         text-align: center;
         cursor: pointer;
         transition: all 0.2s;
@@ -305,15 +874,15 @@
     }
 
     .metode-card:hover {
-        border-color: #d2691e;
+        border-color: var(--accent-terracotta);
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(210, 105, 30, 0.15);
+        box-shadow: var(--shadow-sm);
     }
 
     .metode-card.active {
-        border-color: #d2691e;
-        background: #fff8f0;
-        box-shadow: 0 4px 12px rgba(210, 105, 30, 0.25);
+        border-color: var(--primary-green);
+        background: #F2F8F5;
+        box-shadow: 0 6px 18px rgba(27, 67, 50, 0.14);
     }
 
     .metode-card .icon {
@@ -323,95 +892,297 @@
     }
 
     .metode-card .label {
-        font-weight: 700;
-        color: #5a3a1a;
-        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--primary-green);
+        font-size: 1rem;
     }
 
     .metode-card .sub {
-        font-size: 0.78rem;
-        color: #999;
-        margin-top: 2px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 3px;
     }
 
     /* QRIS */
     .qris-box {
         background: #fff;
-        border: 2px solid #e0d0c0;
-        border-radius: 12px;
-        padding: 20px;
+        border: 2px solid var(--border-soft);
+        border-radius: var(--radius-lg);
+        padding: 0;
         text-align: center;
         margin: 16px 0;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
     }
 
-    .qris-box .qris-label {
-        font-weight: 700;
-        color: #8b4513;
-        font-size: 1.1rem;
-        margin-bottom: 4px;
+    .qris-header-bar {
+        background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
+        color: #fff;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
     }
 
-    .qris-box .qris-sub {
-        font-size: 0.82rem;
-        color: #666;
-        margin-bottom: 16px;
+    .qris-badge-title {
+        font-weight: 800;
+        font-size: 0.95rem;
+        letter-spacing: 0.4px;
+    }
+
+    .qris-badge-sub {
+        font-size: 0.72rem;
+        background: rgba(255, 255, 255, 0.18);
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-weight: 600;
+    }
+
+    .qris-body {
+        padding: 20px 18px 22px;
+        background: var(--bg-cream);
+    }
+
+    .qris-merchant {
+        font-weight: 800;
+        color: var(--text-dark);
+        font-size: 1rem;
+        letter-spacing: 0.3px;
+    }
+
+    .qris-nmid {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+        margin-bottom: 14px;
+        font-family: 'Courier New', monospace;
     }
 
     .qr-frame {
         display: inline-block;
-        padding: 16px;
+        padding: 14px;
         background: #fff;
-        border: 3px solid #8b4513;
-        border-radius: 12px;
-        margin-bottom: 12px;
+        border: 3px solid var(--primary-green);
+        border-radius: var(--radius-md);
+        margin-bottom: 14px;
+        box-shadow: var(--shadow-sm);
     }
 
-    .qr-frame canvas {
-        display: block;
+    .qr-frame canvas { display: block; }
+
+    .qris-amount-box {
+        background: #fff;
+        border: 1.5px solid var(--border-soft);
+        border-radius: var(--radius-md);
+        padding: 10px 16px;
+        max-width: 290px;
+        margin: 0 auto 14px;
+    }
+
+    .qris-amount-label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
 
     .qris-amount {
-        font-size: 1.4rem;
+        font-size: 1.5rem;
         font-weight: 800;
-        color: #8b4513;
-        margin: 8px 0;
+        color: var(--accent-terracotta);
+        margin: 2px 0;
     }
 
-    .qris-note {
-        font-size: 0.8rem;
-        color: #999;
-        font-style: italic;
+    .qris-steps {
+        background: #fff;
+        border: 1px dashed var(--border-soft);
+        border-radius: var(--radius-md);
+        padding: 12px 14px;
+        text-align: left;
+        font-size: 0.83rem;
+        color: var(--text-dark);
+        line-height: 1.6;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    .qris-steps strong {
+        color: var(--primary-green);
+    }
+
+    .qris-confirm-note {
+        text-align: center;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 8px;
     }
 
     .pembayaran-section {
-        margin-top: 16px;
-        padding-top: 16px;
-        border-top: 1px dashed #e0d0c0;
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1.5px dashed var(--border-soft);
     }
+
+    .aksi-group {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+    }
+
+    .aksi-group.center {
+        justify-content: center;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+        font-size: 0.9rem;
+    }
+
+    thead {
+        background: var(--primary-green);
+        color: #fff;
+    }
+
+    th, td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-soft);
+    }
+
+    th.num, td.num { text-align: right; }
+    th.center, td.center { text-align: center; }
+
+    tbody tr:hover {
+        background: #FAF6F0;
+    }
+
+    .summary-row td {
+        font-weight: 700;
+        background: #FFFDF9;
+    }
+
+    .carousel-counter {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--primary-green);
+        background: var(--bg-warm);
+        padding: 5px 12px;
+        border-radius: 999px;
+    }
+
+    .carousel-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: none;
+        background: #D5C8B8;
+        cursor: pointer;
+        padding: 0;
+        margin: 0 4px;
+        transition: all 0.2s;
+    }
+
+    .carousel-dot.active {
+        width: 22px;
+        border-radius: 999px;
+        background: var(--accent-terracotta);
+    }
+
+    .riwayat-card {
+        background: #FAF6F0;
+        border-left: 4px solid var(--primary-green);
+        border-radius: var(--radius-md);
+        padding: 16px 20px;
+        margin-bottom: 14px;
+    }
+
+    .riwayat-card h3 {
+        color: var(--primary-green);
+        font-size: 1rem;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .riwayat-card .detail {
+        font-size: 0.88rem;
+        color: var(--text-dark);
+        line-height: 1.65;
+    }
+
+    #notif {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 14px 20px;
+        border-radius: var(--radius-sm);
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        transform: translateX(440px);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+        max-width: 350px;
+    }
+
+    #notif.show { transform: translateX(0); }
+    #notif.success { background: var(--primary-green-light); }
+    #notif.error { background: #D63B3B; }
+    #notif.info { background: var(--accent-terracotta); }
 
     @media (max-width: 600px) {
-        body { padding: 10px; }
-        header h1 { font-size: 1.2rem; }
-        .main-menu { grid-template-columns: 1fr 1fr; }
-        table { font-size: 0.82rem; }
-        th, td { padding: 8px 6px; }
+        header h1 { font-size: 1.8rem; }
+        .menu-slide-card { flex: 0 0 260px; }
         .metode-grid { grid-template-columns: 1fr; }
+        th, td { padding: 10px 8px; font-size: 0.84rem; }
     }
 
-    .hidden { display: none; }
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; border: none; border-radius: 0; }
+        header, .user-info, .main-menu, #notif, .no-print { display: none !important; }
+        .content { padding: 0; }
+    }
 </style>
 </head>
 <body>
 
 <div class="container">
     <header>
+        <div class="brand-badge">🌿 Sajian Autentik Minangkabau</div>
         <h1>🍛 Restoran Padang</h1>
-        <p>Sistem Pemesanan Online</p>
+        <p class="header-subtitle">Sistem Pemesanan Online</p>
+        <div class="supported-by">supported by: ppk alif laam miim</div>
     </header>
 
     <!-- Identitas Pelanggan -->
     <section id="identitas-section">
-        <h2>Form Identitas Pelanggan</h2>
+        <h2 class="welcome-card-title">Selamat Datang, Uda & Uni!</h2>
+        <p class="welcome-card-sub">Silakan isi identitas dan nomor meja sebelum memilih hidangan</p>
+
+        <div class="promo-banner-login">
+            <span style="font-size:1.5rem;">🎉</span>
+            <div>
+                <strong>Promo Spesial Hari Ini!</strong><br>
+                Dapatkan otomatis <strong>Diskon 10%</strong> untuk total belanja minimal <strong>Rp 50.000</strong>.
+            </div>
+        </div>
+
+        <div id="saved-name-container"></div>
+
         <div class="form-group">
             <label for="input-nama">Nama Pelanggan</label>
             <input type="text" id="input-nama" placeholder="Masukkan nama Anda">
@@ -420,23 +1191,28 @@
             <label for="input-meja">Nomor Meja</label>
             <input type="text" id="input-meja" placeholder="Contoh: 5">
         </div>
-        <button class="btn btn-block" onclick="mulaiAplikasi()">Mulai Pemesanan →</button>
+        <button class="btn btn-primary-green btn-block" onclick="mulaiAplikasi()">Mulai Pemesanan →</button>
     </section>
 
     <!-- Aplikasi Utama -->
     <section id="app-section">
         <div class="user-info">
-            👤 <strong id="info-nama">-</strong> &nbsp;|&nbsp; 🪑 Meja <strong id="info-meja">-</strong>
+            <div class="user-pills">
+                <span class="pill">👤 <strong id="info-nama">-</strong></span>
+                <span class="pill">🪑 Meja <strong id="info-meja">-</strong></span>
+            </div>
+            <button class="cart-pill" onclick="tampilkanKeranjang()">
+                🛒 Keranjang <span class="cart-badge-count" id="badge-keranjang">0</span>
+            </button>
         </div>
 
         <nav class="main-menu">
-            <button onclick="tampilkanMenu()">1. Tampilkan Menu</button>
-            <button onclick="tampilkanTambahPesanan()">2. Tambah Pesanan</button>
-            <button onclick="tampilkanKeranjang()">3. Lihat Keranjang</button>
-            <button onclick="tampilkanUbahJumlah()">4. Ubah Jumlah Pesanan</button>
-            <button onclick="tampilkanHapusItem()">5. Hapus Menu dari Keranjang</button>
-            <button onclick="tampilkanCheckout()">6. Checkout & Bayar</button>
-            <button onclick="tampilkanRiwayat()">7. Lihat Riwayat Pesanan</button>
+            <button id="nav-menu" onclick="tampilkanMenu()">1. Tampilkan Menu</button>
+            <button id="nav-tambah" onclick="tampilkanTambahPesanan()">2. Tambah Pesanan</button>
+            <button id="nav-keranjang" onclick="tampilkanKeranjang()">3. Lihat Keranjang</button>
+            <button id="nav-kelola" onclick="tampilkanKelolaKeranjang()">4. Ubah & Hapus Pesanan</button>
+            <button id="nav-checkout" onclick="tampilkanCheckout()">5. Checkout & Bayar</button>
+            <button id="nav-riwayat" onclick="tampilkanRiwayat()">6. Lihat Riwayat Pesanan</button>
             <button class="keluar" onclick="keluar()">0. Keluar</button>
         </nav>
 
@@ -448,44 +1224,250 @@
 
 <script>
 /* =====================================================
+   ILUSTRASI SVG CUSTOM UNTUK SETIAP MENU
+   ===================================================== */
+const ilustrasiMenu = {
+    1: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="64" ry="18" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="66" ry="22" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <path d="M24 114 Q80 96 136 114 Q118 134 42 134 Z" fill="#2D6A4F"/>
+        <ellipse cx="56" cy="105" rx="28" ry="18" fill="#FFFDF9" stroke="#EFE8DC" stroke-width="2"/>
+        <path d="M74 96 C74 82, 118 82, 118 98 C122 112, 74 114, 74 96 Z" fill="#6E2C14"/>
+        <path d="M80 93 Q96 86 110 95" stroke="#9C4221" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <circle cx="92" cy="104" r="4" fill="#C85A32"/>
+        <circle cx="105" cy="102" r="3.5" fill="#D99B26"/>
+        <path d="M48 87 Q56 76 62 87 Q54 91 48 87 Z" fill="#40916C"/>
+    </svg>`,
+    2: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="64" ry="18" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="66" ry="22" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <ellipse cx="56" cy="106" rx="28" ry="18" fill="#FFFDF9" stroke="#EFE8DC" stroke-width="2"/>
+        <path d="M76 104 C74 88, 114 84, 118 100 C120 112, 82 115, 76 104 Z" fill="#F6E6D0" stroke="#DFC4A2" stroke-width="2"/>
+        <rect x="112" y="96" width="18" height="7" rx="3.5" transform="rotate(-15 112 96)" fill="#EFE6D8"/>
+        <circle cx="78" cy="116" r="10" fill="#D63B3B"/>
+        <circle cx="82" cy="114" r="3" fill="#FCA5A5"/>
+        <ellipse cx="46" cy="116" rx="11" ry="6" fill="#52B788"/>
+    </svg>`,
+    3: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="64" ry="18" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="66" ry="22" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <ellipse cx="54" cy="106" rx="26" ry="17" fill="#FFFDF9" stroke="#EFE8DC" stroke-width="2"/>
+        <path d="M72 103 Q98 83 126 102 Q102 120 72 103 Z" fill="#E09F3E" stroke="#B8771E" stroke-width="2"/>
+        <path d="M124 102 L136 93 L134 111 Z" fill="#C98628"/>
+        <path d="M82 99 Q100 92 116 101" stroke="#C83E2B" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="95" cy="106" r="4" fill="#D63B3B"/>
+        <circle cx="107" cy="105" r="3" fill="#40916C"/>
+    </svg>`,
+    4: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="64" ry="18" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="66" ry="22" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <ellipse cx="54" cy="106" rx="26" ry="17" fill="#FFFDF9" stroke="#EFE8DC" stroke-width="2"/>
+        <rect x="74" y="88" width="44" height="16" rx="6" transform="rotate(-8 74 88)" fill="#5C2314"/>
+        <rect x="78" y="100" width="46" height="15" rx="6" transform="rotate(6 78 100)" fill="#7A2E1B"/>
+        <path d="M76 94 Q98 86 118 96 Q104 108 78 103 Z" fill="#D63B3B" opacity="0.92"/>
+        <circle cx="92" cy="94" r="3" fill="#FBBF24"/>
+        <circle cx="106" cy="99" r="2.5" fill="#FBBF24"/>
+    </svg>`,
+    5: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="64" ry="18" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="66" ry="22" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <path d="M30 108 Q80 84 130 108 Q80 130 30 108 Z" fill="#2D6A4F" stroke="#1B4332" stroke-width="2"/>
+        <path d="M44 106 Q80 92 116 106" stroke="#52B788" stroke-width="2.5" fill="none"/>
+        <path d="M52 98 L56 116 M106 98 L102 116" stroke="#D99B26" stroke-width="3" stroke-linecap="round"/>
+        <path d="M62 76 Q58 66 64 58 M80 72 Q76 62 82 54 M98 76 Q94 66 100 58" stroke="#B8AEA0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </svg>`,
+    6: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="60" ry="16" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="62" ry="20" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <ellipse cx="64" cy="108" rx="24" ry="13" fill="#D98A2B" stroke="#B06817" stroke-width="2"/>
+        <ellipse cx="98" cy="109" rx="24" ry="13" fill="#E39A3B" stroke="#B06817" stroke-width="2"/>
+        <ellipse cx="81" cy="95" rx="25" ry="14" fill="#ECA748" stroke="#B8701B" stroke-width="2"/>
+        <circle cx="74" cy="93" r="2" fill="#40916C"/>
+        <circle cx="88" cy="96" r="2" fill="#40916C"/>
+        <circle cx="81" cy="90" r="1.8" fill="#9C4221"/>
+    </svg>`,
+    7: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="130" rx="54" ry="14" fill="#D5C8B8"/>
+        <path d="M34 94 H126 L116 124 Q80 134 44 124 Z" fill="#FFFFFF" stroke="#D8CFC2" stroke-width="3"/>
+        <ellipse cx="80" cy="94" rx="46" ry="13" fill="#E9C46A"/>
+        <path d="M46 93 Q62 80 78 92 Q96 79 114 93 Q96 103 46 93 Z" fill="#2D6A4F"/>
+        <path d="M56 89 Q72 82 86 90" stroke="#52B788" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <circle cx="96" cy="90" r="3.5" fill="#D63B3B"/>
+    </svg>`,
+    8: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="136" rx="34" ry="9" fill="#D5C8B8"/>
+        <path d="M54 46 H106 L100 132 H60 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+        <path d="M56 64 H104 L99 130 H61 Z" fill="#C96A1B"/>
+        <rect x="65" y="70" width="13" height="13" rx="3" fill="#FFF" opacity="0.65"/>
+        <rect x="83" y="76" width="12" height="12" rx="3" fill="#FFF" opacity="0.65"/>
+        <rect x="72" y="90" width="13" height="13" rx="3" fill="#FFF" opacity="0.5"/>
+        <path d="M90 30 L78 115" stroke="#2D6A4F" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="104" cy="48" r="12" fill="#84CC16" stroke="#4D7C0F" stroke-width="2"/>
+    </svg>`,
+    9: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="136" rx="38" ry="10" fill="#D5C8B8"/>
+        <path d="M104 68 H116 A12 16 0 0 1 116 102 H102" fill="none" stroke="#CBD5E1" stroke-width="5"/>
+        <path d="M54 54 H106 L101 130 H59 Z" fill="#FFFDF9" stroke="#CBD5E1" stroke-width="3"/>
+        <path d="M57 78 H103 L100 128 H60 Z" fill="#D98A2B"/>
+        <path d="M55 60 Q80 52 105 60 L103 80 H57 Z" fill="#FEF3C7"/>
+        <path d="M68 42 Q64 32 70 24 M86 40 Q82 30 88 22" stroke="#B8AEA0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </svg>`,
+    10: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="136" rx="34" ry="9" fill="#D5C8B8"/>
+        <path d="M54 48 H106 L100 132 H60 Z" fill="#FFFDF9" stroke="#CBD5E1" stroke-width="3"/>
+        <path d="M56 66 H104 L99 130 H61 Z" fill="#F59E0B"/>
+        <circle cx="74" cy="96" r="11" fill="#FDE68A" opacity="0.6"/>
+        <circle cx="104" cy="50" r="14" fill="#FB923C" stroke="#EA580C" stroke-width="2.5"/>
+        <path d="M104 38 V62 M92 50 H116" stroke="#FEF3C7" stroke-width="2"/>
+        <path d="M88 32 L76 114" stroke="#C85A32" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>`
+};
+
+/* =====================================================
    DATA GLOBAL
    ===================================================== */
 const menu = {
-    1:  { nama: "Nasi Rendang Nampol",    harga: 25000 },
-    2:  { nama: "Nasi Ayam Pop",          harga: 22000 },
-    3:  { nama: "Nasi Patin Sambel",      harga: 20000 },
-    4:  { nama: "Nasi Dendeng Balado",    harga: 28000 },
-    5:  { nama: "Nasi Bakar Ayam",        harga: 23000 },
-    6:  { nama: "Perkedel",               harga: 5000  },
-    7:  { nama: "Sayur Daun Singkong",    harga: 8000  },
-    8:  { nama: "Es Teh Manis",           harga: 6000  },
-    9:  { nama: "Teh Talua",              harga: 12000 },
-    10: { nama: "Es Jeruk Hangat",        harga: 8000  },
+    1:  { nama: "Nasi Rendang Nampol",    harga: 25000, kategori: "Makanan Utama", deskripsi: "Nasi hangat dengan rendang daging sapi empuk berbumbu rempah Minang pekat." },
+    2:  { nama: "Nasi Ayam Pop",          harga: 22000, kategori: "Makanan Utama", deskripsi: "Ayam kampung rebus air kelapa yang gurih lembut dengan sambal tomat khas." },
+    3:  { nama: "Nasi Patin Sambel",      harga: 20000, kategori: "Makanan Utama", deskripsi: "Ikan patin segar goreng garing disiram sambal lado merah pedas nikmat." },
+    4:  { nama: "Nasi Dendeng Balado",    harga: 28000, kategori: "Makanan Utama", deskripsi: "Irisan daging sapi tipis renyah berpadu cabai merah tumbuk segar." },
+    5:  { nama: "Nasi Bakar Ayam",        harga: 23000, kategori: "Makanan Utama", deskripsi: "Nasi berbumbu kemangi dan suwiran ayam dibungkus daun pisang bakar harum." },
+    6:  { nama: "Perkedel",               harga: 5000,  kategori: "Lauk Tambahan", deskripsi: "Perkedel kentang lembut di dalam dan renyah keemasan di bagian luar." },
+    7:  { nama: "Sayur Daun Singkong",    harga: 8000,  kategori: "Sayuran",       deskripsi: "Daun singkong muda rebus dengan kuah gulai santan gurih beraroma rempah." },
+    8:  { nama: "Es Teh Manis",           harga: 6000,  kategori: "Minuman",       deskripsi: "Teh melati seduh segar dengan es batu kristal yang menyegarkan dahaga." },
+    9:  { nama: "Teh Talua",              harga: 12000, kategori: "Minuman Khas",  deskripsi: "Minuman tradisional Minang dari teh pekat, kuning telur kocok, dan jeruk nipis." },
+    10: { nama: "Es Jeruk Hangat",        harga: 8000,  kategori: "Minuman",       deskripsi: "Perasan jeruk manis segar kaya vitamin C, nikmat disajikan dingin atau hangat." },
 };
 
+const STORAGE_KEY = "warung_kami_riwayat_v2";
+const NAMA_STORAGE_KEY = "warung_kami_nama_pelanggan";
+const MIN_BELANJA_DISKON = 50000;
+const PERSEN_DISKON = 0.10;
+
 let keranjang = [];
-let riwayatPesanan = [];
+let riwayatPesanan = muatRiwayat();
 let namaPelanggan = "";
 let nomorMeja = "";
+let currentSlideIndex = 0;
 
 /* State checkout */
 let metodePembayaran = null;   // "qris" atau "tunai"
-let totalCheckout = 0;
+let totalBelanjaCheckout = 0;
+let diskonCheckout = 0;
+let totalAkhirCheckout = 0;
 
 /* =====================================================
-   UTILITAS
+   UTILITAS, INGAT NAMA & PERHITUNGAN DISKON
    ===================================================== */
+function muatRiwayat() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function simpanKeStorage() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(riwayatPesanan));
+    } catch (e) {
+        // abaikan jika storage penuh atau diblokir
+    }
+}
+
+function hitungRingkasanBelanja() {
+    let subtotal = 0;
+    keranjang.forEach(it => {
+        subtotal += it.harga * it.jumlah;
+    });
+    const diskon = subtotal >= MIN_BELANJA_DISKON
+        ? Math.floor(subtotal * PERSEN_DISKON)
+        : 0;
+    const totalAkhir = subtotal - diskon;
+    return { subtotal, diskon, totalAkhir };
+}
+
+function updateBadgeKeranjang() {
+    const el = document.getElementById("badge-keranjang");
+    if (!el) return;
+    const totalItem = keranjang.reduce((sum, it) => sum + it.jumlah, 0);
+    el.textContent = totalItem;
+}
+
+function setNavAktif(idTombol) {
+    document.querySelectorAll(".main-menu button").forEach(btn => {
+        btn.classList.remove("active-nav");
+    });
+    if (idTombol) {
+        const target = document.getElementById(idTombol);
+        if (target) target.classList.add("active-nav");
+    }
+}
+
 function rupiah(angka) {
-    return "Rp " + angka.toLocaleString("id-ID");
+    return "Rp " + Number(angka || 0).toLocaleString("id-ID");
 }
 
 function notif(pesan, tipe = "info") {
     const el = document.getElementById("notif");
+    if (!el) return;
     el.textContent = pesan;
     el.className = tipe + " show";
     clearTimeout(el._timer);
-    el._timer = setTimeout(() => el.classList.remove("show"), 2500);
+    el._timer = setTimeout(() => el.classList.remove("show"), 2600);
 }
+
+function muatNamaTersimpan() {
+    try {
+        return localStorage.getItem(NAMA_STORAGE_KEY) || "";
+    } catch (e) {
+        return "";
+    }
+}
+
+function simpanNamaPelanggan(nama) {
+    try {
+        localStorage.setItem(NAMA_STORAGE_KEY, nama);
+    } catch (e) {
+        // abaikan jika storage tidak tersedia
+    }
+}
+
+function renderSaranNama() {
+    const container = document.getElementById("saved-name-container");
+    const inputNama = document.getElementById("input-nama");
+    if (!container || !inputNama) return;
+
+    const tersimpan = muatNamaTersimpan();
+    if (tersimpan) {
+        if (!inputNama.value.trim()) {
+            inputNama.value = tersimpan;
+        }
+        container.innerHTML = `
+            <div style="text-align:center;">
+                <button type="button" class="saved-name-chip" onclick="pakaiNamaTersimpan()">
+                    ✨ Lanjutkan sebagai <u>${escHtml(tersimpan)}</u>
+                </button>
+            </div>
+        `;
+    } else {
+        container.innerHTML = "";
+    }
+}
+
+function pakaiNamaTersimpan() {
+    const tersimpan = muatNamaTersimpan();
+    const inputNama = document.getElementById("input-nama");
+    const inputMeja = document.getElementById("input-meja");
+    if (tersimpan && inputNama) {
+        inputNama.value = tersimpan;
+        if (inputMeja) inputMeja.focus();
+    }
+}
+
+window.addEventListener("DOMContentLoaded", renderSaranNama);
 
 function escHtml(str) {
     return String(str)
@@ -495,20 +1477,41 @@ function escHtml(str) {
         .replace(/"/g, "&quot;");
 }
 
+function tambahItemKeKeranjang(idMenu, jumlah, pindahKeKeranjang = false) {
+    if (!menu[idMenu]) { notif("Menu tidak ditemukan!", "error"); return; }
+    if (!jumlah || jumlah <= 0) { notif("Jumlah harus lebih dari 0!", "error"); return; }
+
+    const existing = keranjang.find(it => it.id === idMenu);
+    if (existing) {
+        existing.jumlah += jumlah;
+        notif(`${menu[idMenu].nama} ditambah! Total: ${existing.jumlah} porsi`, "success");
+    } else {
+        keranjang.push({
+            id: idMenu,
+            nama: menu[idMenu].nama,
+            harga: menu[idMenu].harga,
+            jumlah: jumlah
+        });
+        notif(`${menu[idMenu].nama} x${jumlah} masuk ke keranjang.`, "success");
+    }
+    updateBadgeKeranjang();
+    if (pindahKeKeranjang) {
+        tampilkanKeranjang();
+    }
+}
+
 /* =====================================================
-   GENERATOR QR CODE SEDERHANA (pola acak deterministic)
+   GENERATOR QR CODE SEDERHANA
    ===================================================== */
 function gambarQRCode(canvas, seedText) {
     const ctx = canvas.getContext("2d");
     const size = canvas.width;
-    const cells = 25;              // 25x25 modul
+    const cells = 25;
     const cellSize = size / cells;
 
-    // background
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, size, size);
 
-    // seed sederhana dari string
     let seed = 0;
     for (let i = 0; i < seedText.length; i++) {
         seed = (seed * 31 + seedText.charCodeAt(i)) >>> 0;
@@ -518,11 +1521,9 @@ function gambarQRCode(canvas, seedText) {
         return seed / 4294967296;
     }
 
-    // isi pola acak
-    ctx.fillStyle = "#000000";
+    ctx.fillStyle = "#1E2421";
     for (let y = 0; y < cells; y++) {
         for (let x = 0; x < cells; x++) {
-            // area finder pattern (3 kotak sudut) -> skip, gambar manual
             const inFinder =
                 (x < 7 && y < 7) ||
                 (x >= cells - 7 && y < 7) ||
@@ -535,16 +1536,12 @@ function gambarQRCode(canvas, seedText) {
         }
     }
 
-    // gambar finder pattern (kotak sudut khas QR)
     function drawFinder(px, py) {
-        // hitam luar
-        ctx.fillStyle = "#000000";
+        ctx.fillStyle = "#1E2421";
         ctx.fillRect(px, py, 7 * cellSize, 7 * cellSize);
-        // putih tengah
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(px + cellSize, py + cellSize, 5 * cellSize, 5 * cellSize);
-        // hitam dalam
-        ctx.fillStyle = "#000000";
+        ctx.fillStyle = "#1B4332";
         ctx.fillRect(px + 2 * cellSize, py + 2 * cellSize, 3 * cellSize, 3 * cellSize);
     }
     drawFinder(0, 0);
@@ -564,9 +1561,11 @@ function mulaiAplikasi() {
 
     namaPelanggan = nama;
     nomorMeja = meja;
+    simpanNamaPelanggan(namaPelanggan);
 
     document.getElementById("info-nama").textContent = namaPelanggan;
     document.getElementById("info-meja").textContent = nomorMeja;
+    updateBadgeKeranjang();
 
     document.getElementById("identitas-section").style.display = "none";
     document.getElementById("app-section").style.display = "block";
@@ -576,41 +1575,138 @@ function mulaiAplikasi() {
 }
 
 /* =====================================================
-   1. TAMPILKAN MENU
+1. TAMPILKAN MENU (HORIZONTAL SWIPEABLE CAROUSEL + GAMBAR)
    ===================================================== */
 function tampilkanMenu() {
-    let html = `<h2>📋 Daftar Menu</h2>
-    <table>
-        <thead>
-            <tr>
-                <th class="center">No</th>
-                <th>Nama Menu</th>
-                <th class="num">Harga</th>
-            </tr>
-        </thead>
-        <tbody>`;
-    for (const [id, item] of Object.entries(menu)) {
-        html += `<tr>
-            <td class="center">${id}</td>
-            <td>${escHtml(item.nama)}</td>
-            <td class="num">${rupiah(item.harga)}</td>
-        </tr>`;
-    }
-    html += `</tbody></table>`;
+    setNavAktif("nav-menu");
+    const entries = Object.entries(menu);
+    currentSlideIndex = 0;
+
+    let cardsHtml = "";
+    let dotsHtml = "";
+
+    entries.forEach(([id, item], idx) => {
+        cardsHtml += `
+        <article class="menu-slide-card" data-index="${idx}">
+            <div class="menu-card-visual">
+                <span class="menu-num-badge">Menu #${id}</span>
+                <span class="menu-cat-badge">${escHtml(item.kategori)}</span>
+                ${ilustrasiMenu[id] || ""}
+            </div>
+            <div class="menu-card-body">
+                <h3 class="menu-card-title">${escHtml(item.nama)}</h3>
+                <p class="menu-card-desc">${escHtml(item.deskripsi)}</p>
+                <div class="menu-card-footer">
+                    <span class="menu-card-price-label">Harga Porsi</span>
+                    <span class="menu-card-price">${rupiah(item.harga)}</span>
+                </div>
+            </div>
+        </article>`;
+
+        dotsHtml += `<button class="carousel-dot ${idx === 0 ? "active" : ""}" aria-label="Menu ${idx + 1}" onclick="keSlideMenu(${idx})"></button>`;
+    });
+
+    const html = `
+    <div class="section-header">
+        <div>
+            <h2>🍽️ Daftar Menu Spesial</h2>
+            <p class="section-sub">Geser kartu untuk melihat hidangan, lalu pilih menu di tab <strong>2. Tambah Pesanan</strong></p>
+        </div>
+        <span class="carousel-counter" id="carousel-counter">1 / ${entries.length}</span>
+    </div>
+
+    <div class="carousel-wrapper">
+        <div class="carousel-track" id="menu-carousel-track" onscroll="updateIndikatorCarousel()">
+            ${cardsHtml}
+        </div>
+    </div>
+
+    <div class="carousel-controls">
+        <div class="carousel-nav-btns">
+            <button class="carousel-arrow" onclick="geserCarousel(-1)" title="Menu Sebelumnya">‹</button>
+            <button class="carousel-arrow" onclick="geserCarousel(1)" title="Menu Berikutnya">›</button>
+        </div>
+        <div class="carousel-dots" id="carousel-dots">
+            ${dotsHtml}
+        </div>
+        <button class="btn btn-primary-green btn-small" onclick="tampilkanTambahPesanan()">Pesan Menu →</button>
+    </div>
+    `;
+
     document.getElementById("konten").innerHTML = html;
 }
 
+function geserCarousel(arah) {
+    const track = document.getElementById("menu-carousel-track");
+    if (!track) return;
+    const total = Object.keys(menu).length;
+    const targetIdx = Math.max(0, Math.min(total - 1, currentSlideIndex + arah));
+    keSlideMenu(targetIdx);
+}
+
+function keSlideMenu(idx) {
+    const track = document.getElementById("menu-carousel-track");
+    if (!track) return;
+    const cards = track.querySelectorAll(".menu-slide-card");
+    if (!cards[idx]) return;
+
+    currentSlideIndex = idx;
+    const card = cards[idx];
+    const scrollPos = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+    track.scrollTo({ left: Math.max(0, scrollPos), behavior: "smooth" });
+    perbaruiTampilanIndikator(idx, cards.length);
+}
+
+function updateIndikatorCarousel() {
+    const track = document.getElementById("menu-carousel-track");
+    if (!track) return;
+    const cards = track.querySelectorAll(".menu-slide-card");
+    if (!cards.length) return;
+
+    const centerTrack = track.scrollLeft + track.clientWidth / 2;
+    let closestIdx = 0;
+    let minDiff = Infinity;
+
+    cards.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const diff = Math.abs(centerTrack - cardCenter);
+        if (diff < minDiff) {
+            minDiff = diff;
+            closestIdx = idx;
+        }
+    });
+
+    currentSlideIndex = closestIdx;
+    perbaruiTampilanIndikator(closestIdx, cards.length);
+}
+
+function perbaruiTampilanIndikator(activeIdx, total) {
+    const counter = document.getElementById("carousel-counter");
+    if (counter) counter.textContent = `${activeIdx + 1} / ${total}`;
+
+    const dots = document.querySelectorAll("#carousel-dots .carousel-dot");
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === activeIdx);
+    });
+}
+
 /* =====================================================
-   2. TAMBAH PESANAN
+2. TAMBAH PESANAN (FORM CEPAT)
    ===================================================== */
 function tampilkanTambahPesanan() {
+    setNavAktif("nav-tambah");
     let opsi = "";
     for (const [id, item] of Object.entries(menu)) {
         opsi += `<option value="${id}">${id}. ${escHtml(item.nama)} - ${rupiah(item.harga)}</option>`;
     }
 
     const html = `
-    <h2>➕ Tambah Pesanan</h2>
+    <div class="section-header">
+        <div>
+            <h2>➕ Tambah Pesanan</h2>
+            <p class="section-sub">Pilih menu dan tentukan jumlah porsi yang diinginkan</p>
+        </div>
+    </div>
     <div class="form-group">
         <label for="pilih-menu">Pilih Menu</label>
         <select id="pilih-menu">${opsi}</select>
@@ -619,7 +1715,7 @@ function tampilkanTambahPesanan() {
         <label for="input-jumlah">Jumlah Pesanan</label>
         <input type="number" id="input-jumlah" min="1" value="1">
     </div>
-    <button class="btn" onclick="prosesTambahPesanan()">Tambah ke Keranjang</button>
+    <button class="btn btn-primary-green" onclick="prosesTambahPesanan()">+ Tambah ke Keranjang</button>
     `;
     document.getElementById("konten").innerHTML = html;
 }
@@ -627,173 +1723,236 @@ function tampilkanTambahPesanan() {
 function prosesTambahPesanan() {
     const idMenu = parseInt(document.getElementById("pilih-menu").value);
     const jumlah = parseInt(document.getElementById("input-jumlah").value);
-
-    if (!menu[idMenu]) { notif("Menu tidak ditemukan!", "error"); return; }
-    if (!jumlah || jumlah <= 0) { notif("Jumlah harus lebih dari 0!", "error"); return; }
-
-    const existing = keranjang.find(it => it.id === idMenu);
-    if (existing) {
-        existing.jumlah += jumlah;
-        notif(`${menu[idMenu].nama} berhasil ditambah. Total: ${existing.jumlah} porsi`, "success");
-    } else {
-        keranjang.push({
-            id: idMenu,
-            nama: menu[idMenu].nama,
-            harga: menu[idMenu].harga,
-            jumlah: jumlah
-        });
-        notif(`${menu[idMenu].nama} x${jumlah} ditambahkan ke keranjang.`, "success");
-    }
-    tampilkanKeranjang();
+    tambahItemKeKeranjang(idMenu, jumlah, true);
 }
 
 /* =====================================================
-   3. LIHAT KERANJANG
+3. LIHAT KERANJANG (DENGAN DISKON 10% AKTIF)
    ===================================================== */
 function tampilkanKeranjang() {
+    setNavAktif("nav-keranjang");
     if (keranjang.length === 0) {
-        document.getElementById("konten").innerHTML =
-            `<h2>🛒 Keranjang</h2><div class="empty-msg">Keranjang masih kosong.</div>`;
+        document.getElementById("konten").innerHTML = `
+        <div class="section-header"><h2>🛒 Keranjang Belanja</h2></div>
+        <div class="empty-msg">
+            <span class="empty-icon">🍽️</span>
+            Keranjang Anda masih kosong. Yuk pilih menu lezat terlebih dahulu!
+            <div style="margin-top:14px;">
+                <button class="btn btn-primary-green btn-small" onclick="tampilkanMenu()">Lihat Daftar Menu</button>
+            </div>
+        </div>`;
         return;
     }
 
-    let html = `<h2>🛒 Isi Keranjang</h2>
-    <table>
-        <thead>
-            <tr>
-                <th class="center">No</th>
-                <th>Nama Menu</th>
-                <th class="num">Harga</th>
-                <th class="center">Jml</th>
-                <th class="num">Subtotal</th>
-            </tr>
-        </thead>
-        <tbody>`;
-    let total = 0;
+    const { subtotal, diskon, totalAkhir } = hitungRingkasanBelanja();
+
+    let rowsHtml = "";
     keranjang.forEach((item, idx) => {
-        const subtotal = item.harga * item.jumlah;
-        total += subtotal;
-        html += `<tr>
+        const subItem = item.harga * item.jumlah;
+        rowsHtml += `<tr>
             <td class="center">${idx + 1}</td>
-            <td>${escHtml(item.nama)}</td>
+            <td><strong>${escHtml(item.nama)}</strong></td>
             <td class="num">${rupiah(item.harga)}</td>
-            <td class="center">${item.jumlah}</td>
-            <td class="num">${rupiah(subtotal)}</td>
+            <td class="center">${item.jumlah}x</td>
+            <td class="num">${rupiah(subItem)}</td>
         </tr>`;
     });
-    html += `<tr class="total-row">
-        <td colspan="4">TOTAL</td>
-        <td class="num">${rupiah(total)}</td>
-    </tr></tbody></table>`;
 
-    if (total >= 50000) {
-        html += `<div class="diskon-box">🎉 Total belanja Anda memenuhi syarat diskon 10% (hanya info, tidak mengurangi total bayar).</div>`;
+    let diskonRowHtml = "";
+    let infoDiskonHtml = "";
+
+    if (diskon > 0) {
+        diskonRowHtml = `<tr class="discount-row">
+            <td colspan="4">🎉 Diskon 10% (Min. Belanja Rp 50.000)</td>
+            <td class="num">- ${rupiah(diskon)}</td>
+        </tr>`;
+        infoDiskonHtml = `<div class="diskon-box">
+            <span>🎊</span>
+            <div><strong>Selamat! Diskon 10% aktif!</strong> Anda hemat <strong>${rupiah(diskon)}</strong> dari total belanja.</div>
+        </div>`;
+    } else {
+        const kurang = MIN_BELANJA_DISKON - subtotal;
+        infoDiskonHtml = `<div class="diskon-hint-box">
+            💡 Tambah belanja <strong>${rupiah(kurang)}</strong> lagi untuk otomatis mendapatkan potongan <strong>Diskon 10%</strong>!
+        </div>`;
     }
+
+    const html = `
+    <div class="section-header">
+        <div>
+            <h2>🛒 Ringkasan Keranjang</h2>
+            <p class="section-sub">Periksa pesanan Anda sebelum melakukan pembayaran</p>
+        </div>
+        <button class="btn btn-secondary btn-small" onclick="tampilkanKelolaKeranjang()">✏️ Ubah / Hapus Item</button>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th class="center">No</th>
+                    <th>Nama Menu</th>
+                    <th class="num">Harga</th>
+                    <th class="center">Jml</th>
+                    <th class="num">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rowsHtml}
+                <tr class="summary-row">
+                    <td colspan="4">Total Belanja</td>
+                    <td class="num">${rupiah(subtotal)}</td>
+                </tr>
+                ${diskonRowHtml}
+                <tr class="total-row">
+                    <td colspan="4">TOTAL YANG HARUS DIBAYAR</td>
+                    <td class="num">${rupiah(totalAkhir)}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    ${infoDiskonHtml}
+
+    <div class="aksi-group">
+        <button class="btn btn-secondary" onclick="tampilkanMenu()">+ Tambah Menu Lain</button>
+        <button class="btn btn-primary-green" onclick="tampilkanCheckout()">Lanjut Checkout & Bayar →</button>
+    </div>
+    `;
 
     document.getElementById("konten").innerHTML = html;
 }
 
 /* =====================================================
-   4. UBAH JUMLAH PESANAN
+4. KELOLA KERANJANG (GABUNGAN UBAH JUMLAH & HAPUS MENU)
    ===================================================== */
-function tampilkanUbahJumlah() {
+function tampilkanKelolaKeranjang() {
+    setNavAktif("nav-kelola");
     if (keranjang.length === 0) {
-        document.getElementById("konten").innerHTML =
-            `<h2>✏️ Ubah Jumlah</h2><div class="empty-msg">Keranjang masih kosong.</div>`;
+        document.getElementById("konten").innerHTML = `
+        <div class="section-header"><h2>✏️ Ubah & Hapus Pesanan</h2></div>
+        <div class="empty-msg">
+            <span class="empty-icon">🧺</span>
+            Keranjang masih kosong, tidak ada pesanan yang bisa diubah atau dihapus.
+        </div>`;
         return;
     }
 
-    let html = `<h2>✏️ Ubah Jumlah Pesanan</h2>
-    <table>
-        <thead>
-            <tr>
-                <th class="center">No</th>
-                <th>Nama Menu</th>
-                <th class="num">Harga</th>
-                <th class="center">Jumlah Baru</th>
-                <th class="center">Aksi</th>
-            </tr>
-        </thead>
-        <tbody>`;
+    const { subtotal, diskon, totalAkhir } = hitungRingkasanBelanja();
+
+    let rowsHtml = "";
     keranjang.forEach((item, idx) => {
-        html += `<tr>
+        const subItem = item.harga * item.jumlah;
+        rowsHtml += `<tr>
             <td class="center">${idx + 1}</td>
-            <td>${escHtml(item.nama)}</td>
-            <td class="num">${rupiah(item.harga)}</td>
-            <td class="center"><input type="number" class="qty-input" id="qty-${idx}" min="1" value="${item.jumlah}"></td>
-            <td class="center"><button class="btn btn-small btn-success" onclick="simpanUbahJumlah(${idx})">Simpan</button></td>
+            <td>
+                <strong>${escHtml(item.nama)}</strong><br>
+                <span style="font-size:0.8rem;color:var(--text-muted);">${rupiah(item.harga)} / porsi</span>
+            </td>
+            <td class="center">
+                <div class="stepper-group">
+                    <button class="stepper-btn" onclick="ubahJumlahStep(${idx}, -1)" title="Kurangi">−</button>
+                    <span class="stepper-val">${item.jumlah}</span>
+                    <button class="stepper-btn" onclick="ubahJumlahStep(${idx}, 1)" title="Tambah">+</button>
+                </div>
+            </td>
+            <td class="num"><strong>${rupiah(subItem)}</strong></td>
+            <td class="center">
+                <button class="btn btn-small btn-danger" onclick="hapusItem(${idx})" title="Hapus Menu">🗑️ Hapus</button>
+            </td>
         </tr>`;
     });
-    html += `</tbody></table>`;
+
+    const html = `
+    <div class="section-header">
+        <div>
+            <h2>✏️ Ubah Jumlah & Hapus Pesanan</h2>
+            <p class="section-sub">Gunakan tombol − / + untuk mengubah porsi atau klik Hapus untuk membatalkan item</p>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th class="center">No</th>
+                    <th>Menu</th>
+                    <th class="center">Ubah Jumlah</th>
+                    <th class="num">Subtotal</th>
+                    <th class="center">Hapus</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rowsHtml}
+                <tr class="summary-row">
+                    <td colspan="3">Total Belanja</td>
+                    <td class="num" colspan="2">${rupiah(subtotal)}</td>
+                </tr>
+                ${diskon > 0 ? `<tr class="discount-row">
+                    <td colspan="3">🎉 Diskon 10%</td>
+                    <td class="num" colspan="2">- ${rupiah(diskon)}</td>
+                </tr>` : ""}
+                <tr class="total-row">
+                    <td colspan="3">Total Akhir</td>
+                    <td class="num" colspan="2">${rupiah(totalAkhir)}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="aksi-group">
+        <button class="btn btn-secondary" onclick="tampilkanKeranjang()">Lihat Ringkasan Keranjang</button>
+        <button class="btn btn-primary-green" onclick="tampilkanCheckout()">Checkout Sekarang →</button>
+    </div>
+    `;
+
     document.getElementById("konten").innerHTML = html;
 }
 
-function simpanUbahJumlah(idx) {
-    const jumlahBaru = parseInt(document.getElementById(`qty-${idx}`).value);
-    if (!jumlahBaru || jumlahBaru <= 0) {
-        notif("Jumlah harus lebih dari 0!", "error");
+function ubahJumlahStep(idx, delta) {
+    if (!keranjang[idx]) return;
+    const jumlahBaru = keranjang[idx].jumlah + delta;
+
+    if (jumlahBaru <= 0) {
+        hapusItem(idx);
         return;
     }
+
     keranjang[idx].jumlah = jumlahBaru;
-    notif(`Jumlah ${keranjang[idx].nama} diubah menjadi ${jumlahBaru}.`, "success");
-    tampilkanUbahJumlah();
-}
-
-/* =====================================================
-   5. HAPUS ITEM DARI KERANJANG
-   ===================================================== */
-function tampilkanHapusItem() {
-    if (keranjang.length === 0) {
-        document.getElementById("konten").innerHTML =
-            `<h2>🗑️ Hapus Item</h2><div class="empty-msg">Keranjang masih kosong.</div>`;
-        return;
-    }
-
-    let html = `<h2>🗑️ Hapus Menu dari Keranjang</h2>
-    <table>
-        <thead>
-            <tr>
-                <th class="center">No</th>
-                <th>Nama Menu</th>
-                <th class="center">Jumlah</th>
-                <th class="num">Subtotal</th>
-                <th class="center">Aksi</th>
-            </tr>
-        </thead>
-        <tbody>`;
-    keranjang.forEach((item, idx) => {
-        html += `<tr>
-            <td class="center">${idx + 1}</td>
-            <td>${escHtml(item.nama)}</td>
-            <td class="center">${item.jumlah}</td>
-            <td class="num">${rupiah(item.harga * item.jumlah)}</td>
-            <td class="center"><button class="btn btn-small btn-danger" onclick="hapusItem(${idx})">Hapus</button></td>
-        </tr>`;
-    });
-    html += `</tbody></table>`;
-    document.getElementById("konten").innerHTML = html;
+    updateBadgeKeranjang();
+    notif(`Jumlah ${keranjang[idx].nama} menjadi ${jumlahBaru} porsi.`, "success");
+    tampilkanKelolaKeranjang();
 }
 
 function hapusItem(idx) {
+    if (!keranjang[idx]) return;
     const nama = keranjang[idx].nama;
     keranjang.splice(idx, 1);
-    notif(`${nama} berhasil dihapus dari keranjang.`, "success");
-    tampilkanHapusItem();
+    updateBadgeKeranjang();
+    notif(`${nama} dihapus dari keranjang.`, "info");
+    tampilkanKelolaKeranjang();
 }
 
 /* =====================================================
-   6. CHECKOUT & BAYAR  (dengan metode QRIS / Tunai)
+5. CHECKOUT & BAYAR (DISKON 10% MEMOTONG TOTAL BAYAR)
    ===================================================== */
 function tampilkanCheckout() {
+    setNavAktif("nav-checkout");
     if (keranjang.length === 0) {
-        document.getElementById("konten").innerHTML =
-            `<h2>💰 Checkout</h2><div class="empty-msg">Keranjang masih kosong, tidak bisa checkout.</div>`;
+        document.getElementById("konten").innerHTML = `
+        <div class="section-header"><h2>💰 Checkout & Pembayaran</h2></div>
+        <div class="empty-msg">
+            <span class="empty-icon">💳</span>
+            Keranjang masih kosong, tidak ada pesanan untuk dibayar.
+        </div>`;
         return;
     }
 
-    totalCheckout = 0;
-    keranjang.forEach(it => totalCheckout += it.harga * it.jumlah);
-    metodePembayaran = null;   // reset pilihan
+    const { subtotal, diskon, totalAkhir } = hitungRingkasanBelanja();
+    totalBelanjaCheckout = subtotal;
+    diskonCheckout = diskon;
+    totalAkhirCheckout = totalAkhir;
+    metodePembayaran = null;
 
     let detailHtml = "";
     keranjang.forEach(it => {
@@ -803,41 +1962,60 @@ function tampilkanCheckout() {
         </div>`;
     });
 
-    let diskonHtml = "";
-    if (totalCheckout >= 50000) {
-        const diskonInfo = Math.floor(totalCheckout * 0.1);
-        diskonHtml = `<div class="diskon-box">
-            🎉 Info: Anda berhak mendapat diskon 10% = ${rupiah(diskonInfo)}<br>
-            <em>(Diskon hanya informasi, total bayar tetap sesuai total belanja)</em>
+    let diskonLineHtml = "";
+    let diskonBannerHtml = "";
+    if (diskonCheckout > 0) {
+        diskonLineHtml = `
+        <div class="struk-line">
+            <span>Total Belanja</span>
+            <span>${rupiah(totalBelanjaCheckout)}</span>
+        </div>
+        <div class="struk-line discount-text">
+            <span>Diskon 10% (>= Rp 50.000)</span>
+            <span>- ${rupiah(diskonCheckout)}</span>
+        </div>`;
+
+        diskonBannerHtml = `<div class="diskon-box">
+            <span>🎉</span>
+            <div>Potongan <strong>Diskon 10% (${rupiah(diskonCheckout)})</strong> sudah otomatis dikurangkan dari total tagihan Anda!</div>
         </div>`;
     }
 
     const html = `
-    <h2>💰 Checkout & Bayar</h2>
-    <div class="struk">
-        <h3>Rincian Pesanan</h3>
-        ${detailHtml}
-        <div class="struk-line bold highlight">
-            <span>TOTAL BAYAR</span>
-            <span>${rupiah(totalCheckout)}</span>
+    <div class="section-header">
+        <div>
+            <h2>💰 Checkout & Pembayaran</h2>
+            <p class="section-sub">Pilih metode pembayaran QRIS atau Tunai di bawah ini</p>
         </div>
     </div>
-    ${diskonHtml}
+
+    <div class="struk">
+        <h3>RINCIAN TAGIHAN</h3>
+        ${detailHtml}
+        <div style="border-top:1px dashed #B8AEA0;margin:8px 0;"></div>
+        ${diskonLineHtml}
+        <div class="struk-line bold highlight">
+            <span>TOTAL AKHIR BAYAR</span>
+            <span>${rupiah(totalAkhirCheckout)}</span>
+        </div>
+    </div>
+
+    ${diskonBannerHtml}
 
     <div class="pembayaran-section">
-        <h3 style="color:#8b4513;margin-bottom:4px;">Pilih Metode Pembayaran</h3>
-        <p style="font-size:0.85rem;color:#888;margin-bottom:4px;">Silakan pilih salah satu:</p>
+        <h3 style="color:var(--primary-green);margin-bottom:4px;font-size:1.08rem;">Pilih Metode Pembayaran</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);">Silakan pilih salah satu metode:</p>
 
         <div class="metode-grid">
             <div class="metode-card" id="metode-qris" onclick="pilihMetode('qris')">
                 <span class="icon">📱</span>
                 <div class="label">QRIS</div>
-                <div class="sub">Scan QR dengan e-wallet / m-banking</div>
+                <div class="sub">Scan QR via e-wallet / m-banking</div>
             </div>
             <div class="metode-card" id="metode-tunai" onclick="pilihMetode('tunai')">
                 <span class="icon">💵</span>
                 <div class="label">Tunai</div>
-                <div class="sub">Bayar langsung di kasir</div>
+                <div class="sub">Bayar uang tunai di kasir</div>
             </div>
         </div>
 
@@ -850,7 +2028,6 @@ function tampilkanCheckout() {
 function pilihMetode(metode) {
     metodePembayaran = metode;
 
-    // highlight kartu
     document.getElementById("metode-qris").classList.toggle("active", metode === "qris");
     document.getElementById("metode-tunai").classList.toggle("active", metode === "tunai");
 
@@ -859,93 +2036,107 @@ function pilihMetode(metode) {
     if (metode === "qris") {
         area.innerHTML = `
             <div class="qris-box">
-                <div class="qris-label">📱 Pembayaran QRIS</div>
-                <div class="qris-sub">Scan QR di bawah menggunakan aplikasi e-wallet / m-banking Anda</div>
-                <div class="qr-frame">
-                    <canvas id="canvas-qr" width="200" height="200"></canvas>
+                <div class="qris-header-bar">
+                    <span class="qris-badge-title">📱 QRIS</span>
+                    <span class="qris-badge-sub">Standar Pembayaran Nasional</span>
                 </div>
-                <div class="qris-amount">${rupiah(totalCheckout)}</div>
-                <div class="qris-note">*QR simulasi untuk demo. Setelah scan, klik tombol di bawah.</div>
+                <div class="qris-body">
+                    <div class="qris-merchant">RESTORAN PADANG - WARUNG KAMI</div>
+                    <div class="qris-nmid">NMID : ID1020260088991 • Meja ${escHtml(nomorMeja)}</div>
+                    <div class="qr-frame">
+                        <canvas id="canvas-qr" width="200" height="200"></canvas>
+                    </div>
+                    <div class="qris-amount-box">
+                        <div class="qris-amount-label">Total Tagihan</div>
+                        <div class="qris-amount">${rupiah(totalAkhirCheckout)}</div>
+                        ${diskonCheckout > 0 ? `<div style="font-size:0.78rem;color:#15803D;font-weight:700;">Hemat ${rupiah(diskonCheckout)} (Diskon 10%)</div>` : ""}
+                    </div>
+                    <div class="qris-steps">
+                        <strong>Cara Pembayaran:</strong><br>
+                        1. Buka aplikasi e-wallet (GoPay, OVO, DANA, ShopeePay) atau m-banking Anda.<br>
+                        2. Pilih menu <strong>Scan QR</strong> dan arahkan kamera ke kode QR di atas.<br>
+                        3. Selesaikan pembayaran di aplikasi Anda, lalu tekan tombol konfirmasi di bawah.
+                    </div>
+                </div>
             </div>
-            <button class="btn btn-success btn-block" onclick="prosesCheckoutQRIS()">
-                ✅ Saya Sudah Bayar via QRIS
+            <button class="btn btn-primary-green btn-block" onclick="prosesCheckoutQRIS()">
+                ✓ Konfirmasi Pembayaran QRIS Selesai
             </button>
+            <div class="qris-confirm-note">Tekan tombol ini setelah transaksi berhasil di aplikasi Anda</div>
         `;
-        // gambar QR setelah elemen ada di DOM
         const canvas = document.getElementById("canvas-qr");
-        gambarQRCode(canvas, namaPelanggan + "-" + nomorMeja + "-" + totalCheckout + "-" + Date.now());
+        gambarQRCode(canvas, `${namaPelanggan}-${nomorMeja}-${totalAkhirCheckout}-${Date.now()}`);
 
     } else if (metode === "tunai") {
         area.innerHTML = `
-            <div class="form-group" style="margin-top:12px;">
-                <label for="input-uang">Masukkan Uang Pembayaran (Rp)</label>
-                <input type="number" id="input-uang" min="0" placeholder="Contoh: 100000">
+            <div class="form-group" style="margin-top:14px;">
+                <label for="input-uang">Masukkan Uang Pembayaran Tunai (Total: ${rupiah(totalAkhirCheckout)})</label>
+                <input type="number" id="input-uang" min="0" placeholder="Contoh: ${Math.ceil(totalAkhirCheckout / 10000) * 10000}">
             </div>
-            <button class="btn btn-success btn-block" onclick="prosesCheckoutTunai()">
-                💵 Bayar Tunai
+            <button class="btn btn-primary-green btn-block" onclick="prosesCheckoutTunai()">
+                💵 Proses Bayar Tunai
             </button>
         `;
         document.getElementById("input-uang").focus();
     }
 }
 
-/* Checkout QRIS: uang dianggap pas, kembalian 0 */
+/* Checkout QRIS: bayar pas sesuai totalAkhirCheckout */
 function prosesCheckoutQRIS() {
     if (!metodePembayaran) {
-        notif("Pilih metode pembayaran dulu!", "error");
+        notif("Pilih metode pembayaran terlebih dahulu!", "error");
         return;
     }
 
-    const total = totalCheckout;
-    const diskonInfo = total >= 50000 ? Math.floor(total * 0.1) : 0;
-    const uangBayar = total;      // QRIS = bayar pas
+    const uangBayar = totalAkhirCheckout;
     const kembalian = 0;
 
-    simpanRiwayat(total, diskonInfo, uangBayar, kembalian, "QRIS");
-    tampilkanStruk(total, diskonInfo, uangBayar, kembalian, "QRIS");
+    simpanRiwayat(totalBelanjaCheckout, diskonCheckout, totalAkhirCheckout, uangBayar, kembalian, "QRIS");
     keranjang = [];
-    notif("Pembayaran QRIS berhasil!", "success");
+    updateBadgeKeranjang();
+    tampilkanStruk();
+    notif("Pembayaran QRIS berhasil dikonfirmasi!", "success");
 }
 
-/* Checkout Tunai: ada uang bayar + kembalian */
+/* Checkout Tunai: validasi terhadap totalAkhirCheckout setelah diskon */
 function prosesCheckoutTunai() {
-    const total = totalCheckout;
     const uang = parseInt(document.getElementById("input-uang").value);
 
     if (isNaN(uang) || uang <= 0) {
-        notif("Masukkan uang pembayaran yang valid!", "error");
+        notif("Masukkan nominal uang pembayaran yang valid!", "error");
         return;
     }
-    if (uang < total) {
-        notif(`Uang kurang! Anda masih kurang ${rupiah(total - uang)}`, "error");
+    if (uang < totalAkhirCheckout) {
+        notif(`Uang kurang! Masih kurang ${rupiah(totalAkhirCheckout - uang)}`, "error");
         return;
     }
 
-    const kembalian = uang - total;
-    const diskonInfo = total >= 50000 ? Math.floor(total * 0.1) : 0;
+    const kembalian = uang - totalAkhirCheckout;
 
-    simpanRiwayat(total, diskonInfo, uang, kembalian, "Tunai");
-    tampilkanStruk(total, diskonInfo, uang, kembalian, "Tunai");
+    simpanRiwayat(totalBelanjaCheckout, diskonCheckout, totalAkhirCheckout, uang, kembalian, "Tunai");
     keranjang = [];
+    updateBadgeKeranjang();
+    tampilkanStruk();
     notif("Pembayaran tunai berhasil!", "success");
 }
 
-function simpanRiwayat(total, diskonInfo, uangBayar, kembalian, metode) {
+function simpanRiwayat(totalBelanja, diskon, totalAkhir, uangBayar, kembalian, metode) {
     riwayatPesanan.push({
+        waktu: new Date().toLocaleString("id-ID"),
         namaPelanggan: namaPelanggan,
         nomorMeja: nomorMeja,
         pesanan: keranjang.map(it => ({ ...it })),
-        total: total,
-        diskonInfo: diskonInfo,
-        totalBayar: total,
+        totalBelanja: totalBelanja,
+        diskon: diskon,
+        totalBayar: totalAkhir,
         uangBayar: uangBayar,
         kembalian: kembalian,
         metode: metode
     });
+    simpanKeStorage();
 }
 
-function tampilkanStruk(total, diskonInfo, uangBayar, kembalian, metode) {
-    // Karena keranjang sudah / akan dikosongkan, ambil dari riwayat terakhir
+function tampilkanStruk() {
     const data = riwayatPesanan[riwayatPesanan.length - 1];
 
     let detailHtml = "";
@@ -957,46 +2148,57 @@ function tampilkanStruk(total, diskonInfo, uangBayar, kembalian, metode) {
     });
 
     let diskonHtml = "";
-    if (diskonInfo > 0) {
-        diskonHtml = `<div class="struk-line">
-            <span>Info Diskon 10%</span>
-            <span>${rupiah(diskonInfo)}</span>
+    if (data.diskon > 0) {
+        diskonHtml = `<div class="struk-line discount-text">
+            <span>Diskon 10%</span>
+            <span>- ${rupiah(data.diskon)}</span>
         </div>`;
     }
 
     let pembayaranHtml = "";
-    if (metode === "QRIS") {
+    if (data.metode === "QRIS") {
         pembayaranHtml = `
             <div class="struk-line"><span>Metode</span><span>📱 QRIS</span></div>
-            <div class="struk-line"><span>Dibayar (QRIS)</span><span>${rupiah(uangBayar)}</span></div>
+            <div class="struk-line"><span>Dibayar (QRIS)</span><span>${rupiah(data.uangBayar)}</span></div>
             <div class="struk-line bold highlight"><span>Kembalian</span><span>Rp 0 (bayar pas)</span></div>
         `;
     } else {
         pembayaranHtml = `
             <div class="struk-line"><span>Metode</span><span>💵 Tunai</span></div>
-            <div class="struk-line"><span>Uang Bayar</span><span>${rupiah(uangBayar)}</span></div>
-            <div class="struk-line bold highlight"><span>Kembalian</span><span>${rupiah(kembalian)}</span></div>
+            <div class="struk-line"><span>Uang Tunai</span><span>${rupiah(data.uangBayar)}</span></div>
+            <div class="struk-line bold highlight"><span>Kembalian</span><span>${rupiah(data.kembalian)}</span></div>
         `;
     }
 
     const strukHtml = `
-    <h2>✅ Pembayaran Berhasil</h2>
+    <div class="section-header">
+        <div>
+            <h2>✅ Pembayaran Berhasil</h2>
+            <p class="section-sub">Pesanan Anda telah diterima dapur kami</p>
+        </div>
+    </div>
+
     <div class="struk">
-        <h3>STRUK PEMBAYARAN</h3>
+        <h3>STRUK PEMBAYARAN<br><span style="font-size:0.82rem;font-weight:400;">RESTORAN PADANG</span></h3>
         <div class="struk-line"><span>Pelanggan</span><span>${escHtml(data.namaPelanggan)}</span></div>
         <div class="struk-line"><span>Nomor Meja</span><span>${escHtml(data.nomorMeja)}</span></div>
-        <div style="border-top:1px dashed #999;margin:8px 0;"></div>
+        <div class="struk-line"><span>Waktu</span><span>${escHtml(data.waktu)}</span></div>
+        <div style="border-top:1px dashed #B8AEA0;margin:8px 0;"></div>
         ${detailHtml}
+        <div class="struk-line bold"><span>Total Belanja</span><span>${rupiah(data.totalBelanja)}</span></div>
         ${diskonHtml}
-        <div class="struk-line bold"><span>Total Belanja</span><span>${rupiah(total)}</span></div>
-        <div class="struk-line bold highlight"><span>TOTAL BAYAR</span><span>${rupiah(total)}</span></div>
+        <div class="struk-line bold highlight"><span>TOTAL BAYAR</span><span>${rupiah(data.totalBayar)}</span></div>
+        <div style="border-top:1px dashed #B8AEA0;margin:8px 0;"></div>
         ${pembayaranHtml}
     </div>
-    <p style="text-align:center;margin-top:16px;color:#28a745;font-weight:600;">
-        🧾 Terima kasih! Pesanan Anda sedang diproses.
+
+    <p style="text-align:center;margin-top:16px;color:var(--primary-green);font-weight:700;">
+        🙏 Tarimo kasih! Silakan tunggu hidangan diantar ke meja Anda.
     </p>
-    <div style="text-align:center;margin-top:12px;">
-        <button class="btn" onclick="tampilkanMenu()">Pesan Lagi</button>
+
+    <div class="aksi-group center no-print">
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ Cetak Struk</button>
+        <button class="btn btn-primary-green" onclick="tampilkanMenu()">Pesan Menu Lagi</button>
     </div>
     `;
 
@@ -1004,76 +2206,98 @@ function tampilkanStruk(total, diskonInfo, uangBayar, kembalian, metode) {
 }
 
 /* =====================================================
-   7. LIHAT RIWAYAT PESANAN
+6. LIHAT RIWAYAT PESANAN
    ===================================================== */
 function tampilkanRiwayat() {
+    setNavAktif("nav-riwayat");
     if (riwayatPesanan.length === 0) {
-        document.getElementById("konten").innerHTML =
-            `<h2>📜 Riwayat Pesanan</h2><div class="empty-msg">Belum ada riwayat pesanan.</div>`;
+        document.getElementById("konten").innerHTML = `
+        <div class="section-header"><h2>📜 Riwayat Pesanan</h2></div>
+        <div class="empty-msg">
+            <span class="empty-icon">📋</span>
+            Belum ada riwayat transaksi yang tersimpan.
+        </div>`;
         return;
     }
 
-    let html = `<h2>📜 Riwayat Pesanan</h2>`;
+    let html = `
+    <div class="section-header">
+        <div>
+            <h2>📜 Riwayat Pesanan</h2>
+            <p class="section-sub">Catatan transaksi yang telah dibayar</p>
+        </div>
+        <button class="btn btn-danger btn-small" onclick="hapusSemuaRiwayat()">🗑️ Hapus Riwayat</button>
+    </div>`;
+
     riwayatPesanan.forEach((p, i) => {
         let detail = "";
         p.pesanan.forEach(it => {
             detail += `• ${escHtml(it.nama)} x${it.jumlah} = ${rupiah(it.harga * it.jumlah)}<br>`;
         });
 
-        let diskonStr = p.diskonInfo > 0
-            ? `<strong>Info Diskon:</strong> ${rupiah(p.diskonInfo)} (tidak mengurangi total)<br>`
+        const totalBelanja = p.totalBelanja ?? p.total ?? p.totalBayar;
+        const diskon = p.diskon ?? 0;
+
+        let diskonStr = diskon > 0
+            ? `<strong>Total Belanja:</strong> ${rupiah(totalBelanja)}<br>
+               <span style="color:#15803D;font-weight:700;"><strong>Diskon 10%:</strong> - ${rupiah(diskon)}</span><br>`
             : "";
 
-        const metodeStr = p.metode === "QRIS"
-            ? `📱 QRIS (bayar pas)`
-            : `💵 Tunai`;
+        const metodeStr = p.metode === "QRIS" ? "📱 QRIS" : "💵 Tunai";
 
         const bayarStr = p.metode === "QRIS"
-            ? `<strong>Dibayar QRIS:</strong> ${rupiah(p.uangBayar)}<br>
-               <strong>Kembalian:</strong> Rp 0 (bayar pas)<br>`
-            : `<strong>Uang Bayar:</strong> ${rupiah(p.uangBayar)}<br>
-               <strong>Kembalian:</strong> ${rupiah(p.kembalian)}<br>`;
+            ? `<strong>Dibayar QRIS:</strong> ${rupiah(p.uangBayar)} &nbsp;|&nbsp; <strong>Kembalian:</strong> Rp 0`
+            : `<strong>Uang Bayar:</strong> ${rupiah(p.uangBayar)} &nbsp;|&nbsp; <strong>Kembalian:</strong> ${rupiah(p.kembalian)}`;
 
         html += `
         <div class="riwayat-card">
-            <h3>Pesanan #${i + 1}</h3>
+            <h3>
+                <span>Pesanan #${i + 1} — ${escHtml(p.namaPelanggan)} (Meja ${escHtml(p.nomorMeja)})</span>
+                <span style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">${escHtml(p.waktu || "")}</span>
+            </h3>
             <div class="detail">
-                <strong>Pelanggan:</strong> ${escHtml(p.namaPelanggan)}<br>
-                <strong>Nomor Meja:</strong> ${escHtml(p.nomorMeja)}<br>
                 <strong>Metode:</strong> ${metodeStr}<br>
-                <strong>Detail Pesanan:</strong><br>
+                <strong>Rincian Menu:</strong><br>
                 ${detail}
-                <strong>Total:</strong> ${rupiah(p.total)}<br>
                 ${diskonStr}
-                <strong>Total Bayar:</strong> ${rupiah(p.totalBayar)}<br>
+                <strong>Total Akhir Bayar:</strong> <span style="color:var(--primary-green);font-weight:800;">${rupiah(p.totalBayar)}</span><br>
                 ${bayarStr}
             </div>
         </div>`;
     });
+
     document.getElementById("konten").innerHTML = html;
 }
 
+function hapusSemuaRiwayat() {
+    riwayatPesanan = [];
+    simpanKeStorage();
+    notif("Semua riwayat pesanan berhasil dihapus.", "info");
+    tampilkanRiwayat();
+}
+
 /* =====================================================
-   0. KELUAR
+0. KELUAR
    ===================================================== */
 function keluar() {
-    if (confirm(`Terima kasih ${namaPelanggan}, yakin ingin keluar?`)) {
-        keranjang = [];
-        riwayatPesanan = [];
-        namaPelanggan = "";
-        nomorMeja = "";
-        metodePembayaran = null;
-        totalCheckout = 0;
-        document.getElementById("input-nama").value = "";
-        document.getElementById("input-meja").value = "";
-        document.getElementById("identitas-section").style.display = "block";
-        document.getElementById("app-section").style.display = "none";
-        document.getElementById("konten").innerHTML = "";
-        notif("Sampai jumpa lagi! 👋", "info");
-    }
+    keranjang = [];
+    namaPelanggan = "";
+    nomorMeja = "";
+    metodePembayaran = null;
+    totalBelanjaCheckout = 0;
+    diskonCheckout = 0;
+    totalAkhirCheckout = 0;
+    setNavAktif(null);
+
+    document.getElementById("input-meja").value = "";
+    document.getElementById("konten").innerHTML = "";
+    document.getElementById("app-section").style.display = "none";
+    document.getElementById("identitas-section").style.display = "block";
+    renderSaranNama();
+
+    notif("Anda telah keluar dari sesi pemesanan.", "info");
 }
 </script>
 
 </body>
 </html>
-
