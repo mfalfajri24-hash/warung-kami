@@ -94,7 +94,7 @@
     .brand-badge {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         background: rgba(255, 255, 255, 0.12);
         backdrop-filter: blur(6px);
         border: 1px solid rgba(212, 163, 115, 0.45);
@@ -104,51 +104,16 @@
         font-weight: 700;
         letter-spacing: 0.8px;
         text-transform: uppercase;
-        margin-bottom: 12px;
+        margin-bottom: 10px;
         color: #FCE9C5;
-    }
-
-    .padang-left-logo {
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        background: #FCE9C5;
-        color: var(--primary-green);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-    }
-
-    .header-title-row {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 14px;
-        flex-wrap: wrap;
-        margin-bottom: 6px;
-        position: relative;
-        z-index: 1;
     }
 
     header h1 {
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 2.35rem;
+        font-size: 2.45rem;
         font-weight: 800;
         letter-spacing: -0.5px;
-        margin: 0;
-    }
-
-    .padang-food-logo-right {
-        width: 72px;
-        height: 52px;
-        object-fit: contain;
-        background: #ffffff;
-        border-radius: 12px;
-        padding: 4px 6px;
-        border: 2px solid var(--accent-gold);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
-        flex-shrink: 0;
+        margin-bottom: 6px;
     }
 
     header p.header-subtitle {
@@ -168,6 +133,94 @@
         font-weight: 600;
         letter-spacing: 0.4px;
         color: #F7DFB5;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+        background: radial-gradient(circle at top right, #F2E8D8 0%, var(--bg-cream) 55%, #EFE6D8 100%);
+        min-height: 100vh;
+        padding: 20px 14px 40px;
+        color: var(--text-dark);
+    }
+
+    .container {
+        max-width: 960px;
+        margin: 0 auto;
+        background: var(--card-bg);
+        border-radius: 24px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid rgba(230, 221, 208, 0.8);
+        overflow: hidden;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+        background: linear-gradient(135deg, var(--primary-green) 0%, #24553F 60%, var(--primary-green-light) 100%);
+        color: #fff;
+        padding: 28px 24px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    header::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background: rgba(217, 155, 38, 0.14);
+        pointer-events: none;
+    }
+
+    header::after {
+        content: "";
+        position: absolute;
+        bottom: -50px;
+        left: -30px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(200, 90, 50, 0.18);
+        pointer-events: none;
+    }
+
+    .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        color: #FCE9C5;
+    }
+
+    header h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 2.35rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+    }
+
+    header p {
+        font-size: 0.98rem;
+        color: rgba(255, 255, 255, 0.88);
     }
 
     /* ================= IDENTITAS PELANGGAN ================= */
@@ -446,7 +499,7 @@
         scroll-snap-align: center;
         background: #fff;
         border-radius: var(--radius-lg);
-        border: 1px solid var(--border-soft);
+        border: 1.5px solid var(--border-soft);
         box-shadow: var(--shadow-sm);
         overflow: hidden;
         display: flex;
@@ -457,64 +510,54 @@
     .menu-slide-card:hover {
         transform: translateY(-4px);
         box-shadow: var(--shadow-md);
-        border-color: var(--accent-gold);
+        border-color: var(--accent-terracotta);
     }
 
     .menu-card-visual {
         position: relative;
-        height: 182px;
-        background: linear-gradient(155deg, #FDF8F0 0%, #F4E7D3 100%);
+        height: 175px;
+        background: linear-gradient(145deg, #FDF6EA, #F3E5CF);
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 0;
+        padding: 14px;
         overflow: hidden;
-        border-bottom: 1px solid var(--border-soft);
     }
 
-    .menu-ai-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.35s ease;
-    }
-
-    .menu-slide-card:hover .menu-ai-img {
-        transform: scale(1.06);
-    }
-
-    .menu-card-visual svg.fallback-svg {
+    .menu-card-visual svg {
         width: 145px;
         height: 145px;
         filter: drop-shadow(0 8px 14px rgba(45, 30, 15, 0.16));
+        transition: transform 0.3s ease;
+    }
+
+    .menu-slide-card:hover .menu-card-visual svg {
+        transform: scale(1.06) rotate(-2deg);
     }
 
     .menu-num-badge {
         position: absolute;
         top: 12px;
         left: 12px;
-        background: rgba(27, 67, 50, 0.92);
+        background: rgba(27, 67, 50, 0.9);
         color: #fff;
         font-size: 0.75rem;
         font-weight: 800;
         padding: 4px 10px;
         border-radius: 999px;
-        z-index: 2;
     }
 
     .menu-cat-badge {
         position: absolute;
         top: 12px;
         right: 12px;
-        background: rgba(255, 255, 255, 0.94);
+        background: rgba(255, 255, 255, 0.92);
         color: var(--accent-terracotta-dark);
         font-size: 0.72rem;
         font-weight: 700;
         padding: 4px 10px;
         border-radius: 999px;
-        border: 1px solid rgba(200, 90, 50, 0.25);
-        z-index: 2;
+        border: 1px solid rgba(200, 90, 50, 0.2);
     }
 
     .menu-card-body {
@@ -549,19 +592,10 @@
         border-top: 1px dashed var(--border-soft);
     }
 
-    .menu-card-price-label {
-        font-size: 0.74rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--text-muted);
-    }
-
     .menu-card-price {
-        font-family: 'Playfair Display', Georgia, serif;
-        font-size: 1.18rem;
+        font-size: 1.05rem;
         font-weight: 800;
-        color: var(--accent-turmeric);
+        color: var(--primary-green);
     }
 
     .carousel-controls {
@@ -603,35 +637,6 @@
     .carousel-dots {
         display: flex;
         align-items: center;
-    }
-
-    .carousel-counter {
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: var(--primary-green);
-        background: var(--bg-warm);
-        padding: 5px 12px;
-        border-radius: 999px;
-    }
-
-    .carousel-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        border: none;
-        background: #D5C8B8;
-        cursor: pointer;
-        padding: 0;
-        margin: 0 4px;
-        transition: all 0.2s;
-    }
-
-    .carousel-dot.active {
-        width: 22px;
-        border-radius: 999px;
-        background: var(--accent-terracotta);
-    }
-
     .saved-name-chip {
         display: inline-flex;
         align-items: center;
@@ -654,6 +659,60 @@
         border-color: var(--primary-green);
     }
 
+    .menu-slide-card {
+        flex: 0 0 285px;
+        scroll-snap-align: center;
+        background: #fff;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-soft);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .menu-slide-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--accent-gold);
+    }
+
+    .menu-card-visual {
+        position: relative;
+        height: 182px;
+        background: linear-gradient(155deg, #FDF8F0 0%, #F4E7D3 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border-soft);
+    }
+    .menu-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border-soft);
+    }
+
+    .menu-card-price-label {
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+    }
+
+    .menu-card-price {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.18rem;
+        font-weight: 800;
+        color: var(--accent-turmeric);
+    }
+
     .discount-row td {
         background: #ECFDF3;
         color: #15693B;
@@ -667,6 +726,7 @@
         background: #F2EBE0;
     }
 
+    /* Stepper Control untuk Kelola Keranjang */
     .stepper-group {
         display: inline-flex;
         align-items: center;
@@ -959,6 +1019,12 @@
         margin-top: 8px;
     }
 
+    .pembayaran-section {
+        margin-top: 22px;
+        padding-top: 20px;
+        border-top: 1.5px dashed var(--border-soft);
+    }
+
     .aksi-group {
         display: flex;
         gap: 10px;
@@ -1003,6 +1069,33 @@
     .summary-row td {
         font-weight: 700;
         background: #FFFDF9;
+    }
+
+    .carousel-counter {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--primary-green);
+        background: var(--bg-warm);
+        padding: 5px 12px;
+        border-radius: 999px;
+    }
+
+    .carousel-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        border: none;
+        background: #D5C8B8;
+        cursor: pointer;
+        padding: 0;
+        margin: 0 4px;
+        transition: all 0.2s;
+    }
+
+    .carousel-dot.active {
+        width: 22px;
+        border-radius: 999px;
+        background: var(--accent-terracotta);
     }
 
     .riwayat-card {
@@ -1051,8 +1144,7 @@
     #notif.info { background: var(--accent-terracotta); }
 
     @media (max-width: 600px) {
-        header h1 { font-size: 1.75rem; }
-        .padang-food-logo-right { width: 58px; height: 42px; }
+        header h1 { font-size: 1.8rem; }
         .menu-slide-card { flex: 0 0 260px; }
         .metode-grid { grid-template-columns: 1fr; }
         th, td { padding: 10px 8px; font-size: 0.84rem; }
@@ -1070,26 +1162,8 @@
 
 <div class="container">
     <header>
-        <div class="brand-badge">
-            <!-- Logo di sebelah kiri tulisan Padang -->
-            <span class="padang-left-logo" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
-                    <path d="M12 3C6.5 3 2 6.5 2 11h20c0-4.5-4.5-8-10-8zm-9 9v2h18v-2H3zm2 3v5h2v-5H5zm12 0v5h2v-5h-2zm-6 0v5h2v-5h-2z"/>
-                </svg>
-            </span>
-            <span>Sajian Autentik Padang • Minangkabau</span>
-        </div>
-
-        <div class="header-title-row">
-            <h1>🍛 Restoran Padang</h1>
-            <!-- Logo Padang Food di sebelah kanan tulisan Restoran Padang -->
-            <img
-                src="https://image.pollinations.ai/prompt/Padang%20Food%20circular%20badge%20logo%20with%20traditional%20Minangkabau%20Rumah%20Gadang%20roof%20and%20fork%20spoon%20icon%20clean%20vector%20style%20on%20white%20background?width=240&height=180&nologo=true"
-                alt="Logo Padang Food"
-                class="padang-food-logo-right"
-            >
-        </div>
-
+        <div class="brand-badge">🌿 Sajian Autentik Minangkabau</div>
+        <h1>🍛 Restoran Padang</h1>
         <p class="header-subtitle">Sistem Pemesanan Online</p>
         <div class="supported-by">supported by: ppk alif laam miim</div>
     </header>
@@ -1150,1121 +1224,252 @@
 
 <script>
 /* =====================================================
-   ILUSTRASI SVG FALLBACK UNTUK SETIAP MENU
+   ILUSTRASI SVG CUSTOM UNTUK SETIAP MENU
    ===================================================== */
-function getMenuSVG(id) {
-    const svgs = {
-        1: `<svg class="fallback-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="80" cy="126" rx="58" ry="16" fill="#E6D5BE"/>
-            <path d="M26 112C26 125 50 134 80 134C110 134 134 125 134 112L126 96H34L26 112Z" fill="#FFFDF9" stroke="#C8B69E" stroke-width="2"/>
-            <ellipse cx="80" cy="96" rx="46" ry="13" fill="#FFF8EC" stroke="#D8C7AE" stroke-width="1.5"/>
-            <path d="M50 96C55 82 70 76 82 78C95 80 106 86 108 98H50Z" fill="#FFFFFF"/>
-            <path d="M46 72C46 60 62 54 82 55C102 56 116 64 114 78C112 90 92 95 72 93C54 91 46 82 46 72Z" fill="#5A2313"/>
-            <path d="M54 66C66 60 92 60 105 68" stroke="#8C3B20" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-            <path d="M56 79C70 84 92 83 104 76" stroke="#3B1409" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
-            <ellipse cx="64" cy="58" rx="7" ry="4" transform="rotate(-18 64 58)" fill="#C97A2B"/>
-            <ellipse cx="94" cy="61" rx="6" ry="3.5" transform="rotate(20 94 61)" fill="#B86B22"/>
-        </svg>`,
-        2: `<svg class="fallback-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="80" cy="126" rx="58" ry="16" fill="#E6D5BE"/>
-            <path d="M26 112C26 125 50 134 80 134C110 134 134 125 134 112L126 96H34L26 112Z" fill="#FFFDF9" stroke="#C8B69E" stroke-width="2"/>
-            <ellipse cx="80" cy="96" rx="46" ry="13" fill="#FFF8EC"/>
-            <path d="M45 86C45 64 62 50 82 50C102 50 116 64 115 84C114 96 94 101 72 99C54 97 45 93 45 86Z" fill="#C97A2B"/>
-            <path d="M52 72C66 58 92 58 106 72" stroke="#E59A45" stroke-width="4" stroke-linecap="round"/>
-            <path d="M58 86C74 91 92 89 104 82" stroke="#8F4E14" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M108 76L126 68L124 78L108 84Z" fill="#F5EFE6" stroke="#C8B69E" stroke-width="1.5"/>
-        </svg>`,
-        3: `<svg class="fallback-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="80" cy="126" rx="58" ry="16" fill="#E6D5BE"/>
-            <path d="M26 112C26 125 50 134 80 134C110 134 134 125 134 112L126 96H34L26 112Z" fill="#FFFDF9" stroke="#C8B69E" stroke-width="2"/>
-            <ellipse cx="80" cy="96" rx="46" ry="13" fill="#FFF8EC"/>
-            <ellipse cx="78" cy="78" rx="34" ry="22" fill="#F4C430" stroke="#D99B16" stroke-width="2.5"/>
-            <path d="M52 74C66 66 90 66 104 75" stroke="#FFE066" stroke-width="3" stroke-linecap="round"/>
-            <path d="M54 84C70 91 90 90 103 83" stroke="#E09F1F" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="68" cy="75" r="3" fill="#2D6A4F"/>
-            <circle cx="86" cy="79" r="3" fill="#2D6A4F"/>
-            <circle cx="77" cy="71" r="2.5" fill="#C85A32"/>
-        </svg>`,
-        4: `<svg class="fallback-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="80" cy="126" rx="58" ry="16" fill="#E6D5BE"/>
-            <path d="M26 112C26 125 50 134 80 134C110 134 134 125 134 112L126 96H34L26 112Z" fill="#FFFDF9" stroke="#C8B69E" stroke-width="2"/>
-            <ellipse cx="80" cy="96" rx="46" ry="13" fill="#FFF8EC"/>
-            <ellipse cx="80" cy="80" rx="30" ry="24" fill="#FFFDF9" stroke="#D8C7AE" stroke-width="2"/>
-            <ellipse cx="80" cy="78" rx="14" ry="11" fill="#F59E0B"/>
-            <path d="M56 92L106 66" stroke="#C83E2B" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="66" cy="87" r="4" fill="#E63946"/>
-            <circle cx="82" cy="79" r="4.5" fill="#D62828"/>
-            <circle cx="96" cy="71" r="4" fill="#E63946"/>
-        </svg>`,
-        5: `<svg class="fallback-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="80" cy="126" rx="58" ry="16" fill="#E6D5BE"/>
-            <path d="M26 112C26 125 50 134 80 134C110 134 134 125 134 112L126 96H34L26 112Z" fill="#FFFDF9" stroke="#C8B69E" stroke-width="2"/>
-            <ellipse cx="80" cy="96" rx="46" ry="13" fill="#FFF8EC"/>
-            <path d="M46 86C52 64 72 54 94 58C110 61 116 74 110 86C104 96 76 98 54 94C48 93 45 90 46 86Z" fill="#9E2A2B"/>
-            <path d="M54 74C70 64 92 65 104 74" stroke="#E07A5F" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="64" cy="82" r="4" fill="#52B788"/>
-            <circle cx="80" cy="85" r="4.5" fill="#40916C"/>
-            <circle cx="95" cy="80" r="4" fill="#74C69D"/>
-        </svg>`,
-        6: `<svg class="fallback-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="80" cy="132" rx="34" ry="8" fill="#E6D5BE"/>
-            <path d="M52 44H108L101 122C100.5 127 96 130 91 130H69C64 130 59.5 127 59 122L52 44Z" fill="#FFFFFF" fill-opacity="0.65" stroke="#94A3B8" stroke-width="2.5"/>
-            <path d="M56 68H104L99 120C98.6 124 95 127 91 127H69C65 127 61.4 124 61 120L56 68Z" fill="#C86D2D"/>
-            <ellipse cx="80" cy="68" rx="24" ry="5" fill="#E08A44"/>
-            <rect x="66" y="76" width="12" height="12" rx="2" transform="rotate(-12 66 76)" fill="#FFFFFF" fill-opacity="0.75"/>
-            <rect x="82" y="84" width="11" height="11" rx="2" transform="rotate(18 82 84)" fill="#FFFFFF" fill-opacity="0.7"/>
-            <path d="M92 34L84 74" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M92 34L102 30" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
-        </svg>`,
-        7: `<svg class="fallback-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="80" cy="132" rx="34" ry="8" fill="#E6D5BE"/>
-            <path d="M52 44H108L101 122C100.5 127 96 130 91 130H69C64 130 59.5 127 59 122L52 44Z" fill="#FFFFFF" fill-opacity="0.65" stroke="#94A3B8" stroke-width="2.5"/>
-            <path d="M56 62H104L99 120C98.6 124 95 127 91 127H69C65 127 61.4 124 61 120L56 62Z" fill="#F59E0B"/>
-            <ellipse cx="80" cy="62" rx="24" ry="5" fill="#FBBF24"/>
-            <circle cx="70" cy="82" r="5" fill="#FDE68A" fill-opacity="0.85"/>
-            <circle cx="88" cy="92" r="6" fill="#FDE68A" fill-opacity="0.8"/>
-            <circle cx="76" cy="106" r="4.5" fill="#FDE68A" fill-opacity="0.85"/>
-            <path d="M93 34L85 72" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M93 34L103 30" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
-        </svg>`
-    };
-    return svgs[id] || svgs[1];
-}
-
-function getAIImageURL(item) {
-    const prompt = `${item.aiPrompt}, studio food photography, warm appetizing lighting, clean presentation, high detail`;
-    return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=480&height=320&nologo=true&seed=${item.id}`;
-}
-
-function renderMenuVisual(item) {
-    return `
-        <img
-            src="${getAIImageURL(item)}"
-            alt="Gambar AI ${item.nama}"
-            class="menu-ai-img"
-            loading="lazy"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-        >
-        <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">
-            ${getMenuSVG(item.id)}
-        </div>
-    `;
-}
+const ilustrasiMenu = {
+    1: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="64" ry="18" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="66" ry="22" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <path d="M24 114 Q80 96 136 114 Q118 134 42 134 Z" fill="#2D6A4F"/>
+        <ellipse cx="56" cy="105" rx="28" ry="18" fill="#FFFDF9" stroke="#EFE8DC" stroke-width="2"/>
+        <path d="M74 96 C74 82, 118 82, 118 98 C122 112, 74 114, 74 96 Z" fill="#6E2C14"/>
+        <path d="M80 93 Q96 86 110 95" stroke="#9C4221" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <circle cx="92" cy="104" r="4" fill="#C85A32"/>
+        <circle cx="105" cy="102" r="3.5" fill="#D99B26"/>
+        <path d="M48 87 Q56 76 62 87 Q54 91 48 87 Z" fill="#40916C"/>
+    </svg>`,
+    2: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="64" ry="18" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="66" ry="22" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <ellipse cx="56" cy="106" rx="28" ry="18" fill="#FFFDF9" stroke="#EFE8DC" stroke-width="2"/>
+        <path d="M76 104 C74 88, 114 84, 118 100 C120 112, 82 115, 76 104 Z" fill="#F6E6D0" stroke="#DFC4A2" stroke-width="2"/>
+        <rect x="112" y="96" width="18" height="7" rx="3.5" transform="rotate(-15 112 96)" fill="#EFE6D8"/>
+        <circle cx="78" cy="116" r="10" fill="#D63B3B"/>
+        <circle cx="82" cy="114" r="3" fill="#FCA5A5"/>
+        <ellipse cx="46" cy="116" rx="11" ry="6" fill="#52B788"/>
+    </svg>`,
+    3: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="64" ry="18" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="66" ry="22" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <ellipse cx="54" cy="106" rx="26" ry="17" fill="#FFFDF9" stroke="#EFE8DC" stroke-width="2"/>
+        <path d="M72 103 Q98 83 126 102 Q102 120 72 103 Z" fill="#E09F3E" stroke="#B8771E" stroke-width="2"/>
+        <path d="M124 102 L136 93 L134 111 Z" fill="#C98628"/>
+        <path d="M82 99 Q100 92 116 101" stroke="#C83E2B" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="95" cy="106" r="4" fill="#D63B3B"/>
+        <circle cx="107" cy="105" r="3" fill="#40916C"/>
+    </svg>`,
+    4: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="64" ry="18" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="66" ry="22" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <ellipse cx="54" cy="106" rx="26" ry="17" fill="#FFFDF9" stroke="#EFE8DC" stroke-width="2"/>
+        <rect x="74" y="88" width="44" height="16" rx="6" transform="rotate(-8 74 88)" fill="#5C2314"/>
+        <rect x="78" y="100" width="46" height="15" rx="6" transform="rotate(6 78 100)" fill="#7A2E1B"/>
+        <path d="M76 94 Q98 86 118 96 Q104 108 78 103 Z" fill="#D63B3B" opacity="0.92"/>
+        <circle cx="92" cy="94" r="3" fill="#FBBF24"/>
+        <circle cx="106" cy="99" r="2.5" fill="#FBBF24"/>
+    </svg>`,
+    5: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="64" ry="18" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="66" ry="22" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <path d="M30 108 Q80 84 130 108 Q80 130 30 108 Z" fill="#2D6A4F" stroke="#1B4332" stroke-width="2"/>
+        <path d="M44 106 Q80 92 116 106" stroke="#52B788" stroke-width="2.5" fill="none"/>
+        <path d="M52 98 L56 116 M106 98 L102 116" stroke="#D99B26" stroke-width="3" stroke-linecap="round"/>
+        <path d="M62 76 Q58 66 64 58 M80 72 Q76 62 82 54 M98 76 Q94 66 100 58" stroke="#B8AEA0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </svg>`,
+    6: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="128" rx="60" ry="16" fill="#D5C8B8"/>
+        <ellipse cx="80" cy="120" rx="62" ry="20" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="3"/>
+        <ellipse cx="64" cy="108" rx="24" ry="13" fill="#D98A2B" stroke="#B06817" stroke-width="2"/>
+        <ellipse cx="98" cy="109" rx="24" ry="13" fill="#E39A3B" stroke="#B06817" stroke-width="2"/>
+        <ellipse cx="81" cy="95" rx="25" ry="14" fill="#ECA748" stroke="#B8701B" stroke-width="2"/>
+        <circle cx="74" cy="93" r="2" fill="#40916C"/>
+        <circle cx="88" cy="96" r="2" fill="#40916C"/>
+        <circle cx="81" cy="90" r="1.8" fill="#9C4221"/>
+    </svg>`,
+    7: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="130" rx="54" ry="14" fill="#D5C8B8"/>
+        <path d="M34 94 H126 L116 124 Q80 134 44 124 Z" fill="#FFFFFF" stroke="#D8CFC2" stroke-width="3"/>
+        <ellipse cx="80" cy="94" rx="46" ry="13" fill="#E9C46A"/>
+        <path d="M46 93 Q62 80 78 92 Q96 79 114 93 Q96 103 46 93 Z" fill="#2D6A4F"/>
+        <path d="M56 89 Q72 82 86 90" stroke="#52B788" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <circle cx="96" cy="90" r="3.5" fill="#D63B3B"/>
+    </svg>`,
+    8: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="136" rx="34" ry="9" fill="#D5C8B8"/>
+        <path d="M54 46 H106 L100 132 H60 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+        <path d="M56 64 H104 L99 130 H61 Z" fill="#C96A1B"/>
+        <rect x="65" y="70" width="13" height="13" rx="3" fill="#FFF" opacity="0.65"/>
+        <rect x="83" y="76" width="12" height="12" rx="3" fill="#FFF" opacity="0.65"/>
+        <rect x="72" y="90" width="13" height="13" rx="3" fill="#FFF" opacity="0.5"/>
+        <path d="M90 30 L78 115" stroke="#2D6A4F" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="104" cy="48" r="12" fill="#84CC16" stroke="#4D7C0F" stroke-width="2"/>
+    </svg>`,
+    9: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="136" rx="38" ry="10" fill="#D5C8B8"/>
+        <path d="M104 68 H116 A12 16 0 0 1 116 102 H102" fill="none" stroke="#CBD5E1" stroke-width="5"/>
+        <path d="M54 54 H106 L101 130 H59 Z" fill="#FFFDF9" stroke="#CBD5E1" stroke-width="3"/>
+        <path d="M57 78 H103 L100 128 H60 Z" fill="#D98A2B"/>
+        <path d="M55 60 Q80 52 105 60 L103 80 H57 Z" fill="#FEF3C7"/>
+        <path d="M68 42 Q64 32 70 24 M86 40 Q82 30 88 22" stroke="#B8AEA0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    </svg>`,
+    10: `<svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="136" rx="34" ry="9" fill="#D5C8B8"/>
+        <path d="M54 48 H106 L100 132 H60 Z" fill="#FFFDF9" stroke="#CBD5E1" stroke-width="3"/>
+        <path d="M56 66 H104 L99 130 H61 Z" fill="#F59E0B"/>
+        <circle cx="74" cy="96" r="11" fill="#FDE68A" opacity="0.6"/>
+        <circle cx="104" cy="50" r="14" fill="#FB923C" stroke="#EA580C" stroke-width="2.5"/>
+        <path d="M104 38 V62 M92 50 H116" stroke="#FEF3C7" stroke-width="2"/>
+        <path d="M88 32 L76 114" stroke="#C85A32" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>`
+};
 
 /* =====================================================
-   DATA & STATE APLIKASI
+   DATA GLOBAL
    ===================================================== */
-const daftarMenu = [
-    {
-        id: 1,
-        nama: "Nasi Rendang",
-        harga: 25000,
-        kategori: "Lauk Utama",
-        deskripsi: "Daging sapi empuk dimasak lambat dengan santan kental dan rempah khas Minang.",
-        aiPrompt: "Indonesian Padang Nasi Rendang beef rendang dark rich spice sauce steamed white rice on ceramic plate"
-    },
-    {
-        id: 2,
-        nama: "Ayam Pop",
-        harga: 22000,
-        kategori: "Lauk Utama",
-        deskripsi: "Ayam kampung ungkep air kelapa gurih lembut disajikan dengan sambal tomat segar.",
-        aiPrompt: "Indonesian Padang Ayam Pop boiled fried chicken pale golden savory with red tomato sambal on plate"
-    },
-    {
-        id: 3,
-        nama: "Gulai Tunjang",
-        harga: 28000,
-        kategori: "Gulai Spesial",
-        deskripsi: "Kikil sapi kenyal berpadu kuah gulai kunyit yang kaya aroma daun jeruk & serai.",
-        aiPrompt: "Indonesian Padang Gulai Tunjang beef tendon curry rich golden turmeric coconut gravy in bowl"
-    },
-    {
-        id: 4,
-        nama: "Dendeng Balado",
-        harga: 24000,
-        kategori: "Lauk Utama",
-        deskripsi: "Irisan daging sapi renyah gurih disiram sambal cabai merah tumbuk kasar.",
-        aiPrompt: "Indonesian Padang Dendeng Balado crispy beef slices topped with coarse red chili sambal"
-    },
-    {
-        id: 5,
-        nama: "Gulai Ikan",
-        harga: 23000,
-        kategori: "Gulai Spesial",
-        deskripsi: "Potongan ikan segar dalam kuah gulai asam pedas harum rempah Padang.",
-        aiPrompt: "Indonesian Padang Gulai Ikan fish curry rich spicy yellow coconut broth with herbs"
-    },
-    {
-        id: 6,
-        nama: "Es Teh Manis",
-        harga: 5000,
-        kategori: "Minuman",
-        deskripsi: "Teh seduhan hangat pilihan yang manis pas dan menyegarkan dengan es batu.",
-        aiPrompt: "Iced sweet tea Es Teh Manis in clear tall glass with ice cubes and condensation"
-    },
-    {
-        id: 7,
-        nama: "Es Jeruk",
-        harga: 7000,
-        kategori: "Minuman",
-        deskripsi: "Perasan jeruk segar dingin yang manis asam menyegarkan pelepas dahaga.",
-        aiPrompt: "Fresh iced orange juice Es Jeruk in clear glass with ice cubes and fresh orange slice"
-    }
-];
+const menu = {
+    1:  { nama: "Nasi Rendang Nampol",    harga: 25000, kategori: "Makanan Utama", deskripsi: "Nasi hangat dengan rendang daging sapi empuk berbumbu rempah Minang pekat." },
+    2:  { nama: "Nasi Ayam Pop",          harga: 22000, kategori: "Makanan Utama", deskripsi: "Ayam kampung rebus air kelapa yang gurih lembut dengan sambal tomat khas." },
+    3:  { nama: "Nasi Patin Sambel",      harga: 20000, kategori: "Makanan Utama", deskripsi: "Ikan patin segar goreng garing disiram sambal lado merah pedas nikmat." },
+    4:  { nama: "Nasi Dendeng Balado",    harga: 28000, kategori: "Makanan Utama", deskripsi: "Irisan daging sapi tipis renyah berpadu cabai merah tumbuk segar." },
+    5:  { nama: "Nasi Bakar Ayam",        harga: 23000, kategori: "Makanan Utama", deskripsi: "Nasi berbumbu kemangi dan suwiran ayam dibungkus daun pisang bakar harum." },
+    6:  { nama: "Perkedel",               harga: 5000,  kategori: "Lauk Tambahan", deskripsi: "Perkedel kentang lembut di dalam dan renyah keemasan di bagian luar." },
+    7:  { nama: "Sayur Daun Singkong",    harga: 8000,  kategori: "Sayuran",       deskripsi: "Daun singkong muda rebus dengan kuah gulai santan gurih beraroma rempah." },
+    8:  { nama: "Es Teh Manis",           harga: 6000,  kategori: "Minuman",       deskripsi: "Teh melati seduh segar dengan es batu kristal yang menyegarkan dahaga." },
+    9:  { nama: "Teh Talua",              harga: 12000, kategori: "Minuman Khas",  deskripsi: "Minuman tradisional Minang dari teh pekat, kuning telur kocok, dan jeruk nipis." },
+    10: { nama: "Es Jeruk Hangat",        harga: 8000,  kategori: "Minuman",       deskripsi: "Perasan jeruk manis segar kaya vitamin C, nikmat disajikan dingin atau hangat." },
+};
 
-const DISKON_MINIMAL = 50000;
-const DISKON_PERSEN = 0.10;
-const STORAGE_RIWAYAT = "riwayat_pesanan_padang_v1";
-const STORAGE_NAMA = "nama_pelanggan_padang_v1";
+const STORAGE_KEY = "warung_kami_riwayat_v2";
+const NAMA_STORAGE_KEY = "warung_kami_nama_pelanggan";
+const MIN_BELANJA_DISKON = 50000;
+const PERSEN_DISKON = 0.10;
 
-let pelanggan = { nama: "", meja: "" };
 let keranjang = [];
 let riwayatPesanan = muatRiwayat();
-let metodeBayarDipilih = null;
-let carouselIndex = 0;
+let namaPelanggan = "";
+let nomorMeja = "";
+let currentSlideIndex = 0;
 
+/* State checkout */
+let metodePembayaran = null;   // "qris" atau "tunai"
+let totalBelanjaCheckout = 0;
+let diskonCheckout = 0;
+let totalAkhirCheckout = 0;
+
+/* =====================================================
+   UTILITAS, INGAT NAMA & PERHITUNGAN DISKON
+   ===================================================== */
 function muatRiwayat() {
     try {
-        const data = localStorage.getItem(STORAGE_RIWAYAT);
-        return data ? JSON.parse(data) : [];
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
     } catch (e) {
         return [];
     }
 }
 
-function simpanRiwayat() {
+function simpanKeStorage() {
     try {
-        localStorage.setItem(STORAGE_RIWAYAT, JSON.stringify(riwayatPesanan));
-    } catch (e) {}
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(riwayatPesanan));
+    } catch (e) {
+        // abaikan jika storage penuh atau diblokir
+    }
+}
+
+function hitungRingkasanBelanja() {
+    let subtotal = 0;
+    keranjang.forEach(it => {
+        subtotal += it.harga * it.jumlah;
+    });
+    const diskon = subtotal >= MIN_BELANJA_DISKON
+        ? Math.floor(subtotal * PERSEN_DISKON)
+        : 0;
+    const totalAkhir = subtotal - diskon;
+    return { subtotal, diskon, totalAkhir };
+}
+
+function updateBadgeKeranjang() {
+    const el = document.getElementById("badge-keranjang");
+    if (!el) return;
+    const totalItem = keranjang.reduce((sum, it) => sum + it.jumlah, 0);
+    el.textContent = totalItem;
+}
+
+function setNavAktif(idTombol) {
+    document.querySelectorAll(".main-menu button").forEach(btn => {
+        btn.classList.remove("active-nav");
+    });
+    if (idTombol) {
+        const target = document.getElementById(idTombol);
+        if (target) target.classList.add("active-nav");
+    }
+}
+
+function rupiah(angka) {
+    return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+}
+
+function notif(pesan, tipe = "info") {
+    const el = document.getElementById("notif");
+    if (!el) return;
+    el.textContent = pesan;
+    el.className = tipe + " show";
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
 function muatNamaTersimpan() {
     try {
-        return localStorage.getItem(STORAGE_NAMA) || "";
+        return localStorage.getItem(NAMA_STORAGE_KEY) || "";
     } catch (e) {
         return "";
     }
 }
 
-function simpanNama(nama) {
+function simpanNamaPelanggan(nama) {
     try {
-        localStorage.setItem(STORAGE_NAMA, nama);
-    } catch (e) {}
-}
-
-function formatRupiah(angka) {
-    return "Rp " + Number(angka).toLocaleString("id-ID");
-}
-
-function showNotif(pesan, tipe = "info") {
-    const el = document.getElementById("notif");
-    el.textContent = pesan;
-    el.className = `show ${tipe}`;
-    clearTimeout(el._timer);
-    el._timer = setTimeout(() => {
-        el.className = "";
-    }, 3000);
-}
-
-function hitungTotal() {
-    const subtotal = keranjang.reduce((sum, item) => sum + item.harga * item.jumlah, 0);
-    const berhakDiskon = subtotal >= DISKON_MINIMAL;
-    const potongan = berhakDiskon ? Math.round(subtotal * DISKON_PERSEN) : 0;
-    const totalBayar = subtotal - potongan;
-    return { subtotal, berhakDiskon, potongan, totalBayar };
-}
-
-function updateBadgeKeranjang() {
-    const totalItem = keranjang.reduce((sum, item) => sum + item.jumlah, 0);
-    const badge = document.getElementById("badge-keranjang");
-    if (badge) badge.textContent = totalItem;
-}
-
-function setActiveNav(id) {
-    document.querySelectorAll(".main-menu button").forEach(btn => btn.classList.remove("active-nav"));
-    if (id) {
-        const target = document.getElementById(id);
-        if (target) target.classList.add("active-nav");
+        localStorage.setItem(NAMA_STORAGE_KEY, nama);
+    } catch (e) {
+        // abaikan jika storage tidak tersedia
     }
 }
 
-function renderSavedNameChip() {
+function renderSaranNama() {
     const container = document.getElementById("saved-name-container");
-    const saved = muatNamaTersimpan();
-    if (saved) {
+    const inputNama = document.getElementById("input-nama");
+    if (!container || !inputNama) return;
+
+    const tersimpan = muatNamaTersimpan();
+    if (tersimpan) {
+        if (!inputNama.value.trim()) {
+            inputNama.value = tersimpan;
+        }
         container.innerHTML = `
-            <button type="button" class="saved-name-chip" onclick="gunakanNamaTersimpan()">
-                ✨ Gunakan nama terakhir: <span>${escapeHTML(saved)}</span>
-            </button>
+            <div style="text-align:center;">
+                <button type="button" class="saved-name-chip" onclick="pakaiNamaTersimpan()">
+                    ✨ Lanjutkan sebagai <u>${escHtml(tersimpan)}</u>
+                </button>
+            </div>
         `;
     } else {
         container.innerHTML = "";
     }
 }
 
-function gunakanNamaTersimpan() {
-    const saved = muatNamaTersimpan();
-    if (saved) {
-        document.getElementById("input-nama").value = saved;
-        document.getElementById("input-meja").focus();
+function pakaiNamaTersimpan() {
+    const tersimpan = muatNamaTersimpan();
+    const inputNama = document.getElementById("input-nama");
+    const inputMeja = document.getElementById("input-meja");
+    if (tersimpan && inputNama) {
+        inputNama.value = tersimpan;
+        if (inputMeja) inputMeja.focus();
     }
 }
 
-/* =====================================================
-   IDENTITAS & KELUAR
-   ===================================================== */
-function mulaiAplikasi() {
-    const nama = document.getElementById("input-nama").value.trim();
-    const meja = document.getElementById("input-meja").value.trim();
+window.addEventListener("DOMContentLoaded", renderSaranNama);
 
-    if (!nama) {
-        showNotif("Nama pelanggan tidak boleh kosong!", "error");
-        document.getElementById("input-nama").focus();
-        return;
-    }
-    if (!meja) {
-        showNotif("Nomor meja tidak boleh kosong!", "error");
-        document.getElementById("input-meja").focus();
-        return;
-    }
-
-    pelanggan = { nama, meja };
-    simpanNama(nama);
-    keranjang = [];
-    metodeBayarDipilih = null;
-    carouselIndex = 0;
-
-    document.getElementById("info-nama").textContent = pelanggan.nama;
-    document.getElementById("info-meja").textContent = pelanggan.meja;
-    updateBadgeKeranjang();
-
-    document.getElementById("identitas-section").style.display = "none";
-    document.getElementById("app-section").style.display = "block";
-
-    showNotif(`Selamat datang, ${pelanggan.nama} (Meja ${pelanggan.meja})!`, "success");
-    tampilkanMenu();
-}
-
-function keluar() {
-    if (keranjang.length > 0) {
-        const yakin = confirm("Masih ada item di keranjang. Yakin ingin keluar dan mengosongkan keranjang?");
-        if (!yakin) return;
-    }
-    pelanggan = { nama: "", meja: "" };
-    keranjang = [];
-    metodeBayarDipilih = null;
-    updateBadgeKeranjang();
-
-    document.getElementById("input-nama").value = "";
-    document.getElementById("input-meja").value = "";
-    document.getElementById("app-section").style.display = "none";
-    document.getElementById("identitas-section").style.display = "block";
-    renderSavedNameChip();
-    showNotif("Anda telah keluar dari sesi pemesanan.", "info");
-}
-
-/* =====================================================
-   1. TAMPILKAN MENU (SLIDER / CAROUSEL + GAMBAR AI)
-   ===================================================== */
-function tampilkanMenu() {
-    setActiveNav("nav-menu");
-    carouselIndex = 0;
-
-    const slidesHTML = daftarMenu.map((item, idx) => `
-        <div class="menu-slide-card" data-index="${idx}">
-            <div class="menu-card-visual">
-                <span class="menu-num-badge">#${item.id}</span>
-                <span class="menu-cat-badge">${item.kategori}</span>
-                ${renderMenuVisual(item)}
-            </div>
-            <div class="menu-card-body">
-                <div class="menu-card-title">${item.nama}</div>
-                <p class="menu-card-desc">${item.deskripsi}</p>
-                <div class="menu-card-footer">
-                    <div>
-                        <div class="menu-card-price-label">Harga</div>
-                        <div class="menu-card-price">${formatRupiah(item.harga)}</div>
-                    </div>
-                    <button class="btn btn-small" onclick="tambahCepat(${item.id})">+ Pesan</button>
-                </div>
-            </div>
-        </div>
-    `).join("");
-
-    const dotsHTML = daftarMenu.map((item, idx) => `
-        <button
-            class="carousel-dot ${idx === 0 ? "active" : ""}"
-            aria-label="Ke menu ${idx + 1}: ${item.nama}"
-            onclick="geserCarouselKe(${idx})"
-        ></button>
-    `).join("");
-
-    document.getElementById("konten").innerHTML = `
-        <div class="section-header">
-            <h2>Daftar Menu Restoran Padang</h2>
-            <span class="section-sub">Geser kartu menu ke kiri/kanan atau gunakan tombol panah</span>
-        </div>
-
-        <div class="carousel-wrapper">
-            <div class="carousel-track" id="menu-carousel" onscroll="sinkronkanDotCarousel()">
-                ${slidesHTML}
-            </div>
-
-            <div class="carousel-controls">
-                <div class="carousel-nav-btns">
-                    <button class="carousel-arrow" aria-label="Menu sebelumnya" onclick="geserCarousel(-1)">‹</button>
-                    <button class="carousel-arrow" aria-label="Menu berikutnya" onclick="geserCarousel(1)">›</button>
-                </div>
-                <div class="carousel-dots" id="carousel-dots">${dotsHTML}</div>
-                <span class="carousel-counter" id="carousel-counter">1 / ${daftarMenu.length}</span>
-            </div>
-        </div>
-
-        <div class="aksi-group">
-            <button class="btn btn-primary-green" onclick="tampilkanTambahPesanan()">Tambah Pesanan Custom →</button>
-            <button class="btn btn-secondary" onclick="tampilkanKeranjang()">Lihat Keranjang</button>
-        </div>
-    `;
-}
-
-function geserCarousel(arah) {
-    const nextIdx = (carouselIndex + arah + daftarMenu.length) % daftarMenu.length;
-    geserCarouselKe(nextIdx);
-}
-
-function geserCarouselKe(index) {
-    const track = document.getElementById("menu-carousel");
-    if (!track) return;
-    const cards = track.querySelectorAll(".menu-slide-card");
-    if (!cards[index]) return;
-
-    carouselIndex = index;
-    cards[index].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    perbaruiIndikatorCarousel(index);
-}
-
-function sinkronkanDotCarousel() {
-    const track = document.getElementById("menu-carousel");
-    if (!track) return;
-    const cards = Array.from(track.querySelectorAll(".menu-slide-card"));
-    if (!cards.length) return;
-
-    const trackCenter = track.scrollLeft + track.clientWidth / 2;
-    let closestIdx = 0;
-    let minDist = Infinity;
-
-    cards.forEach((card, idx) => {
-        const cardCenter = card.offsetLeft + card.clientWidth / 2;
-        const dist = Math.abs(trackCenter - cardCenter);
-        if (dist < minDist) {
-            minDist = dist;
-            closestIdx = idx;
-        }
-    });
-
-    if (closestIdx !== carouselIndex) {
-        carouselIndex = closestIdx;
-        perbaruiIndikatorCarousel(closestIdx);
-    }
-}
-
-function perbaruiIndikatorCarousel(index) {
-    const dots = document.querySelectorAll("#carousel-dots .carousel-dot");
-    dots.forEach((dot, idx) => {
-        dot.classList.toggle("active", idx === index);
-    });
-    const counter = document.getElementById("carousel-counter");
-    if (counter) {
-        counter.textContent = `${index + 1} / ${daftarMenu.length}`;
-    }
-}
-
-function tambahCepat(idMenu) {
-    const menu = daftarMenu.find(m => m.id === idMenu);
-    if (!menu) return;
-
-    const existing = keranjang.find(item => item.id === menu.id);
-    if (existing) {
-        existing.jumlah += 1;
-    } else {
-        keranjang.push({ id: menu.id, nama: menu.nama, harga: menu.harga, jumlah: 1 });
-    }
-    updateBadgeKeranjang();
-    showNotif(`${menu.nama} (+1) ditambahkan ke keranjang!`, "success");
-}
-
-/* =====================================================
-   2. TAMBAH PESANAN
-   ===================================================== */
-function tampilkanTambahPesanan() {
-    setActiveNav("nav-tambah");
-    const options = daftarMenu.map(m =>
-        `<option value="${m.id}">${m.id}. ${m.nama} - ${formatRupiah(m.harga)}</option>`
-    ).join("");
-
-    document.getElementById("konten").innerHTML = `
-        <div class="section-header">
-            <h2>Tambah Pesanan</h2>
-            <span class="section-sub">Pilih hidangan dan tentukan jumlah porsi</span>
-        </div>
-
-        <div style="max-width: 480px;">
-            <div class="form-group">
-                <label for="pilih-menu">Pilih Menu</label>
-                <select id="pilih-menu" onchange="updatePreviewTambah()">${options}</select>
-            </div>
-            <div class="form-group">
-                <label for="jumlah-pesan">Jumlah Porsi</label>
-                <input type="number" id="jumlah-pesan" min="1" value="1" oninput="updatePreviewTambah()">
-            </div>
-            <div class="diskon-hint-box" id="preview-tambah" style="margin-top:0;"></div>
-            <div class="aksi-group">
-                <button class="btn" onclick="prosesTambahPesanan()">+ Masukkan ke Keranjang</button>
-                <button class="btn btn-secondary" onclick="tampilkanKeranjang()">Lihat Keranjang</button>
-            </div>
-        </div>
-    `;
-    updatePreviewTambah();
-}
-
-function updatePreviewTambah() {
-    const idMenu = parseInt(document.getElementById("pilih-menu")?.value, 10);
-    const jumlah = parseInt(document.getElementById("jumlah-pesan")?.value, 10);
-    const preview = document.getElementById("preview-tambah");
-    const menu = daftarMenu.find(m => m.id === idMenu);
-    if (!menu || !preview) return;
-
-    const qty = jumlah > 0 ? jumlah : 0;
-    preview.innerHTML = `<strong>${menu.nama}</strong> × ${qty} = <strong>${formatRupiah(menu.harga * qty)}</strong>`;
-}
-
-function prosesTambahPesanan() {
-    const idMenu = parseInt(document.getElementById("pilih-menu").value, 10);
-    const jumlah = parseInt(document.getElementById("jumlah-pesan").value, 10);
-
-    if (isNaN(jumlah) || jumlah <= 0) {
-        showNotif("Jumlah harus lebih dari 0!", "error");
-        return;
-    }
-
-    const menu = daftarMenu.find(m => m.id === idMenu);
-    if (!menu) {
-        showNotif("Menu tidak ditemukan!", "error");
-        return;
-    }
-
-    const existing = keranjang.find(item => item.id === menu.id);
-    if (existing) {
-        existing.jumlah += jumlah;
-    } else {
-        keranjang.push({ id: menu.id, nama: menu.nama, harga: menu.harga, jumlah });
-    }
-
-    updateBadgeKeranjang();
-    showNotif(`${jumlah} ${menu.nama} berhasil ditambahkan ke keranjang!`, "success");
-    document.getElementById("jumlah-pesan").value = 1;
-    updatePreviewTambah();
-}
-
-/* =====================================================
-   3. LIHAT KERANJANG
-   ===================================================== */
-function renderInfoDiskon(subtotal, berhakDiskon, potongan) {
-    if (berhakDiskon) {
-        return `
-            <div class="diskon-box">
-                <span style="font-size:1.3rem;">🎉</span>
-                <div>
-                    <strong>Selamat! Anda mendapat Diskon 10%</strong> (belanja ≥ ${formatRupiah(DISKON_MINIMAL)})<br>
-                    Hemat <strong>${formatRupiah(potongan)}</strong> dari total pesanan Anda.
-                </div>
-            </div>
-        `;
-    }
-    const kurang = DISKON_MINIMAL - subtotal;
-    return `
-        <div class="diskon-hint-box">
-            💡 Tambah pesanan <strong>${formatRupiah(kurang)}</strong> lagi untuk mendapatkan otomatis <strong>Diskon 10%</strong> (min. belanja ${formatRupiah(DISKON_MINIMAL)}).
-        </div>
-    `;
-}
-
-function tampilkanKeranjang() {
-    setActiveNav("nav-keranjang");
-    if (keranjang.length === 0) {
-        document.getElementById("konten").innerHTML = `
-            <div class="section-header">
-                <h2>Keranjang Pesanan</h2>
-            </div>
-            <div class="empty-msg">
-                <span class="empty-icon">🛒</span>
-                <p>Keranjang masih kosong.</p><br>
-                <button class="btn" onclick="tampilkanMenu()">Jelajahi Menu</button>
-            </div>
-        `;
-        return;
-    }
-
-    const { subtotal, berhakDiskon, potongan, totalBayar } = hitungTotal();
-    const rows = keranjang.map((item, idx) => `
-        <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${item.nama}</strong></td>
-            <td class="num">${formatRupiah(item.harga)}</td>
-            <td class="center">${item.jumlah}</td>
-            <td class="num"><strong>${formatRupiah(item.harga * item.jumlah)}</strong></td>
-        </tr>
-    `).join("");
-
-    const diskonRow = berhakDiskon ? `
-        <tr class="discount-row">
-            <td colspan="4" class="num">Diskon 10% (Belanja ≥ Rp 50.000)</td>
-            <td class="num">- ${formatRupiah(potongan)}</td>
-        </tr>
-    ` : "";
-
-    document.getElementById("konten").innerHTML = `
-        <div class="section-header">
-            <h2>Keranjang Pesanan</h2>
-            <span class="section-sub">${pelanggan.nama} • Meja ${pelanggan.meja}</span>
-        </div>
-
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Menu</th>
-                        <th class="num">Harga</th>
-                        <th class="center">Jumlah</th>
-                        <th class="num">Subtotal</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${rows}
-                    <tr class="summary-row">
-                        <td colspan="4" class="num">Subtotal</td>
-                        <td class="num">${formatRupiah(subtotal)}</td>
-                    </tr>
-                    ${diskonRow}
-                    <tr class="total-row">
-                        <td colspan="4" class="num">Total Bayar</td>
-                        <td class="num">${formatRupiah(totalBayar)}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        ${renderInfoDiskon(subtotal, berhakDiskon, potongan)}
-
-        <div class="aksi-group">
-            <button class="btn btn-primary-green" onclick="tampilkanCheckout()">Lanjut Checkout & Bayar →</button>
-            <button class="btn btn-secondary" onclick="tampilkanKelolaKeranjang()">Ubah / Hapus Item</button>
-            <button class="btn btn-secondary" onclick="tampilkanTambahPesanan()">+ Tambah Menu</button>
-        </div>
-    `;
-}
-
-/* =====================================================
-   4. UBAH & HAPUS PESANAN
-   ===================================================== */
-function tampilkanKelolaKeranjang() {
-    setActiveNav("nav-kelola");
-    if (keranjang.length === 0) {
-        document.getElementById("konten").innerHTML = `
-            <div class="section-header">
-                <h2>Ubah & Hapus Pesanan</h2>
-            </div>
-            <div class="empty-msg">
-                <span class="empty-icon">🧺</span>
-                <p>Keranjang kosong, tidak ada pesanan yang bisa diubah.</p><br>
-                <button class="btn" onclick="tampilkanTambahPesanan()">Tambah Pesanan</button>
-            </div>
-        `;
-        return;
-    }
-
-    const rows = keranjang.map((item, idx) => `
-        <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${item.nama}</strong></td>
-            <td class="num">${formatRupiah(item.harga)}</td>
-            <td class="center">
-                <div class="stepper-group">
-                    <button class="stepper-btn" onclick="stepJumlah(${idx}, -1)" title="Kurangi">−</button>
-                    <input
-                        type="number"
-                        min="1"
-                        value="${item.jumlah}"
-                        id="ubah-jml-${idx}"
-                        onchange="ubahJumlah(${idx}, this.value)"
-                        style="width:44px; text-align:center; border:none; background:transparent; font-weight:800; font-size:0.92rem;"
-                    >
-                    <button class="stepper-btn" onclick="stepJumlah(${idx}, 1)" title="Tambah">+</button>
-                </div>
-            </td>
-            <td class="num"><strong>${formatRupiah(item.harga * item.jumlah)}</strong></td>
-            <td class="center">
-                <button class="btn btn-danger btn-small" onclick="hapusItem(${idx})">Hapus</button>
-            </td>
-        </tr>
-    `).join("");
-
-    document.getElementById("konten").innerHTML = `
-        <div class="section-header">
-            <h2>Ubah & Hapus Pesanan</h2>
-            <span class="section-sub">Sesuaikan porsi atau hapus item dari keranjang</span>
-        </div>
-
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Menu</th>
-                        <th class="num">Harga</th>
-                        <th class="center">Jumlah</th>
-                        <th class="num">Subtotal</th>
-                        <th class="center">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody>${rows}</tbody>
-            </table>
-        </div>
-
-        <div class="aksi-group">
-            <button class="btn btn-primary-green" onclick="tampilkanKeranjang()">Lihat Ringkasan Keranjang</button>
-            <button class="btn" onclick="tampilkanCheckout()">Lanjut Checkout →</button>
-        </div>
-    `;
-}
-
-function stepJumlah(idx, delta) {
-    if (!keranjang[idx]) return;
-    const nextVal = keranjang[idx].jumlah + delta;
-    if (nextVal <= 0) {
-        hapusItem(idx);
-        return;
-    }
-    keranjang[idx].jumlah = nextVal;
-    updateBadgeKeranjang();
-    tampilkanKelolaKeranjang();
-}
-
-function ubahJumlah(idx, nilaiBaru) {
-    const jumlah = parseInt(nilaiBaru, 10);
-    if (isNaN(jumlah) || jumlah <= 0) {
-        showNotif("Jumlah minimal 1! Gunakan tombol Hapus untuk menghapus item.", "error");
-        tampilkanKelolaKeranjang();
-        return;
-    }
-    keranjang[idx].jumlah = jumlah;
-    updateBadgeKeranjang();
-    showNotif(`Jumlah ${keranjang[idx].nama} diubah menjadi ${jumlah}.`, "success");
-    tampilkanKelolaKeranjang();
-}
-
-function hapusItem(idx) {
-    const namaItem = keranjang[idx].nama;
-    keranjang.splice(idx, 1);
-    updateBadgeKeranjang();
-    showNotif(`${namaItem} dihapus dari keranjang.`, "info");
-    tampilkanKelolaKeranjang();
-}
-
-/* =====================================================
-   5. CHECKOUT & PEMBAYARAN (TUNAI & QRIS)
-   ===================================================== */
-function tampilkanCheckout() {
-    setActiveNav("nav-checkout");
-    metodeBayarDipilih = null;
-
-    if (keranjang.length === 0) {
-        document.getElementById("konten").innerHTML = `
-            <div class="section-header">
-                <h2>Checkout & Pembayaran</h2>
-            </div>
-            <div class="empty-msg">
-                <span class="empty-icon">🧾</span>
-                <p>Keranjang masih kosong. Silakan pilih menu terlebih dahulu.</p><br>
-                <button class="btn" onclick="tampilkanMenu()">Lihat Menu</button>
-            </div>
-        `;
-        return;
-    }
-
-    const { subtotal, berhakDiskon, potongan, totalBayar } = hitungTotal();
-    const itemLines = keranjang.map(item => `
-        <div class="struk-line">
-            <span>${item.nama} x${item.jumlah}</span>
-            <span>${formatRupiah(item.harga * item.jumlah)}</span>
-        </div>
-    `).join("");
-
-    const diskonLine = berhakDiskon ? `
-        <div class="struk-line discount-text">
-            <span>Diskon 10% (Min. Rp 50.000)</span>
-            <span>- ${formatRupiah(potongan)}</span>
-        </div>
-    ` : "";
-
-    document.getElementById("konten").innerHTML = `
-        <div class="section-header">
-            <h2>Checkout & Pembayaran</h2>
-            <span class="section-sub">Periksa struk lalu pilih metode pembayaran</span>
-        </div>
-
-        <div class="struk">
-            <h3>STRUK PESANAN - RESTORAN PADANG</h3>
-            <div class="struk-line"><span>Nama Pelanggan</span><span>${escapeHTML(pelanggan.nama)}</span></div>
-            <div class="struk-line"><span>Nomor Meja</span><span>${escapeHTML(pelanggan.meja)}</span></div>
-            <div class="struk-line bold"><span>DETAIL PESANAN</span><span></span></div>
-            ${itemLines}
-            <div class="struk-line bold"><span>Subtotal</span><span>${formatRupiah(subtotal)}</span></div>
-            ${diskonLine}
-            <div class="struk-line bold highlight"><span>TOTAL BAYAR</span><span>${formatRupiah(totalBayar)}</span></div>
-        </div>
-
-        ${renderInfoDiskon(subtotal, berhakDiskon, potongan)}
-
-        <div class="pembayaran-section">
-            <h3 style="color:var(--primary-green); margin-bottom:6px; font-family:'Playfair Display',serif;">Pilih Metode Pembayaran</h3>
-            <p style="font-size:0.86rem; color:var(--text-muted);">Klik salah satu metode di bawah ini:</p>
-
-            <div class="metode-grid">
-                <div class="metode-card" id="card-tunai" onclick="pilihMetode('TUNAI')">
-                    <span class="icon">💵</span>
-                    <div class="label">Tunai (Cash)</div>
-                    <div class="sub">Bayar langsung & hitung kembalian</div>
-                </div>
-                <div class="metode-card" id="card-qris" onclick="pilihMetode('QRIS')">
-                    <span class="icon">📱</span>
-                    <div class="label">QRIS</div>
-                    <div class="sub">Scan kode QR e-wallet / mobile banking</div>
-                </div>
-            </div>
-
-            <div id="area-pembayaran"></div>
-        </div>
-    `;
-}
-
-function pilihMetode(metode) {
-    metodeBayarDipilih = metode;
-    const { totalBayar } = hitungTotal();
-
-    document.getElementById("card-tunai").classList.toggle("active", metode === "TUNAI");
-    document.getElementById("card-qris").classList.toggle("active", metode === "QRIS");
-
-    const area = document.getElementById("area-pembayaran");
-
-    if (metode === "TUNAI") {
-        area.innerHTML = `
-            <div style="background:#FFFDF9; padding:18px; border-radius:var(--radius-md); border:1.5px solid var(--border-soft); margin-top:12px;">
-                <div class="form-group" style="margin-bottom:12px;">
-                    <label for="input-uang-bayar">Jumlah Uang Tunai Diterima (Total: ${formatRupiah(totalBayar)})</label>
-                    <input type="number" id="input-uang-bayar" min="0" placeholder="Masukkan nominal uang, misal: 100000" oninput="hitungKembalianPreview(${totalBayar})">
-                </div>
-                <div id="preview-kembalian" style="margin-bottom:14px; font-weight:700; color:var(--primary-green); font-size:0.92rem;"></div>
-                <button class="btn btn-success" onclick="prosesBayarTunai()">✓ Konfirmasi Pembayaran Tunai</button>
-            </div>
-        `;
-        document.getElementById("input-uang-bayar").focus();
-    } else if (metode === "QRIS") {
-        area.innerHTML = `
-            <div class="qris-box">
-                <div class="qris-header-bar">
-                    <span class="qris-badge-title">QRIS STANDAR PEMBAYARAN NASIONAL</span>
-                    <span class="qris-badge-sub">Instan • Tanpa Biaya Admin</span>
-                </div>
-                <div class="qris-body">
-                    <div class="qris-merchant">RESTORAN PADANG • MEJA ${escapeHTML(pelanggan.meja).toUpperCase()}</div>
-                    <div class="qris-nmid">NMID: ID1026000889912 • A/N: ${escapeHTML(pelanggan.nama).toUpperCase()}</div>
-                    <div class="qr-frame">
-                        <canvas id="qris-canvas" width="210" height="210"></canvas>
-                    </div>
-                    <div class="qris-amount-box">
-                        <div class="qris-amount-label">Total Tagihan QRIS</div>
-                        <div class="qris-amount">${formatRupiah(totalBayar)}</div>
-                    </div>
-                    <div class="qris-steps">
-                        <strong>Cara Pembayaran QRIS:</strong><br>
-                        1. Buka aplikasi <em>mobile banking</em> atau <em>e-wallet</em> (GoPay, OVO, DANA, ShopeePay, dll).<br>
-                        2. Pilih menu <strong>Scan / Bayar QRIS</strong> lalu arahkan kamera ke kode QR di atas.<br>
-                        3. Pastikan nominal sesuai <strong>${formatRupiah(totalBayar)}</strong>, selesaikan pembayaran, lalu klik tombol konfirmasi di bawah.
-                    </div>
-                </div>
-            </div>
-            <div class="aksi-group center">
-                <button class="btn btn-success" onclick="prosesBayarQRIS()">✓ Saya Sudah Bayar via QRIS</button>
-            </div>
-            <p class="qris-confirm-note">Pesanan akan otomatis tercatat ke Riwayat Pesanan setelah dikonfirmasi.</p>
-        `;
-        gambarQRIS(`RESTORAN PADANG|MEJA:${pelanggan.meja}|NAMA:${pelanggan.nama}|TOTAL:${totalBayar}`);
-    }
-}
-
-function hitungKembalianPreview(totalBayar) {
-    const bayar = parseInt(document.getElementById("input-uang-bayar")?.value, 10);
-    const el = document.getElementById("preview-kembalian");
-    if (!el) return;
-
-    if (isNaN(bayar) || bayar <= 0) {
-        el.textContent = "";
-        return;
-    }
-    if (bayar < totalBayar) {
-        el.style.color = "#D63B3B";
-        el.textContent = `Kurang ${formatRupiah(totalBayar - bayar)} dari total tagihan.`;
-    } else {
-        el.style.color = "#15803D";
-        el.textContent = `Kembalian: ${formatRupiah(bayar - totalBayar)}`;
-    }
-}
-
-function gambarQRIS(teksPayload) {
-    const canvas = document.getElementById("qris-canvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-
-    const size = 21;
-    const cell = Math.floor(canvas.width / size);
-    const offset = Math.floor((canvas.width - cell * size) / 2);
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    let hash = 2166136261;
-    for (let i = 0; i < teksPayload.length; i++) {
-        hash ^= teksPayload.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-    }
-
-    function isFinderPattern(r, c) {
-        const inTopLeft = r < 7 && c < 7;
-        const inTopRight = r < 7 && c >= size - 7;
-        const inBottomLeft = r >= size - 7 && c < 7;
-        return inTopLeft || inTopRight || inBottomLeft;
-    }
-
-    function drawFinder(startR, startC) {
-        for (let r = 0; r < 7; r++) {
-            for (let c = 0; c < 7; c++) {
-                const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
-                const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-                ctx.fillStyle = (isBorder || isCenter) ? "#111827" : "#FFFFFF";
-                ctx.fillRect(offset + (startC + c) * cell, offset + (startR + r) * cell, cell, cell);
-            }
-        }
-    }
-
-    for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-            if (isFinderPattern(r, c)) continue;
-            const mix = (hash ^ (r * 73856093) ^ (c * 19349663) ^ ((r + c) * 83492791)) >>> 0;
-            if (mix % 2 === 0) {
-                ctx.fillStyle = "#111827";
-                ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
-            }
-        }
-    }
-
-    drawFinder(0, 0);
-    drawFinder(0, size - 7);
-    drawFinder(size - 7, 0);
-
-    const centerPx = canvas.width / 2;
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(centerPx - 22, centerPx - 13, 44, 26);
-    ctx.strokeStyle = "#1B4332";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(centerPx - 22, centerPx - 13, 44, 26);
-    ctx.fillStyle = "#1B4332";
-    ctx.font = "bold 11px sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("QRIS", centerPx, centerPx + 0.5);
-}
-
-function prosesBayarTunai() {
-    const { subtotal, berhakDiskon, potongan, totalBayar } = hitungTotal();
-    const bayar = parseInt(document.getElementById("input-uang-bayar").value, 10);
-
-    if (isNaN(bayar) || bayar <= 0) {
-        showNotif("Masukkan jumlah uang yang valid!", "error");
-        return;
-    }
-    if (bayar < totalBayar) {
-        showNotif(`Uang kurang ${formatRupiah(totalBayar - bayar)}!`, "error");
-        return;
-    }
-
-    const kembalian = bayar - totalBayar;
-    simpanTransaksi({
-        metode: "TUNAI",
-        subtotal,
-        diskon: potongan,
-        totalBayar,
-        bayar,
-        kembalian
-    });
-
-    tampilkanStrukFinal(riwayatPesanan[riwayatPesanan.length - 1]);
-}
-
-function prosesBayarQRIS() {
-    const { subtotal, berhakDiskon, potongan, totalBayar } = hitungTotal();
-
-    simpanTransaksi({
-        metode: "QRIS",
-        subtotal,
-        diskon: potongan,
-        totalBayar,
-        bayar: totalBayar,
-        kembalian: 0
-    });
-
-    tampilkanStrukFinal(riwayatPesanan[riwayatPesanan.length - 1]);
-}
-
-function simpanTransaksi({ metode, subtotal, diskon, totalBayar, bayar, kembalian }) {
-    const transaksi = {
-        id: "TRX-" + Date.now().toString().slice(-6),
-        waktu: new Date().toLocaleString("id-ID"),
-        nama: pelanggan.nama,
-        meja: pelanggan.meja,
-        items: keranjang.map(i => ({ ...i })),
-        subtotal,
-        diskon,
-        totalBayar,
-        metode,
-        bayar,
-        kembalian
-    };
-
-    riwayatPesanan.push(transaksi);
-    simpanRiwayat();
-    keranjang = [];
-    metodeBayarDipilih = null;
-    updateBadgeKeranjang();
-    showNotif(`Pembayaran ${metode} berhasil!`, "success");
-}
-
-function tampilkanStrukFinal(trx) {
-    setActiveNav(null);
-    const itemLines = trx.items.map(i => `
-        <div class="struk-line">
-            <span>${i.nama} x${i.jumlah}</span>
-            <span>${formatRupiah(i.harga * i.jumlah)}</span>
-        </div>
-    `).join("");
-
-    const diskonLine = trx.diskon > 0 ? `
-        <div class="struk-line discount-text">
-            <span>Diskon 10%</span>
-            <span>- ${formatRupiah(trx.diskon)}</span>
-        </div>
-    ` : "";
-
-    const bayarLines = trx.metode === "TUNAI"
-        ? `
-            <div class="struk-line"><span>Uang Tunai</span><span>${formatRupiah(trx.bayar)}</span></div>
-            <div class="struk-line bold highlight"><span>KEMBALIAN</span><span>${formatRupiah(trx.kembalian)}</span></div>
-          `
-        : `
-            <div class="struk-line bold highlight"><span>DIBAYAR VIA QRIS</span><span>${formatRupiah(trx.totalBayar)}</span></div>
-          `;
-
-    document.getElementById("konten").innerHTML = `
-        <div class="section-header">
-            <h2>Pembayaran Berhasil</h2>
-            <span class="section-sub">ID: ${trx.id}</span>
-        </div>
-
-        <div class="struk">
-            <h3>STRUK PEMBAYARAN LUNAS</h3>
-            <div class="struk-line"><span>ID Transaksi</span><span>${trx.id}</span></div>
-            <div class="struk-line"><span>Waktu</span><span>${trx.waktu}</span></div>
-            <div class="struk-line"><span>Pelanggan</span><span>${escapeHTML(trx.nama)} (Meja ${escapeHTML(trx.meja)})</span></div>
-            <div class="struk-line"><span>Metode Bayar</span><span>${trx.metode}</span></div>
-            <div class="struk-line bold"><span>ITEM PESANAN</span><span></span></div>
-            ${itemLines}
-            <div class="struk-line bold"><span>Subtotal</span><span>${formatRupiah(trx.subtotal)}</span></div>
-            ${diskonLine}
-            <div class="struk-line bold"><span>Total Bayar</span><span>${formatRupiah(trx.totalBayar)}</span></div>
-            ${bayarLines}
-        </div>
-
-        <div class="aksi-group no-print">
-            <button class="btn btn-primary-green" onclick="window.print()">🖨️ Cetak Struk</button>
-            <button class="btn" onclick="tampilkanMenu()">Pesan Lagi</button>
-            <button class="btn btn-secondary" onclick="tampilkanRiwayat()">Lihat Riwayat</button>
-        </div>
-    `;
-}
-
-/* =====================================================
-   6. LIHAT RIWAYAT PESANAN
-   ===================================================== */
-function tampilkanRiwayat() {
-    setActiveNav("nav-riwayat");
-    if (riwayatPesanan.length === 0) {
-        document.getElementById("konten").innerHTML = `
-            <div class="section-header">
-                <h2>Riwayat Pesanan</h2>
-            </div>
-            <div class="empty-msg">
-                <span class="empty-icon">📜</span>
-                <p>Belum ada riwayat transaksi.</p>
-            </div>
-        `;
-        return;
-    }
-
-    const cards = [...riwayatPesanan].reverse().map((trx, idx) => {
-        const nomorUrut = riwayatPesanan.length - idx;
-        const daftarItem = trx.items.map(i => `${i.nama} (${i.jumlah}x)`).join(", ");
-        const infoBayar = trx.metode === "TUNAI"
-            ? `Bayar: ${formatRupiah(trx.bayar)} | Kembali: ${formatRupiah(trx.kembalian)}`
-            : `Lunas via QRIS`;
-        const infoDiskon = trx.diskon > 0
-            ? `<br>Subtotal: ${formatRupiah(trx.subtotal)} | Diskon 10%: -${formatRupiah(trx.diskon)}`
-            : "";
-
-        return `
-            <div class="riwayat-card">
-                <h3>
-                    <span>#${nomorUrut} • ${escapeHTML(trx.nama)} (Meja ${escapeHTML(trx.meja)})</span>
-                    <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">${trx.waktu}</span>
-                </h3>
-                <div class="detail">
-                    <strong>Pesanan:</strong> ${daftarItem}${infoDiskon}<br>
-                    <strong>Total Bayar:</strong> ${formatRupiah(trx.totalBayar)} <strong>(${trx.metode})</strong><br>
-                    ${infoBayar}
-                </div>
-            </div>
-        `;
-    }).join("");
-
-    document.getElementById("konten").innerHTML = `
-        <div class="section-header">
-            <h2>Riwayat Pesanan (${riwayatPesanan.length})</h2>
-            <button class="btn btn-danger btn-small" onclick="hapusSemuaRiwayat()">Hapus Riwayat</button>
-        </div>
-        ${cards}
-    `;
-}
-
-function hapusSemuaRiwayat() {
-    if (!confirm("Yakin ingin menghapus semua riwayat pesanan?")) return;
-    riwayatPesanan = [];
-    simpanRiwayat();
-    showNotif("Semua riwayat pesanan telah dihapus.", "info");
-    tampilkanRiwayat();
-}
-
-function escapeHTML(str) {
+function escHtml(str) {
     return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -2272,7 +1477,827 @@ function escapeHTML(str) {
         .replace(/"/g, "&quot;");
 }
 
-renderSavedNameChip();
+function tambahItemKeKeranjang(idMenu, jumlah, pindahKeKeranjang = false) {
+    if (!menu[idMenu]) { notif("Menu tidak ditemukan!", "error"); return; }
+    if (!jumlah || jumlah <= 0) { notif("Jumlah harus lebih dari 0!", "error"); return; }
+
+    const existing = keranjang.find(it => it.id === idMenu);
+    if (existing) {
+        existing.jumlah += jumlah;
+        notif(`${menu[idMenu].nama} ditambah! Total: ${existing.jumlah} porsi`, "success");
+    } else {
+        keranjang.push({
+            id: idMenu,
+            nama: menu[idMenu].nama,
+            harga: menu[idMenu].harga,
+            jumlah: jumlah
+        });
+        notif(`${menu[idMenu].nama} x${jumlah} masuk ke keranjang.`, "success");
+    }
+    updateBadgeKeranjang();
+    if (pindahKeKeranjang) {
+        tampilkanKeranjang();
+    }
+}
+
+/* =====================================================
+   GENERATOR QR CODE SEDERHANA
+   ===================================================== */
+function gambarQRCode(canvas, seedText) {
+    const ctx = canvas.getContext("2d");
+    const size = canvas.width;
+    const cells = 25;
+    const cellSize = size / cells;
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
+
+    let seed = 0;
+    for (let i = 0; i < seedText.length; i++) {
+        seed = (seed * 31 + seedText.charCodeAt(i)) >>> 0;
+    }
+    function rnd() {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+    }
+
+    ctx.fillStyle = "#1E2421";
+    for (let y = 0; y < cells; y++) {
+        for (let x = 0; x < cells; x++) {
+            const inFinder =
+                (x < 7 && y < 7) ||
+                (x >= cells - 7 && y < 7) ||
+                (x < 7 && y >= cells - 7);
+            if (inFinder) continue;
+
+            if (rnd() > 0.5) {
+                ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+            }
+        }
+    }
+
+    function drawFinder(px, py) {
+        ctx.fillStyle = "#1E2421";
+        ctx.fillRect(px, py, 7 * cellSize, 7 * cellSize);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(px + cellSize, py + cellSize, 5 * cellSize, 5 * cellSize);
+        ctx.fillStyle = "#1B4332";
+        ctx.fillRect(px + 2 * cellSize, py + 2 * cellSize, 3 * cellSize, 3 * cellSize);
+    }
+    drawFinder(0, 0);
+    drawFinder((cells - 7) * cellSize, 0);
+    drawFinder(0, (cells - 7) * cellSize);
+}
+
+/* =====================================================
+   MULAI APLIKASI
+   ===================================================== */
+function mulaiAplikasi() {
+    const nama = document.getElementById("input-nama").value.trim();
+    const meja = document.getElementById("input-meja").value.trim();
+
+    if (!nama) { notif("Nama pelanggan tidak boleh kosong!", "error"); return; }
+    if (!meja) { notif("Nomor meja tidak boleh kosong!", "error"); return; }
+
+    namaPelanggan = nama;
+    nomorMeja = meja;
+    simpanNamaPelanggan(namaPelanggan);
+
+    document.getElementById("info-nama").textContent = namaPelanggan;
+    document.getElementById("info-meja").textContent = nomorMeja;
+    updateBadgeKeranjang();
+
+    document.getElementById("identitas-section").style.display = "none";
+    document.getElementById("app-section").style.display = "block";
+
+    tampilkanMenu();
+    notif(`Selamat datang, ${namaPelanggan}!`, "success");
+}
+
+/* =====================================================
+1. TAMPILKAN MENU (HORIZONTAL SWIPEABLE CAROUSEL + GAMBAR)
+   ===================================================== */
+function tampilkanMenu() {
+    setNavAktif("nav-menu");
+    const entries = Object.entries(menu);
+    currentSlideIndex = 0;
+
+    let cardsHtml = "";
+    let dotsHtml = "";
+
+    entries.forEach(([id, item], idx) => {
+        cardsHtml += `
+        <article class="menu-slide-card" data-index="${idx}">
+            <div class="menu-card-visual">
+                <span class="menu-num-badge">Menu #${id}</span>
+                <span class="menu-cat-badge">${escHtml(item.kategori)}</span>
+                ${ilustrasiMenu[id] || ""}
+            </div>
+            <div class="menu-card-body">
+                <h3 class="menu-card-title">${escHtml(item.nama)}</h3>
+                <p class="menu-card-desc">${escHtml(item.deskripsi)}</p>
+                <div class="menu-card-footer">
+                    <span class="menu-card-price-label">Harga Porsi</span>
+                    <span class="menu-card-price">${rupiah(item.harga)}</span>
+                </div>
+            </div>
+        </article>`;
+
+        dotsHtml += `<button class="carousel-dot ${idx === 0 ? "active" : ""}" aria-label="Menu ${idx + 1}" onclick="keSlideMenu(${idx})"></button>`;
+    });
+
+    const html = `
+    <div class="section-header">
+        <div>
+            <h2>🍽️ Daftar Menu Spesial</h2>
+            <p class="section-sub">Geser kartu untuk melihat hidangan, lalu pilih menu di tab <strong>2. Tambah Pesanan</strong></p>
+        </div>
+        <span class="carousel-counter" id="carousel-counter">1 / ${entries.length}</span>
+    </div>
+
+    <div class="carousel-wrapper">
+        <div class="carousel-track" id="menu-carousel-track" onscroll="updateIndikatorCarousel()">
+            ${cardsHtml}
+        </div>
+    </div>
+
+    <div class="carousel-controls">
+        <div class="carousel-nav-btns">
+            <button class="carousel-arrow" onclick="geserCarousel(-1)" title="Menu Sebelumnya">‹</button>
+            <button class="carousel-arrow" onclick="geserCarousel(1)" title="Menu Berikutnya">›</button>
+        </div>
+        <div class="carousel-dots" id="carousel-dots">
+            ${dotsHtml}
+        </div>
+        <button class="btn btn-primary-green btn-small" onclick="tampilkanTambahPesanan()">Pesan Menu →</button>
+    </div>
+    `;
+
+    document.getElementById("konten").innerHTML = html;
+}
+
+function geserCarousel(arah) {
+    const track = document.getElementById("menu-carousel-track");
+    if (!track) return;
+    const total = Object.keys(menu).length;
+    const targetIdx = Math.max(0, Math.min(total - 1, currentSlideIndex + arah));
+    keSlideMenu(targetIdx);
+}
+
+function keSlideMenu(idx) {
+    const track = document.getElementById("menu-carousel-track");
+    if (!track) return;
+    const cards = track.querySelectorAll(".menu-slide-card");
+    if (!cards[idx]) return;
+
+    currentSlideIndex = idx;
+    const card = cards[idx];
+    const scrollPos = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+    track.scrollTo({ left: Math.max(0, scrollPos), behavior: "smooth" });
+    perbaruiTampilanIndikator(idx, cards.length);
+}
+
+function updateIndikatorCarousel() {
+    const track = document.getElementById("menu-carousel-track");
+    if (!track) return;
+    const cards = track.querySelectorAll(".menu-slide-card");
+    if (!cards.length) return;
+
+    const centerTrack = track.scrollLeft + track.clientWidth / 2;
+    let closestIdx = 0;
+    let minDiff = Infinity;
+
+    cards.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const diff = Math.abs(centerTrack - cardCenter);
+        if (diff < minDiff) {
+            minDiff = diff;
+            closestIdx = idx;
+        }
+    });
+
+    currentSlideIndex = closestIdx;
+    perbaruiTampilanIndikator(closestIdx, cards.length);
+}
+
+function perbaruiTampilanIndikator(activeIdx, total) {
+    const counter = document.getElementById("carousel-counter");
+    if (counter) counter.textContent = `${activeIdx + 1} / ${total}`;
+
+    const dots = document.querySelectorAll("#carousel-dots .carousel-dot");
+    dots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === activeIdx);
+    });
+}
+
+/* =====================================================
+2. TAMBAH PESANAN (FORM CEPAT)
+   ===================================================== */
+function tampilkanTambahPesanan() {
+    setNavAktif("nav-tambah");
+    let opsi = "";
+    for (const [id, item] of Object.entries(menu)) {
+        opsi += `<option value="${id}">${id}. ${escHtml(item.nama)} - ${rupiah(item.harga)}</option>`;
+    }
+
+    const html = `
+    <div class="section-header">
+        <div>
+            <h2>➕ Tambah Pesanan</h2>
+            <p class="section-sub">Pilih menu dan tentukan jumlah porsi yang diinginkan</p>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="pilih-menu">Pilih Menu</label>
+        <select id="pilih-menu">${opsi}</select>
+    </div>
+    <div class="form-group">
+        <label for="input-jumlah">Jumlah Pesanan</label>
+        <input type="number" id="input-jumlah" min="1" value="1">
+    </div>
+    <button class="btn btn-primary-green" onclick="prosesTambahPesanan()">+ Tambah ke Keranjang</button>
+    `;
+    document.getElementById("konten").innerHTML = html;
+}
+
+function prosesTambahPesanan() {
+    const idMenu = parseInt(document.getElementById("pilih-menu").value);
+    const jumlah = parseInt(document.getElementById("input-jumlah").value);
+    tambahItemKeKeranjang(idMenu, jumlah, true);
+}
+
+/* =====================================================
+3. LIHAT KERANJANG (DENGAN DISKON 10% AKTIF)
+   ===================================================== */
+function tampilkanKeranjang() {
+    setNavAktif("nav-keranjang");
+    if (keranjang.length === 0) {
+        document.getElementById("konten").innerHTML = `
+        <div class="section-header"><h2>🛒 Keranjang Belanja</h2></div>
+        <div class="empty-msg">
+            <span class="empty-icon">🍽️</span>
+            Keranjang Anda masih kosong. Yuk pilih menu lezat terlebih dahulu!
+            <div style="margin-top:14px;">
+                <button class="btn btn-primary-green btn-small" onclick="tampilkanMenu()">Lihat Daftar Menu</button>
+            </div>
+        </div>`;
+        return;
+    }
+
+    const { subtotal, diskon, totalAkhir } = hitungRingkasanBelanja();
+
+    let rowsHtml = "";
+    keranjang.forEach((item, idx) => {
+        const subItem = item.harga * item.jumlah;
+        rowsHtml += `<tr>
+            <td class="center">${idx + 1}</td>
+            <td><strong>${escHtml(item.nama)}</strong></td>
+            <td class="num">${rupiah(item.harga)}</td>
+            <td class="center">${item.jumlah}x</td>
+            <td class="num">${rupiah(subItem)}</td>
+        </tr>`;
+    });
+
+    let diskonRowHtml = "";
+    let infoDiskonHtml = "";
+
+    if (diskon > 0) {
+        diskonRowHtml = `<tr class="discount-row">
+            <td colspan="4">🎉 Diskon 10% (Min. Belanja Rp 50.000)</td>
+            <td class="num">- ${rupiah(diskon)}</td>
+        </tr>`;
+        infoDiskonHtml = `<div class="diskon-box">
+            <span>🎊</span>
+            <div><strong>Selamat! Diskon 10% aktif!</strong> Anda hemat <strong>${rupiah(diskon)}</strong> dari total belanja.</div>
+        </div>`;
+    } else {
+        const kurang = MIN_BELANJA_DISKON - subtotal;
+        infoDiskonHtml = `<div class="diskon-hint-box">
+            💡 Tambah belanja <strong>${rupiah(kurang)}</strong> lagi untuk otomatis mendapatkan potongan <strong>Diskon 10%</strong>!
+        </div>`;
+    }
+
+    const html = `
+    <div class="section-header">
+        <div>
+            <h2>🛒 Ringkasan Keranjang</h2>
+            <p class="section-sub">Periksa pesanan Anda sebelum melakukan pembayaran</p>
+        </div>
+        <button class="btn btn-secondary btn-small" onclick="tampilkanKelolaKeranjang()">✏️ Ubah / Hapus Item</button>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th class="center">No</th>
+                    <th>Nama Menu</th>
+                    <th class="num">Harga</th>
+                    <th class="center">Jml</th>
+                    <th class="num">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rowsHtml}
+                <tr class="summary-row">
+                    <td colspan="4">Total Belanja</td>
+                    <td class="num">${rupiah(subtotal)}</td>
+                </tr>
+                ${diskonRowHtml}
+                <tr class="total-row">
+                    <td colspan="4">TOTAL YANG HARUS DIBAYAR</td>
+                    <td class="num">${rupiah(totalAkhir)}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    ${infoDiskonHtml}
+
+    <div class="aksi-group">
+        <button class="btn btn-secondary" onclick="tampilkanMenu()">+ Tambah Menu Lain</button>
+        <button class="btn btn-primary-green" onclick="tampilkanCheckout()">Lanjut Checkout & Bayar →</button>
+    </div>
+    `;
+
+    document.getElementById("konten").innerHTML = html;
+}
+
+/* =====================================================
+4. KELOLA KERANJANG (GABUNGAN UBAH JUMLAH & HAPUS MENU)
+   ===================================================== */
+function tampilkanKelolaKeranjang() {
+    setNavAktif("nav-kelola");
+    if (keranjang.length === 0) {
+        document.getElementById("konten").innerHTML = `
+        <div class="section-header"><h2>✏️ Ubah & Hapus Pesanan</h2></div>
+        <div class="empty-msg">
+            <span class="empty-icon">🧺</span>
+            Keranjang masih kosong, tidak ada pesanan yang bisa diubah atau dihapus.
+        </div>`;
+        return;
+    }
+
+    const { subtotal, diskon, totalAkhir } = hitungRingkasanBelanja();
+
+    let rowsHtml = "";
+    keranjang.forEach((item, idx) => {
+        const subItem = item.harga * item.jumlah;
+        rowsHtml += `<tr>
+            <td class="center">${idx + 1}</td>
+            <td>
+                <strong>${escHtml(item.nama)}</strong><br>
+                <span style="font-size:0.8rem;color:var(--text-muted);">${rupiah(item.harga)} / porsi</span>
+            </td>
+            <td class="center">
+                <div class="stepper-group">
+                    <button class="stepper-btn" onclick="ubahJumlahStep(${idx}, -1)" title="Kurangi">−</button>
+                    <span class="stepper-val">${item.jumlah}</span>
+                    <button class="stepper-btn" onclick="ubahJumlahStep(${idx}, 1)" title="Tambah">+</button>
+                </div>
+            </td>
+            <td class="num"><strong>${rupiah(subItem)}</strong></td>
+            <td class="center">
+                <button class="btn btn-small btn-danger" onclick="hapusItem(${idx})" title="Hapus Menu">🗑️ Hapus</button>
+            </td>
+        </tr>`;
+    });
+
+    const html = `
+    <div class="section-header">
+        <div>
+            <h2>✏️ Ubah Jumlah & Hapus Pesanan</h2>
+            <p class="section-sub">Gunakan tombol − / + untuk mengubah porsi atau klik Hapus untuk membatalkan item</p>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th class="center">No</th>
+                    <th>Menu</th>
+                    <th class="center">Ubah Jumlah</th>
+                    <th class="num">Subtotal</th>
+                    <th class="center">Hapus</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${rowsHtml}
+                <tr class="summary-row">
+                    <td colspan="3">Total Belanja</td>
+                    <td class="num" colspan="2">${rupiah(subtotal)}</td>
+                </tr>
+                ${diskon > 0 ? `<tr class="discount-row">
+                    <td colspan="3">🎉 Diskon 10%</td>
+                    <td class="num" colspan="2">- ${rupiah(diskon)}</td>
+                </tr>` : ""}
+                <tr class="total-row">
+                    <td colspan="3">Total Akhir</td>
+                    <td class="num" colspan="2">${rupiah(totalAkhir)}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="aksi-group">
+        <button class="btn btn-secondary" onclick="tampilkanKeranjang()">Lihat Ringkasan Keranjang</button>
+        <button class="btn btn-primary-green" onclick="tampilkanCheckout()">Checkout Sekarang →</button>
+    </div>
+    `;
+
+    document.getElementById("konten").innerHTML = html;
+}
+
+function ubahJumlahStep(idx, delta) {
+    if (!keranjang[idx]) return;
+    const jumlahBaru = keranjang[idx].jumlah + delta;
+
+    if (jumlahBaru <= 0) {
+        hapusItem(idx);
+        return;
+    }
+
+    keranjang[idx].jumlah = jumlahBaru;
+    updateBadgeKeranjang();
+    notif(`Jumlah ${keranjang[idx].nama} menjadi ${jumlahBaru} porsi.`, "success");
+    tampilkanKelolaKeranjang();
+}
+
+function hapusItem(idx) {
+    if (!keranjang[idx]) return;
+    const nama = keranjang[idx].nama;
+    keranjang.splice(idx, 1);
+    updateBadgeKeranjang();
+    notif(`${nama} dihapus dari keranjang.`, "info");
+    tampilkanKelolaKeranjang();
+}
+
+/* =====================================================
+5. CHECKOUT & BAYAR (DISKON 10% MEMOTONG TOTAL BAYAR)
+   ===================================================== */
+function tampilkanCheckout() {
+    setNavAktif("nav-checkout");
+    if (keranjang.length === 0) {
+        document.getElementById("konten").innerHTML = `
+        <div class="section-header"><h2>💰 Checkout & Pembayaran</h2></div>
+        <div class="empty-msg">
+            <span class="empty-icon">💳</span>
+            Keranjang masih kosong, tidak ada pesanan untuk dibayar.
+        </div>`;
+        return;
+    }
+
+    const { subtotal, diskon, totalAkhir } = hitungRingkasanBelanja();
+    totalBelanjaCheckout = subtotal;
+    diskonCheckout = diskon;
+    totalAkhirCheckout = totalAkhir;
+    metodePembayaran = null;
+
+    let detailHtml = "";
+    keranjang.forEach(it => {
+        detailHtml += `<div class="struk-line">
+            <span>${escHtml(it.nama)} x${it.jumlah}</span>
+            <span>${rupiah(it.harga * it.jumlah)}</span>
+        </div>`;
+    });
+
+    let diskonLineHtml = "";
+    let diskonBannerHtml = "";
+    if (diskonCheckout > 0) {
+        diskonLineHtml = `
+        <div class="struk-line">
+            <span>Total Belanja</span>
+            <span>${rupiah(totalBelanjaCheckout)}</span>
+        </div>
+        <div class="struk-line discount-text">
+            <span>Diskon 10% (>= Rp 50.000)</span>
+            <span>- ${rupiah(diskonCheckout)}</span>
+        </div>`;
+
+        diskonBannerHtml = `<div class="diskon-box">
+            <span>🎉</span>
+            <div>Potongan <strong>Diskon 10% (${rupiah(diskonCheckout)})</strong> sudah otomatis dikurangkan dari total tagihan Anda!</div>
+        </div>`;
+    }
+
+    const html = `
+    <div class="section-header">
+        <div>
+            <h2>💰 Checkout & Pembayaran</h2>
+            <p class="section-sub">Pilih metode pembayaran QRIS atau Tunai di bawah ini</p>
+        </div>
+    </div>
+
+    <div class="struk">
+        <h3>RINCIAN TAGIHAN</h3>
+        ${detailHtml}
+        <div style="border-top:1px dashed #B8AEA0;margin:8px 0;"></div>
+        ${diskonLineHtml}
+        <div class="struk-line bold highlight">
+            <span>TOTAL AKHIR BAYAR</span>
+            <span>${rupiah(totalAkhirCheckout)}</span>
+        </div>
+    </div>
+
+    ${diskonBannerHtml}
+
+    <div class="pembayaran-section">
+        <h3 style="color:var(--primary-green);margin-bottom:4px;font-size:1.08rem;">Pilih Metode Pembayaran</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);">Silakan pilih salah satu metode:</p>
+
+        <div class="metode-grid">
+            <div class="metode-card" id="metode-qris" onclick="pilihMetode('qris')">
+                <span class="icon">📱</span>
+                <div class="label">QRIS</div>
+                <div class="sub">Scan QR via e-wallet / m-banking</div>
+            </div>
+            <div class="metode-card" id="metode-tunai" onclick="pilihMetode('tunai')">
+                <span class="icon">💵</span>
+                <div class="label">Tunai</div>
+                <div class="sub">Bayar uang tunai di kasir</div>
+            </div>
+        </div>
+
+        <div id="area-pembayaran"></div>
+    </div>
+    `;
+    document.getElementById("konten").innerHTML = html;
+}
+
+function pilihMetode(metode) {
+    metodePembayaran = metode;
+
+    document.getElementById("metode-qris").classList.toggle("active", metode === "qris");
+    document.getElementById("metode-tunai").classList.toggle("active", metode === "tunai");
+
+    const area = document.getElementById("area-pembayaran");
+
+    if (metode === "qris") {
+        area.innerHTML = `
+            <div class="qris-box">
+                <div class="qris-header-bar">
+                    <span class="qris-badge-title">📱 QRIS</span>
+                    <span class="qris-badge-sub">Standar Pembayaran Nasional</span>
+                </div>
+                <div class="qris-body">
+                    <div class="qris-merchant">RESTORAN PADANG - WARUNG KAMI</div>
+                    <div class="qris-nmid">NMID : ID1020260088991 • Meja ${escHtml(nomorMeja)}</div>
+                    <div class="qr-frame">
+                        <canvas id="canvas-qr" width="200" height="200"></canvas>
+                    </div>
+                    <div class="qris-amount-box">
+                        <div class="qris-amount-label">Total Tagihan</div>
+                        <div class="qris-amount">${rupiah(totalAkhirCheckout)}</div>
+                        ${diskonCheckout > 0 ? `<div style="font-size:0.78rem;color:#15803D;font-weight:700;">Hemat ${rupiah(diskonCheckout)} (Diskon 10%)</div>` : ""}
+                    </div>
+                    <div class="qris-steps">
+                        <strong>Cara Pembayaran:</strong><br>
+                        1. Buka aplikasi e-wallet (GoPay, OVO, DANA, ShopeePay) atau m-banking Anda.<br>
+                        2. Pilih menu <strong>Scan QR</strong> dan arahkan kamera ke kode QR di atas.<br>
+                        3. Selesaikan pembayaran di aplikasi Anda, lalu tekan tombol konfirmasi di bawah.
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary-green btn-block" onclick="prosesCheckoutQRIS()">
+                ✓ Konfirmasi Pembayaran QRIS Selesai
+            </button>
+            <div class="qris-confirm-note">Tekan tombol ini setelah transaksi berhasil di aplikasi Anda</div>
+        `;
+        const canvas = document.getElementById("canvas-qr");
+        gambarQRCode(canvas, `${namaPelanggan}-${nomorMeja}-${totalAkhirCheckout}-${Date.now()}`);
+
+    } else if (metode === "tunai") {
+        area.innerHTML = `
+            <div class="form-group" style="margin-top:14px;">
+                <label for="input-uang">Masukkan Uang Pembayaran Tunai (Total: ${rupiah(totalAkhirCheckout)})</label>
+                <input type="number" id="input-uang" min="0" placeholder="Contoh: ${Math.ceil(totalAkhirCheckout / 10000) * 10000}">
+            </div>
+            <button class="btn btn-primary-green btn-block" onclick="prosesCheckoutTunai()">
+                💵 Proses Bayar Tunai
+            </button>
+        `;
+        document.getElementById("input-uang").focus();
+    }
+}
+
+/* Checkout QRIS: bayar pas sesuai totalAkhirCheckout */
+function prosesCheckoutQRIS() {
+    if (!metodePembayaran) {
+        notif("Pilih metode pembayaran terlebih dahulu!", "error");
+        return;
+    }
+
+    const uangBayar = totalAkhirCheckout;
+    const kembalian = 0;
+
+    simpanRiwayat(totalBelanjaCheckout, diskonCheckout, totalAkhirCheckout, uangBayar, kembalian, "QRIS");
+    keranjang = [];
+    updateBadgeKeranjang();
+    tampilkanStruk();
+    notif("Pembayaran QRIS berhasil dikonfirmasi!", "success");
+}
+
+/* Checkout Tunai: validasi terhadap totalAkhirCheckout setelah diskon */
+function prosesCheckoutTunai() {
+    const uang = parseInt(document.getElementById("input-uang").value);
+
+    if (isNaN(uang) || uang <= 0) {
+        notif("Masukkan nominal uang pembayaran yang valid!", "error");
+        return;
+    }
+    if (uang < totalAkhirCheckout) {
+        notif(`Uang kurang! Masih kurang ${rupiah(totalAkhirCheckout - uang)}`, "error");
+        return;
+    }
+
+    const kembalian = uang - totalAkhirCheckout;
+
+    simpanRiwayat(totalBelanjaCheckout, diskonCheckout, totalAkhirCheckout, uang, kembalian, "Tunai");
+    keranjang = [];
+    updateBadgeKeranjang();
+    tampilkanStruk();
+    notif("Pembayaran tunai berhasil!", "success");
+}
+
+function simpanRiwayat(totalBelanja, diskon, totalAkhir, uangBayar, kembalian, metode) {
+    riwayatPesanan.push({
+        waktu: new Date().toLocaleString("id-ID"),
+        namaPelanggan: namaPelanggan,
+        nomorMeja: nomorMeja,
+        pesanan: keranjang.map(it => ({ ...it })),
+        totalBelanja: totalBelanja,
+        diskon: diskon,
+        totalBayar: totalAkhir,
+        uangBayar: uangBayar,
+        kembalian: kembalian,
+        metode: metode
+    });
+    simpanKeStorage();
+}
+
+function tampilkanStruk() {
+    const data = riwayatPesanan[riwayatPesanan.length - 1];
+
+    let detailHtml = "";
+    data.pesanan.forEach(it => {
+        detailHtml += `<div class="struk-line">
+            <span>${escHtml(it.nama)} x${it.jumlah}</span>
+            <span>${rupiah(it.harga * it.jumlah)}</span>
+        </div>`;
+    });
+
+    let diskonHtml = "";
+    if (data.diskon > 0) {
+        diskonHtml = `<div class="struk-line discount-text">
+            <span>Diskon 10%</span>
+            <span>- ${rupiah(data.diskon)}</span>
+        </div>`;
+    }
+
+    let pembayaranHtml = "";
+    if (data.metode === "QRIS") {
+        pembayaranHtml = `
+            <div class="struk-line"><span>Metode</span><span>📱 QRIS</span></div>
+            <div class="struk-line"><span>Dibayar (QRIS)</span><span>${rupiah(data.uangBayar)}</span></div>
+            <div class="struk-line bold highlight"><span>Kembalian</span><span>Rp 0 (bayar pas)</span></div>
+        `;
+    } else {
+        pembayaranHtml = `
+            <div class="struk-line"><span>Metode</span><span>💵 Tunai</span></div>
+            <div class="struk-line"><span>Uang Tunai</span><span>${rupiah(data.uangBayar)}</span></div>
+            <div class="struk-line bold highlight"><span>Kembalian</span><span>${rupiah(data.kembalian)}</span></div>
+        `;
+    }
+
+    const strukHtml = `
+    <div class="section-header">
+        <div>
+            <h2>✅ Pembayaran Berhasil</h2>
+            <p class="section-sub">Pesanan Anda telah diterima dapur kami</p>
+        </div>
+    </div>
+
+    <div class="struk">
+        <h3>STRUK PEMBAYARAN<br><span style="font-size:0.82rem;font-weight:400;">RESTORAN PADANG</span></h3>
+        <div class="struk-line"><span>Pelanggan</span><span>${escHtml(data.namaPelanggan)}</span></div>
+        <div class="struk-line"><span>Nomor Meja</span><span>${escHtml(data.nomorMeja)}</span></div>
+        <div class="struk-line"><span>Waktu</span><span>${escHtml(data.waktu)}</span></div>
+        <div style="border-top:1px dashed #B8AEA0;margin:8px 0;"></div>
+        ${detailHtml}
+        <div class="struk-line bold"><span>Total Belanja</span><span>${rupiah(data.totalBelanja)}</span></div>
+        ${diskonHtml}
+        <div class="struk-line bold highlight"><span>TOTAL BAYAR</span><span>${rupiah(data.totalBayar)}</span></div>
+        <div style="border-top:1px dashed #B8AEA0;margin:8px 0;"></div>
+        ${pembayaranHtml}
+    </div>
+
+    <p style="text-align:center;margin-top:16px;color:var(--primary-green);font-weight:700;">
+        🙏 Tarimo kasih! Silakan tunggu hidangan diantar ke meja Anda.
+    </p>
+
+    <div class="aksi-group center no-print">
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ Cetak Struk</button>
+        <button class="btn btn-primary-green" onclick="tampilkanMenu()">Pesan Menu Lagi</button>
+    </div>
+    `;
+
+    document.getElementById("konten").innerHTML = strukHtml;
+}
+
+/* =====================================================
+6. LIHAT RIWAYAT PESANAN
+   ===================================================== */
+function tampilkanRiwayat() {
+    setNavAktif("nav-riwayat");
+    if (riwayatPesanan.length === 0) {
+        document.getElementById("konten").innerHTML = `
+        <div class="section-header"><h2>📜 Riwayat Pesanan</h2></div>
+        <div class="empty-msg">
+            <span class="empty-icon">📋</span>
+            Belum ada riwayat transaksi yang tersimpan.
+        </div>`;
+        return;
+    }
+
+    let html = `
+    <div class="section-header">
+        <div>
+            <h2>📜 Riwayat Pesanan</h2>
+            <p class="section-sub">Catatan transaksi yang telah dibayar</p>
+        </div>
+        <button class="btn btn-danger btn-small" onclick="hapusSemuaRiwayat()">🗑️ Hapus Riwayat</button>
+    </div>`;
+
+    riwayatPesanan.forEach((p, i) => {
+        let detail = "";
+        p.pesanan.forEach(it => {
+            detail += `• ${escHtml(it.nama)} x${it.jumlah} = ${rupiah(it.harga * it.jumlah)}<br>`;
+        });
+
+        const totalBelanja = p.totalBelanja ?? p.total ?? p.totalBayar;
+        const diskon = p.diskon ?? 0;
+
+        let diskonStr = diskon > 0
+            ? `<strong>Total Belanja:</strong> ${rupiah(totalBelanja)}<br>
+               <span style="color:#15803D;font-weight:700;"><strong>Diskon 10%:</strong> - ${rupiah(diskon)}</span><br>`
+            : "";
+
+        const metodeStr = p.metode === "QRIS" ? "📱 QRIS" : "💵 Tunai";
+
+        const bayarStr = p.metode === "QRIS"
+            ? `<strong>Dibayar QRIS:</strong> ${rupiah(p.uangBayar)} &nbsp;|&nbsp; <strong>Kembalian:</strong> Rp 0`
+            : `<strong>Uang Bayar:</strong> ${rupiah(p.uangBayar)} &nbsp;|&nbsp; <strong>Kembalian:</strong> ${rupiah(p.kembalian)}`;
+
+        html += `
+        <div class="riwayat-card">
+            <h3>
+                <span>Pesanan #${i + 1} — ${escHtml(p.namaPelanggan)} (Meja ${escHtml(p.nomorMeja)})</span>
+                <span style="font-size:0.8rem;font-weight:600;color:var(--text-muted);">${escHtml(p.waktu || "")}</span>
+            </h3>
+            <div class="detail">
+                <strong>Metode:</strong> ${metodeStr}<br>
+                <strong>Rincian Menu:</strong><br>
+                ${detail}
+                ${diskonStr}
+                <strong>Total Akhir Bayar:</strong> <span style="color:var(--primary-green);font-weight:800;">${rupiah(p.totalBayar)}</span><br>
+                ${bayarStr}
+            </div>
+        </div>`;
+    });
+
+    document.getElementById("konten").innerHTML = html;
+}
+
+function hapusSemuaRiwayat() {
+    riwayatPesanan = [];
+    simpanKeStorage();
+    notif("Semua riwayat pesanan berhasil dihapus.", "info");
+    tampilkanRiwayat();
+}
+
+/* =====================================================
+0. KELUAR
+   ===================================================== */
+function keluar() {
+    keranjang = [];
+    namaPelanggan = "";
+    nomorMeja = "";
+    metodePembayaran = null;
+    totalBelanjaCheckout = 0;
+    diskonCheckout = 0;
+    totalAkhirCheckout = 0;
+    setNavAktif(null);
+
+    document.getElementById("input-meja").value = "";
+    document.getElementById("konten").innerHTML = "";
+    document.getElementById("app-section").style.display = "none";
+    document.getElementById("identitas-section").style.display = "block";
+    renderSaranNama();
+
+    notif("Anda telah keluar dari sesi pemesanan.", "info");
+}
 </script>
+
 </body>
 </html>
