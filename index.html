@@ -215,7 +215,7 @@
         padding: 13px 15px;
         border: 2px solid var(--border-soft);
         border-radius: var(--radius-sm);
-        font-size: 16px; /* Mencegah auto-zoom di iOS/Android */
+        font-size: 16px;
         background: #FFFDF9;
         color: var(--text-dark);
         transition: all 0.2s;
@@ -425,7 +425,6 @@
         margin: 8px 0 16px;
     }
 
-    /* Default Desktop & Laptop: Grid 3 Kolom yang rapi */
     .carousel-track {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -607,14 +606,6 @@
         width: 20px;
         border-radius: 999px;
         background: var(--accent-terracotta);
-    }
-
-    /* ================= FORM TAMBAH PESANAN (DESKTOP 2 KOLOM) ================= */
-    .order-form-grid {
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        gap: 16px;
-        max-width: 680px;
     }
 
     /* ================= TABEL & KERANJANG ================= */
@@ -1078,7 +1069,6 @@
             padding: 18px 14px;
         }
 
-        /* Ubah grid menjadi horizontal swipeable carousel di HP */
         .carousel-track {
             display: flex;
             gap: 14px;
@@ -1112,11 +1102,6 @@
         .carousel-dots,
         .mobile-only-counter {
             display: inline-flex;
-        }
-
-        .order-form-grid {
-            grid-template-columns: 1fr;
-            gap: 0;
         }
 
         .metode-grid {
@@ -1209,11 +1194,10 @@
 
         <nav class="main-menu">
             <button id="nav-menu" onclick="tampilkanMenu()">1. Tampilkan Menu</button>
-            <button id="nav-tambah" onclick="tampilkanTambahPesanan()">2. Tambah Pesanan</button>
-            <button id="nav-keranjang" onclick="tampilkanKeranjang()">3. Lihat Keranjang</button>
-            <button id="nav-kelola" onclick="tampilkanKelolaKeranjang()">4. Ubah & Hapus Pesanan</button>
-            <button id="nav-checkout" onclick="tampilkanCheckout()">5. Checkout & Bayar</button>
-            <button id="nav-riwayat" onclick="tampilkanRiwayat()">6. Lihat Riwayat Pesanan</button>
+            <button id="nav-keranjang" onclick="tampilkanKeranjang()">2. Lihat Keranjang</button>
+            <button id="nav-kelola" onclick="tampilkanKelolaKeranjang()">3. Ubah & Hapus Pesanan</button>
+            <button id="nav-checkout" onclick="tampilkanCheckout()">4. Checkout & Bayar</button>
+            <button id="nav-riwayat" onclick="tampilkanRiwayat()">5. Lihat Riwayat Pesanan</button>
             <button class="keluar" onclick="keluar()">0. Keluar</button>
         </nav>
 
@@ -1613,7 +1597,7 @@ function tampilkanMenu() {
     <div class="section-header">
         <div>
             <h2>🍽️ Daftar Menu Spesial</h2>
-            <p class="section-sub">Klik <strong>+ Pesan</strong> langsung pada menu pilihan atau atur jumlah di tab <strong>2. Tambah Pesanan</strong></p>
+            <p class="section-sub">Klik <strong>+ Pesan</strong> pada menu pilihan, lalu atur porsi di <strong>Ubah & Hapus Pesanan</strong></p>
         </div>
         <span class="carousel-counter mobile-only-counter" id="carousel-counter">1 / ${entries.length}</span>
     </div>
@@ -1694,45 +1678,7 @@ function perbaruiTampilanIndikator(activeIdx, total) {
 }
 
 /* =====================================================
-2. TAMBAH PESANAN (FORM CEPAT)
-   ===================================================== */
-function tampilkanTambahPesanan() {
-    setNavAktif("nav-tambah");
-    let opsi = "";
-    for (const [id, item] of Object.entries(menu)) {
-        opsi += `<option value="${id}">${id}. ${escHtml(item.nama)} - ${rupiah(item.harga)}</option>`;
-    }
-
-    const html = `
-    <div class="section-header">
-        <div>
-            <h2>➕ Tambah Pesanan</h2>
-            <p class="section-sub">Pilih menu dan tentukan jumlah porsi yang diinginkan</p>
-        </div>
-    </div>
-    <div class="order-form-grid">
-        <div class="form-group">
-            <label for="pilih-menu">Pilih Menu</label>
-            <select id="pilih-menu">${opsi}</select>
-        </div>
-        <div class="form-group">
-            <label for="input-jumlah">Jumlah Porsi</label>
-            <input type="number" id="input-jumlah" inputmode="numeric" min="1" value="1">
-        </div>
-    </div>
-    <button class="btn btn-primary-green" onclick="prosesTambahPesanan()">+ Tambah ke Keranjang</button>
-    `;
-    document.getElementById("konten").innerHTML = html;
-}
-
-function prosesTambahPesanan() {
-    const idMenu = parseInt(document.getElementById("pilih-menu").value);
-    const jumlah = parseInt(document.getElementById("input-jumlah").value);
-    tambahItemKeKeranjang(idMenu, jumlah, true);
-}
-
-/* =====================================================
-3. LIHAT KERANJANG (DENGAN DISKON 10% AKTIF)
+2. LIHAT KERANJANG (DENGAN DISKON 10% AKTIF)
    ===================================================== */
 function tampilkanKeranjang() {
     setNavAktif("nav-keranjang");
@@ -1829,7 +1775,7 @@ function tampilkanKeranjang() {
 }
 
 /* =====================================================
-4. KELOLA KERANJANG (GABUNGAN UBAH JUMLAH & HAPUS MENU)
+3. KELOLA KERANJANG (GABUNGAN UBAH JUMLAH & HAPUS MENU)
    ===================================================== */
 function tampilkanKelolaKeranjang() {
     setNavAktif("nav-kelola");
@@ -1939,7 +1885,7 @@ function hapusItem(idx) {
 }
 
 /* =====================================================
-5. CHECKOUT & BAYAR (2 KOLOM DI LAPTOP, 1 KOLOM DI HP)
+4. CHECKOUT & BAYAR (2 KOLOM DI LAPTOP, 1 KOLOM DI HP)
    ===================================================== */
 function tampilkanCheckout() {
     setNavAktif("nav-checkout");
@@ -2212,7 +2158,7 @@ function tampilkanStruk() {
 }
 
 /* =====================================================
-6. LIHAT RIWAYAT PESANAN
+5. LIHAT RIWAYAT PESANAN
    ===================================================== */
 function tampilkanRiwayat() {
     setNavAktif("nav-riwayat");
