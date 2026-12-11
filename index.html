@@ -1,30 +1,3 @@
-Kode sudah diperbarui agar **100% responsif untuk Laptop (Desktop), Tablet, maupun HP (Mobile)** tanpa menghilangkan satu pun fungsi atau ilustrasi menu dari file aslimu.
-
-### Ringkasan Penyesuaian Responsif (Laptop & HP)
-
-* **Pembersihan Duplikasi CSS & Syntax:** Menghapus blok CSS yang terduplikasi (`body`, `.container`, `header`, `.menu-slide-card`) dan menutup kurung kurawal `.carousel-dots` yang sebelumnya terbuka agar aturan responsif di bawahnya terbaca sempurna oleh browser.
-* **Tampilan Laptop (`>= 900px`):**
-* Lebar kontainer diperluas menjadi `max-width: 1120px` agar lega di layar laptop.
-* Kartu menu ditampilkan dalam **grid 3 kolom** yang rapi dan proporsional tanpa perlu digeser manual, lengkap dengan tombol cepat **"+ Pesan"** langsung di setiap kartu menu.
-
-
-* **Tampilan Tablet (`601px – 899px`):**
-* Kartu menu otomatis menyesuaikan menjadi **grid 2 kolom** dengan tata letak tombol dan tabel yang lapang.
-
-
-* **Tampilan HP (`<= 600px`):**
-* Kartu menu berubah menjadi **carousel geser horizontal (*swipeable*)** dengan `scroll-snap-type: x mandatory` dan kontrol titik/panah yang nyaman di jempol.
-* Ukuran font `input` dan `select` diatur minimal `16px` agar layar HP (terutama iPhone/Safari) tidak otomatis *zoom-in* saat mengetik nama atau nomor meja.
-* Tabel keranjang dan kelola pesanan otomatis berubah menjadi **kartu bertumpuk (*stacked card*)** pada layar HP kecil sehingga tidak perlu *scroll* tabel ke samping, serta tombol aksi melebar penuh (`width: 100%`).
-* Notifikasi melayang (`#notif`) menyesuaikan lebar layar HP agar tidak terpotong di tepi kanan.
-
-
-
----
-
-### Kode HTML Lengkap (Siap Simpan & Jalankan)
-
-```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
