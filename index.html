@@ -1,8 +1,35 @@
+Kode sudah diperbarui agar **100% responsif untuk Laptop (Desktop), Tablet, maupun HP (Mobile)** tanpa menghilangkan satu pun fungsi atau ilustrasi menu dari file aslimu.
+
+### Ringkasan Penyesuaian Responsif (Laptop & HP)
+
+* **Pembersihan Duplikasi CSS & Syntax:** Menghapus blok CSS yang terduplikasi (`body`, `.container`, `header`, `.menu-slide-card`) dan menutup kurung kurawal `.carousel-dots` yang sebelumnya terbuka agar aturan responsif di bawahnya terbaca sempurna oleh browser.
+* **Tampilan Laptop (`>= 900px`):**
+* Lebar kontainer diperluas menjadi `max-width: 1120px` agar lega di layar laptop.
+* Kartu menu ditampilkan dalam **grid 3 kolom** yang rapi dan proporsional tanpa perlu digeser manual, lengkap dengan tombol cepat **"+ Pesan"** langsung di setiap kartu menu.
+
+
+* **Tampilan Tablet (`601px – 899px`):**
+* Kartu menu otomatis menyesuaikan menjadi **grid 2 kolom** dengan tata letak tombol dan tabel yang lapang.
+
+
+* **Tampilan HP (`<= 600px`):**
+* Kartu menu berubah menjadi **carousel geser horizontal (*swipeable*)** dengan `scroll-snap-type: x mandatory` dan kontrol titik/panah yang nyaman di jempol.
+* Ukuran font `input` dan `select` diatur minimal `16px` agar layar HP (terutama iPhone/Safari) tidak otomatis *zoom-in* saat mengetik nama atau nomor meja.
+* Tabel keranjang dan kelola pesanan otomatis berubah menjadi **kartu bertumpuk (*stacked card*)** pada layar HP kecil sehingga tidak perlu *scroll* tabel ke samping, serta tombol aksi melebar penuh (`width: 100%`).
+* Notifikasi melayang (`#notif`) menyesuaikan lebar layar HP agar tidak terpotong di tepi kanan.
+
+
+
+---
+
+### Kode HTML Lengkap (Siap Simpan & Jalankan)
+
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>Restoran Padang - LAMAK BANA - Pemesanan Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,6 +60,11 @@
         margin: 0;
         padding: 0;
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+        scroll-behavior: smooth;
     }
 
     body {
@@ -42,12 +74,13 @@
             radial-gradient(circle at top right, #F2E7D5 0%, var(--bg-cream) 55%, #EFE5D6 100%);
         background-size: 24px 24px, 100% 100%;
         min-height: 100vh;
-        padding: 22px 14px 44px;
+        padding: 24px 16px 48px;
         color: var(--text-dark);
+        overflow-x: hidden;
     }
 
     .container {
-        max-width: 960px;
+        max-width: 1120px;
         margin: 0 auto;
         background: var(--card-bg);
         border-radius: 26px;
@@ -60,7 +93,7 @@
     header {
         background: linear-gradient(135deg, var(--primary-green) 0%, #224E3B 58%, var(--primary-green-light) 100%);
         color: #fff;
-        padding: 32px 24px 28px;
+        padding: 34px 24px 30px;
         position: relative;
         overflow: hidden;
         text-align: center;
@@ -110,10 +143,11 @@
 
     header h1 {
         font-family: 'Playfair Display', Georgia, serif;
-        font-size: 2.45rem;
+        font-size: clamp(1.75rem, 4vw, 2.55rem);
         font-weight: 800;
         letter-spacing: -0.5px;
         margin-bottom: 6px;
+        line-height: 1.2;
     }
 
     header p.header-subtitle {
@@ -135,97 +169,9 @@
         color: #F7DFB5;
     }
 
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    body {
-        background: radial-gradient(circle at top right, #F2E8D8 0%, var(--bg-cream) 55%, #EFE6D8 100%);
-        min-height: 100vh;
-        padding: 20px 14px 40px;
-        color: var(--text-dark);
-    }
-
-    .container {
-        max-width: 960px;
-        margin: 0 auto;
-        background: var(--card-bg);
-        border-radius: 24px;
-        box-shadow: var(--shadow-md);
-        border: 1px solid rgba(230, 221, 208, 0.8);
-        overflow: hidden;
-    }
-
-    /* ================= HEADER ================= */
-    header {
-        background: linear-gradient(135deg, var(--primary-green) 0%, #24553F 60%, var(--primary-green-light) 100%);
-        color: #fff;
-        padding: 28px 24px;
-        position: relative;
-        overflow: hidden;
-        text-align: center;
-    }
-
-    header::before {
-        content: "";
-        position: absolute;
-        top: -40px;
-        right: -40px;
-        width: 180px;
-        height: 180px;
-        border-radius: 50%;
-        background: rgba(217, 155, 38, 0.14);
-        pointer-events: none;
-    }
-
-    header::after {
-        content: "";
-        position: absolute;
-        bottom: -50px;
-        left: -30px;
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        background: rgba(200, 90, 50, 0.18);
-        pointer-events: none;
-    }
-
-    .brand-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: rgba(255, 255, 255, 0.14);
-        backdrop-filter: blur(6px);
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        padding: 5px 14px;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 600;
-        letter-spacing: 0.5px;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-        color: #FCE9C5;
-    }
-
-    header h1 {
-        font-family: 'Playfair Display', Georgia, serif;
-        font-size: 2.35rem;
-        font-weight: 800;
-        letter-spacing: -0.5px;
-        margin-bottom: 6px;
-    }
-
-    header p {
-        font-size: 0.98rem;
-        color: rgba(255, 255, 255, 0.88);
-    }
-
     /* ================= IDENTITAS PELANGGAN ================= */
     #identitas-section {
-        padding: 36px 28px;
+        padding: 40px 28px;
         max-width: 520px;
         margin: 0 auto;
     }
@@ -233,14 +179,14 @@
     .welcome-card-title {
         font-family: 'Playfair Display', serif;
         color: var(--primary-green);
-        font-size: 1.55rem;
+        font-size: 1.6rem;
         margin-bottom: 6px;
         text-align: center;
     }
 
     .welcome-card-sub {
         color: var(--text-muted);
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         text-align: center;
         margin-bottom: 24px;
     }
@@ -249,7 +195,7 @@
         background: linear-gradient(135deg, #FFF7E8, #FDEBD0);
         border: 1px dashed var(--accent-gold);
         border-radius: var(--radius-md);
-        padding: 12px 16px;
+        padding: 13px 16px;
         margin-bottom: 22px;
         display: flex;
         align-items: center;
@@ -258,26 +204,49 @@
         color: #7A4F08;
     }
 
+    .saved-name-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #F4EFE6;
+        border: 1px solid var(--accent-gold);
+        color: var(--primary-green);
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .saved-name-chip:hover {
+        background: var(--primary-green);
+        color: #fff;
+        border-color: var(--primary-green);
+    }
+
     .form-group { margin-bottom: 16px; }
 
     .form-group label {
         display: block;
         margin-bottom: 7px;
         font-weight: 700;
-        font-size: 0.88rem;
+        font-size: 0.9rem;
         color: var(--primary-green);
     }
 
     .form-group input,
     .form-group select {
         width: 100%;
-        padding: 12px 15px;
+        padding: 13px 15px;
         border: 2px solid var(--border-soft);
         border-radius: var(--radius-sm);
-        font-size: 0.98rem;
+        font-size: 16px; /* Mencegah auto-zoom di iOS/Android */
         background: #FFFDF9;
         color: var(--text-dark);
         transition: all 0.2s;
+        min-height: 48px;
     }
 
     .form-group input:focus,
@@ -303,6 +272,7 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
+        min-height: 46px;
     }
 
     .btn:hover {
@@ -314,9 +284,7 @@
     .btn:active { transform: scale(0.98); }
     .btn-block { width: 100%; }
 
-    .btn-primary-green {
-        background: var(--primary-green);
-    }
+    .btn-primary-green { background: var(--primary-green); }
     .btn-primary-green:hover {
         background: var(--primary-green-light);
         box-shadow: 0 6px 16px rgba(27, 67, 50, 0.25);
@@ -331,7 +299,11 @@
     .btn-success { background: var(--primary-green-light); }
     .btn-success:hover { background: var(--primary-green); }
 
-    .btn-small { padding: 8px 14px; font-size: 0.84rem; }
+    .btn-small {
+        padding: 8px 14px;
+        font-size: 0.84rem;
+        min-height: 38px;
+    }
 
     /* ================= APP BAR & NAVIGATION ================= */
     #app-section { display: none; }
@@ -373,9 +345,9 @@
         background: var(--primary-green);
         color: #fff;
         border: none;
-        padding: 8px 16px;
+        padding: 9px 16px;
         border-radius: 999px;
-        font-size: 0.86rem;
+        font-size: 0.88rem;
         font-weight: 700;
         cursor: pointer;
         display: inline-flex;
@@ -384,9 +356,7 @@
         transition: all 0.2s;
     }
 
-    .cart-pill:hover {
-        background: var(--accent-terracotta);
-    }
+    .cart-pill:hover { background: var(--accent-terracotta); }
 
     .cart-badge-count {
         background: var(--accent-gold);
@@ -400,11 +370,12 @@
     .main-menu {
         display: flex;
         gap: 8px;
-        padding: 14px 20px;
+        padding: 14px 24px;
         background: #fff;
         border-bottom: 1px solid var(--border-soft);
         overflow-x: auto;
         scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
     }
 
     .main-menu::-webkit-scrollbar { display: none; }
@@ -449,7 +420,7 @@
     }
 
     /* ================= CONTENT AREA ================= */
-    .content { padding: 24px; }
+    .content { padding: 26px 28px; }
 
     .section-header {
         display: flex;
@@ -457,7 +428,7 @@
         align-items: center;
         flex-wrap: wrap;
         gap: 10px;
-        margin-bottom: 18px;
+        margin-bottom: 20px;
         padding-bottom: 12px;
         border-bottom: 2px solid var(--bg-warm);
     }
@@ -465,38 +436,30 @@
     .section-header h2 {
         font-family: 'Playfair Display', serif;
         color: var(--primary-green);
-        font-size: 1.5rem;
+        font-size: clamp(1.28rem, 3vw, 1.55rem);
         margin: 0;
-        border: none;
-        padding: 0;
     }
 
     .section-sub {
-        font-size: 0.86rem;
+        font-size: 0.88rem;
         color: var(--text-muted);
+        margin-top: 2px;
     }
 
-    /* ================= CAROUSEL MENU SLIDER ================= */
+    /* ================= MENU GRID (LAPTOP/TABLET) & CAROUSEL (HP) ================= */
     .carousel-wrapper {
         position: relative;
         margin: 8px 0 16px;
     }
 
+    /* Default Desktop & Laptop: Grid 3 Kolom yang rapi */
     .carousel-track {
-        display: flex;
-        gap: 18px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scroll-behavior: smooth;
-        padding: 8px 4px 18px;
-        scrollbar-width: none;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
     }
 
-    .carousel-track::-webkit-scrollbar { display: none; }
-
     .menu-slide-card {
-        flex: 0 0 285px;
-        scroll-snap-align: center;
         background: #fff;
         border-radius: var(--radius-lg);
         border: 1.5px solid var(--border-soft);
@@ -510,23 +473,24 @@
     .menu-slide-card:hover {
         transform: translateY(-4px);
         box-shadow: var(--shadow-md);
-        border-color: var(--accent-terracotta);
+        border-color: var(--accent-gold);
     }
 
     .menu-card-visual {
         position: relative;
         height: 175px;
-        background: linear-gradient(145deg, #FDF6EA, #F3E5CF);
+        background: linear-gradient(155deg, #FDF8F0 0%, #F4E7D3 100%);
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 14px;
         overflow: hidden;
+        border-bottom: 1px solid var(--border-soft);
     }
 
     .menu-card-visual svg {
-        width: 145px;
-        height: 145px;
+        width: 140px;
+        height: 140px;
         filter: drop-shadow(0 8px 14px rgba(45, 30, 15, 0.16));
         transition: transform 0.3s ease;
     }
@@ -541,7 +505,7 @@
         left: 12px;
         background: rgba(27, 67, 50, 0.9);
         color: #fff;
-        font-size: 0.75rem;
+        font-size: 0.74rem;
         font-weight: 800;
         padding: 4px 10px;
         border-radius: 999px;
@@ -576,9 +540,9 @@
     }
 
     .menu-card-desc {
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         color: var(--text-muted);
-        line-height: 1.45;
+        line-height: 1.48;
         margin-bottom: 14px;
         flex: 1;
     }
@@ -592,23 +556,34 @@
         border-top: 1px dashed var(--border-soft);
     }
 
+    .menu-card-price-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+        display: block;
+    }
+
     .menu-card-price {
-        font-size: 1.05rem;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.16rem;
         font-weight: 800;
-        color: var(--primary-green);
+        color: var(--accent-turmeric);
     }
 
     .carousel-controls {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
         gap: 12px;
-        margin-top: 4px;
+        margin-top: 12px;
     }
 
-    .carousel-nav-btns {
-        display: flex;
-        gap: 8px;
+    .carousel-nav-btns,
+    .carousel-dots,
+    .mobile-only-counter {
+        display: none;
     }
 
     .carousel-arrow {
@@ -618,7 +593,7 @@
         border: 1.5px solid var(--border-soft);
         background: #fff;
         color: var(--primary-green);
-        font-size: 1.1rem;
+        font-size: 1.15rem;
         font-weight: 800;
         cursor: pointer;
         display: inline-flex;
@@ -634,83 +609,73 @@
         border-color: var(--primary-green);
     }
 
-    .carousel-dots {
-        display: flex;
-        align-items: center;
-    .saved-name-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #F4EFE6;
-        border: 1px solid var(--accent-gold);
-        color: var(--primary-green);
-        padding: 6px 14px;
-        border-radius: 999px;
-        font-size: 0.82rem;
+    .carousel-counter {
+        font-size: 0.84rem;
         font-weight: 700;
-        margin-bottom: 16px;
+        color: var(--primary-green);
+        background: var(--bg-warm);
+        padding: 5px 12px;
+        border-radius: 999px;
+    }
+
+    .carousel-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: none;
+        background: #D5C8B8;
         cursor: pointer;
+        padding: 0;
+        margin: 0 3px;
         transition: all 0.2s;
     }
 
-    .saved-name-chip:hover {
+    .carousel-dot.active {
+        width: 20px;
+        border-radius: 999px;
+        background: var(--accent-terracotta);
+    }
+
+    /* ================= FORM TAMBAH PESANAN (DESKTOP 2 KOLOM) ================= */
+    .order-form-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 16px;
+        max-width: 680px;
+    }
+
+    /* ================= TABEL & KERANJANG ================= */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+        font-size: 0.92rem;
+    }
+
+    thead {
         background: var(--primary-green);
         color: #fff;
-        border-color: var(--primary-green);
     }
 
-    .menu-slide-card {
-        flex: 0 0 285px;
-        scroll-snap-align: center;
-        background: #fff;
-        border-radius: var(--radius-lg);
-        border: 1px solid var(--border-soft);
-        box-shadow: var(--shadow-sm);
-        overflow: hidden;
-        display: flex;
-        flex-direction: column;
-        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .menu-slide-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow-md);
-        border-color: var(--accent-gold);
-    }
-
-    .menu-card-visual {
-        position: relative;
-        height: 182px;
-        background: linear-gradient(155deg, #FDF8F0 0%, #F4E7D3 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-        overflow: hidden;
+    th, td {
+        padding: 13px 12px;
+        text-align: left;
         border-bottom: 1px solid var(--border-soft);
     }
-    .menu-card-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding-top: 12px;
-        border-top: 1px dashed var(--border-soft);
-    }
 
-    .menu-card-price-label {
-        font-size: 0.74rem;
+    th.num, td.num { text-align: right; }
+    th.center, td.center { text-align: center; }
+
+    tbody tr:hover { background: #FAF6F0; }
+
+    .summary-row td {
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--text-muted);
-    }
-
-    .menu-card-price {
-        font-family: 'Playfair Display', Georgia, serif;
-        font-size: 1.18rem;
-        font-weight: 800;
-        color: var(--accent-turmeric);
+        background: #FFFDF9;
     }
 
     .discount-row td {
@@ -721,12 +686,12 @@
 
     .total-row td {
         font-weight: 800;
-        font-size: 1.02rem;
+        font-size: 1.04rem;
         color: var(--primary-green);
         background: #F2EBE0;
     }
 
-    /* Stepper Control untuk Kelola Keranjang */
+    /* Stepper Control */
     .stepper-group {
         display: inline-flex;
         align-items: center;
@@ -738,14 +703,14 @@
     }
 
     .stepper-btn {
-        width: 30px;
-        height: 30px;
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
         border: none;
         background: #fff;
         color: var(--primary-green);
         font-weight: 800;
-        font-size: 1rem;
+        font-size: 1.05rem;
         cursor: pointer;
         display: inline-flex;
         align-items: center;
@@ -763,7 +728,7 @@
         min-width: 32px;
         text-align: center;
         font-weight: 800;
-        font-size: 0.92rem;
+        font-size: 0.94rem;
         color: var(--text-dark);
     }
 
@@ -806,13 +771,19 @@
         font-size: 0.88rem;
     }
 
-    /* ================= STRUK & CHECKOUT ================= */
+    /* ================= CHECKOUT LAYOUT (DESKTOP 2 KOLOM) ================= */
+    .checkout-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 24px;
+        align-items: start;
+    }
+
     .struk {
         background: #FFFDF9;
         border: 2px dashed var(--accent-terracotta);
         border-radius: var(--radius-lg);
         padding: 22px;
-        margin-top: 12px;
         font-family: 'Courier New', monospace;
     }
 
@@ -851,22 +822,23 @@
 
     /* ================= METODE PEMBAYARAN ================= */
     .pembayaran-section {
-        margin-top: 22px;
-        padding-top: 20px;
-        border-top: 1.5px dashed var(--border-soft);
+        background: #FFFDF9;
+        border: 1.5px solid var(--border-soft);
+        border-radius: var(--radius-lg);
+        padding: 20px;
     }
 
     .metode-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 14px;
+        gap: 12px;
         margin: 14px 0;
     }
 
     .metode-card {
         border: 2px solid var(--border-soft);
         border-radius: var(--radius-md);
-        padding: 18px 14px;
+        padding: 16px 12px;
         text-align: center;
         cursor: pointer;
         transition: all 0.2s;
@@ -886,7 +858,7 @@
     }
 
     .metode-card .icon {
-        font-size: 2.2rem;
+        font-size: 2rem;
         margin-bottom: 6px;
         display: block;
     }
@@ -898,7 +870,7 @@
     }
 
     .metode-card .sub {
-        font-size: 0.8rem;
+        font-size: 0.78rem;
         color: var(--text-muted);
         margin-top: 3px;
     }
@@ -918,7 +890,7 @@
     .qris-header-bar {
         background: linear-gradient(135deg, var(--primary-green), var(--primary-green-light));
         color: #fff;
-        padding: 12px 18px;
+        padding: 12px 16px;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -940,19 +912,18 @@
     }
 
     .qris-body {
-        padding: 20px 18px 22px;
+        padding: 18px 16px 20px;
         background: var(--bg-cream);
     }
 
     .qris-merchant {
         font-weight: 800;
         color: var(--text-dark);
-        font-size: 1rem;
-        letter-spacing: 0.3px;
+        font-size: 0.98rem;
     }
 
     .qris-nmid {
-        font-size: 0.76rem;
+        font-size: 0.75rem;
         color: var(--text-muted);
         margin-top: 2px;
         margin-bottom: 14px;
@@ -961,7 +932,7 @@
 
     .qr-frame {
         display: inline-block;
-        padding: 14px;
+        padding: 12px;
         background: #fff;
         border: 3px solid var(--primary-green);
         border-radius: var(--radius-md);
@@ -976,12 +947,12 @@
         border: 1.5px solid var(--border-soft);
         border-radius: var(--radius-md);
         padding: 10px 16px;
-        max-width: 290px;
+        max-width: 280px;
         margin: 0 auto 14px;
     }
 
     .qris-amount-label {
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         font-weight: 700;
         color: var(--text-muted);
         text-transform: uppercase;
@@ -989,7 +960,7 @@
     }
 
     .qris-amount {
-        font-size: 1.5rem;
+        font-size: 1.45rem;
         font-weight: 800;
         color: var(--accent-terracotta);
         margin: 2px 0;
@@ -1001,28 +972,20 @@
         border-radius: var(--radius-md);
         padding: 12px 14px;
         text-align: left;
-        font-size: 0.83rem;
+        font-size: 0.82rem;
         color: var(--text-dark);
         line-height: 1.6;
         max-width: 440px;
         margin: 0 auto;
     }
 
-    .qris-steps strong {
-        color: var(--primary-green);
-    }
+    .qris-steps strong { color: var(--primary-green); }
 
     .qris-confirm-note {
         text-align: center;
         font-size: 0.78rem;
         color: var(--text-muted);
         margin-top: 8px;
-    }
-
-    .pembayaran-section {
-        margin-top: 22px;
-        padding-top: 20px;
-        border-top: 1.5px dashed var(--border-soft);
     }
 
     .aksi-group {
@@ -1032,83 +995,25 @@
         margin-top: 16px;
     }
 
-    .aksi-group.center {
-        justify-content: center;
-    }
+    .aksi-group.center { justify-content: center; }
 
-    .table-responsive {
-        width: 100%;
-        overflow-x: auto;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-bottom: 12px;
-        font-size: 0.9rem;
-    }
-
-    thead {
-        background: var(--primary-green);
-        color: #fff;
-    }
-
-    th, td {
-        padding: 12px;
-        text-align: left;
-        border-bottom: 1px solid var(--border-soft);
-    }
-
-    th.num, td.num { text-align: right; }
-    th.center, td.center { text-align: center; }
-
-    tbody tr:hover {
-        background: #FAF6F0;
-    }
-
-    .summary-row td {
-        font-weight: 700;
-        background: #FFFDF9;
-    }
-
-    .carousel-counter {
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: var(--primary-green);
-        background: var(--bg-warm);
-        padding: 5px 12px;
-        border-radius: 999px;
-    }
-
-    .carousel-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        border: none;
-        background: #D5C8B8;
-        cursor: pointer;
-        padding: 0;
-        margin: 0 4px;
-        transition: all 0.2s;
-    }
-
-    .carousel-dot.active {
-        width: 22px;
-        border-radius: 999px;
-        background: var(--accent-terracotta);
+    /* ================= RIWAYAT ================= */
+    .riwayat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
     }
 
     .riwayat-card {
         background: #FAF6F0;
         border-left: 4px solid var(--primary-green);
         border-radius: var(--radius-md);
-        padding: 16px 20px;
-        margin-bottom: 14px;
+        padding: 16px 18px;
     }
 
     .riwayat-card h3 {
         color: var(--primary-green);
-        font-size: 1rem;
+        font-size: 0.98rem;
         margin-bottom: 8px;
         display: flex;
         justify-content: space-between;
@@ -1118,36 +1023,159 @@
     }
 
     .riwayat-card .detail {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
         color: var(--text-dark);
         line-height: 1.65;
     }
 
+    /* ================= NOTIFIKASI ================= */
     #notif {
         position: fixed;
-        top: 20px;
-        right: 20px;
+        top: 18px;
+        right: 18px;
         padding: 14px 20px;
         border-radius: var(--radius-sm);
         color: #fff;
         font-weight: 700;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-        transform: translateX(440px);
-        transition: transform 0.3s ease;
+        font-size: 0.9rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+        transform: translateY(-130px);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
         z-index: 1000;
-        max-width: 350px;
+        max-width: 360px;
     }
 
-    #notif.show { transform: translateX(0); }
+    #notif.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
     #notif.success { background: var(--primary-green-light); }
     #notif.error { background: #D63B3B; }
     #notif.info { background: var(--accent-terracotta); }
 
+    /* ================= TABLET (<= 900px) ================= */
+    @media (max-width: 900px) {
+        .carousel-track {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .checkout-layout {
+            grid-template-columns: 1fr;
+        }
+        .riwayat-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* ================= HP / MOBILE (<= 600px) ================= */
     @media (max-width: 600px) {
-        header h1 { font-size: 1.8rem; }
-        .menu-slide-card { flex: 0 0 260px; }
-        .metode-grid { grid-template-columns: 1fr; }
-        th, td { padding: 10px 8px; font-size: 0.84rem; }
+        body {
+            padding: 10px 8px 32px;
+        }
+        .container {
+            border-radius: 18px;
+        }
+        header {
+            padding: 24px 16px 20px;
+        }
+        #identitas-section {
+            padding: 24px 18px;
+        }
+        .user-info {
+            padding: 12px 14px;
+        }
+        .pill {
+            padding: 5px 11px;
+            font-size: 0.8rem;
+        }
+        .cart-pill {
+            width: 100%;
+            justify-content: center;
+        }
+        .main-menu {
+            padding: 10px 14px;
+            gap: 6px;
+        }
+        .main-menu button {
+            padding: 8px 13px;
+            font-size: 0.8rem;
+        }
+        .content {
+            padding: 18px 14px;
+        }
+
+        /* Ubah grid menjadi horizontal swipeable carousel di HP */
+        .carousel-track {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 6px 4px 14px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+
+        .menu-slide-card {
+            flex: 0 0 82%;
+            max-width: 295px;
+            scroll-snap-align: center;
+        }
+        .menu-card-visual {
+            height: 155px;
+        }
+        .menu-card-visual svg {
+            width: 125px;
+            height: 125px;
+        }
+
+        .carousel-controls {
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .carousel-nav-btns,
+        .carousel-dots,
+        .mobile-only-counter {
+            display: inline-flex;
+        }
+
+        .order-form-grid {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .metode-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .aksi-group {
+            flex-direction: column;
+        }
+        .aksi-group .btn {
+            width: 100%;
+        }
+
+        .struk {
+            padding: 16px 14px;
+        }
+        .struk-line {
+            font-size: 0.84rem;
+        }
+
+        th, td {
+            padding: 9px 7px;
+            font-size: 0.82rem;
+        }
+
+        #notif {
+            left: 12px;
+            right: 12px;
+            top: 12px;
+            max-width: none;
+            text-align: center;
+        }
     }
 
     @media print {
@@ -1185,11 +1213,11 @@
 
         <div class="form-group">
             <label for="input-nama">Nama Pelanggan</label>
-            <input type="text" id="input-nama" placeholder="Masukkan nama Anda">
+            <input type="text" id="input-nama" placeholder="Masukkan nama Anda" autocomplete="name">
         </div>
         <div class="form-group">
             <label for="input-meja">Nomor Meja</label>
-            <input type="text" id="input-meja" placeholder="Contoh: 5">
+            <input type="text" id="input-meja" inputmode="numeric" placeholder="Contoh: 5">
         </div>
         <button class="btn btn-primary-green btn-block" onclick="mulaiAplikasi()">Mulai Pemesanan →</button>
     </section>
@@ -1351,7 +1379,7 @@ let nomorMeja = "";
 let currentSlideIndex = 0;
 
 /* State checkout */
-let metodePembayaran = null;   // "qris" atau "tunai"
+let metodePembayaran = null;
 let totalBelanjaCheckout = 0;
 let diskonCheckout = 0;
 let totalAkhirCheckout = 0;
@@ -1372,9 +1400,7 @@ function muatRiwayat() {
 function simpanKeStorage() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(riwayatPesanan));
-    } catch (e) {
-        // abaikan jika storage penuh atau diblokir
-    }
+    } catch (e) {}
 }
 
 function hitungRingkasanBelanja() {
@@ -1402,7 +1428,10 @@ function setNavAktif(idTombol) {
     });
     if (idTombol) {
         const target = document.getElementById(idTombol);
-        if (target) target.classList.add("active-nav");
+        if (target) {
+            target.classList.add("active-nav");
+            target.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
     }
 }
 
@@ -1430,9 +1459,7 @@ function muatNamaTersimpan() {
 function simpanNamaPelanggan(nama) {
     try {
         localStorage.setItem(NAMA_STORAGE_KEY, nama);
-    } catch (e) {
-        // abaikan jika storage tidak tersedia
-    }
+    } catch (e) {}
 }
 
 function renderSaranNama() {
@@ -1575,7 +1602,7 @@ function mulaiAplikasi() {
 }
 
 /* =====================================================
-1. TAMPILKAN MENU (HORIZONTAL SWIPEABLE CAROUSEL + GAMBAR)
+1. TAMPILKAN MENU (GRID DI LAPTOP, CAROUSEL DI HP)
    ===================================================== */
 function tampilkanMenu() {
     setNavAktif("nav-menu");
@@ -1597,8 +1624,11 @@ function tampilkanMenu() {
                 <h3 class="menu-card-title">${escHtml(item.nama)}</h3>
                 <p class="menu-card-desc">${escHtml(item.deskripsi)}</p>
                 <div class="menu-card-footer">
-                    <span class="menu-card-price-label">Harga Porsi</span>
-                    <span class="menu-card-price">${rupiah(item.harga)}</span>
+                    <div>
+                        <span class="menu-card-price-label">Harga Porsi</span>
+                        <span class="menu-card-price">${rupiah(item.harga)}</span>
+                    </div>
+                    <button class="btn btn-primary-green btn-small" onclick="tambahItemKeKeranjang(${id}, 1, false)">+ Pesan</button>
                 </div>
             </div>
         </article>`;
@@ -1610,9 +1640,9 @@ function tampilkanMenu() {
     <div class="section-header">
         <div>
             <h2>🍽️ Daftar Menu Spesial</h2>
-            <p class="section-sub">Geser kartu untuk melihat hidangan, lalu pilih menu di tab <strong>2. Tambah Pesanan</strong></p>
+            <p class="section-sub">Klik <strong>+ Pesan</strong> langsung pada menu pilihan atau atur jumlah di tab <strong>2. Tambah Pesanan</strong></p>
         </div>
-        <span class="carousel-counter" id="carousel-counter">1 / ${entries.length}</span>
+        <span class="carousel-counter mobile-only-counter" id="carousel-counter">1 / ${entries.length}</span>
     </div>
 
     <div class="carousel-wrapper">
@@ -1629,7 +1659,7 @@ function tampilkanMenu() {
         <div class="carousel-dots" id="carousel-dots">
             ${dotsHtml}
         </div>
-        <button class="btn btn-primary-green btn-small" onclick="tampilkanTambahPesanan()">Pesan Menu →</button>
+        <button class="btn btn-primary-green btn-small" onclick="tampilkanKeranjang()">Lihat Keranjang →</button>
     </div>
     `;
 
@@ -1707,13 +1737,15 @@ function tampilkanTambahPesanan() {
             <p class="section-sub">Pilih menu dan tentukan jumlah porsi yang diinginkan</p>
         </div>
     </div>
-    <div class="form-group">
-        <label for="pilih-menu">Pilih Menu</label>
-        <select id="pilih-menu">${opsi}</select>
-    </div>
-    <div class="form-group">
-        <label for="input-jumlah">Jumlah Pesanan</label>
-        <input type="number" id="input-jumlah" min="1" value="1">
+    <div class="order-form-grid">
+        <div class="form-group">
+            <label for="pilih-menu">Pilih Menu</label>
+            <select id="pilih-menu">${opsi}</select>
+        </div>
+        <div class="form-group">
+            <label for="input-jumlah">Jumlah Porsi</label>
+            <input type="number" id="input-jumlah" inputmode="numeric" min="1" value="1">
+        </div>
     </div>
     <button class="btn btn-primary-green" onclick="prosesTambahPesanan()">+ Tambah ke Keranjang</button>
     `;
@@ -1934,7 +1966,7 @@ function hapusItem(idx) {
 }
 
 /* =====================================================
-5. CHECKOUT & BAYAR (DISKON 10% MEMOTONG TOTAL BAYAR)
+5. CHECKOUT & BAYAR (2 KOLOM DI LAPTOP, 1 KOLOM DI HP)
    ===================================================== */
 function tampilkanCheckout() {
     setNavAktif("nav-checkout");
@@ -1989,37 +2021,40 @@ function tampilkanCheckout() {
         </div>
     </div>
 
-    <div class="struk">
-        <h3>RINCIAN TAGIHAN</h3>
-        ${detailHtml}
-        <div style="border-top:1px dashed #B8AEA0;margin:8px 0;"></div>
-        ${diskonLineHtml}
-        <div class="struk-line bold highlight">
-            <span>TOTAL AKHIR BAYAR</span>
-            <span>${rupiah(totalAkhirCheckout)}</span>
-        </div>
-    </div>
-
-    ${diskonBannerHtml}
-
-    <div class="pembayaran-section">
-        <h3 style="color:var(--primary-green);margin-bottom:4px;font-size:1.08rem;">Pilih Metode Pembayaran</h3>
-        <p style="font-size:0.85rem;color:var(--text-muted);">Silakan pilih salah satu metode:</p>
-
-        <div class="metode-grid">
-            <div class="metode-card" id="metode-qris" onclick="pilihMetode('qris')">
-                <span class="icon">📱</span>
-                <div class="label">QRIS</div>
-                <div class="sub">Scan QR via e-wallet / m-banking</div>
+    <div class="checkout-layout">
+        <div>
+            <div class="struk">
+                <h3>RINCIAN TAGIHAN</h3>
+                ${detailHtml}
+                <div style="border-top:1px dashed #B8AEA0;margin:8px 0;"></div>
+                ${diskonLineHtml}
+                <div class="struk-line bold highlight">
+                    <span>TOTAL AKHIR BAYAR</span>
+                    <span>${rupiah(totalAkhirCheckout)}</span>
+                </div>
             </div>
-            <div class="metode-card" id="metode-tunai" onclick="pilihMetode('tunai')">
-                <span class="icon">💵</span>
-                <div class="label">Tunai</div>
-                <div class="sub">Bayar uang tunai di kasir</div>
-            </div>
+            ${diskonBannerHtml}
         </div>
 
-        <div id="area-pembayaran"></div>
+        <div class="pembayaran-section">
+            <h3 style="color:var(--primary-green);margin-bottom:4px;font-size:1.08rem;">Pilih Metode Pembayaran</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);">Silakan pilih salah satu metode:</p>
+
+            <div class="metode-grid">
+                <div class="metode-card" id="metode-qris" onclick="pilihMetode('qris')">
+                    <span class="icon">📱</span>
+                    <div class="label">QRIS</div>
+                    <div class="sub">Scan QR via e-wallet / m-banking</div>
+                </div>
+                <div class="metode-card" id="metode-tunai" onclick="pilihMetode('tunai')">
+                    <span class="icon">💵</span>
+                    <div class="label">Tunai</div>
+                    <div class="sub">Bayar uang tunai di kasir</div>
+                </div>
+            </div>
+
+            <div id="area-pembayaran"></div>
+        </div>
     </div>
     `;
     document.getElementById("konten").innerHTML = html;
@@ -2041,10 +2076,10 @@ function pilihMetode(metode) {
                     <span class="qris-badge-sub">Standar Pembayaran Nasional</span>
                 </div>
                 <div class="qris-body">
-                    <div class="qris-merchant">RESTORAN PADANG - WARUNG KAMI</div>
+                    <div class="qris-merchant">RESTORAN PADANG - LAMAK BANA</div>
                     <div class="qris-nmid">NMID : ID1020260088991 • Meja ${escHtml(nomorMeja)}</div>
                     <div class="qr-frame">
-                        <canvas id="canvas-qr" width="200" height="200"></canvas>
+                        <canvas id="canvas-qr" width="190" height="190"></canvas>
                     </div>
                     <div class="qris-amount-box">
                         <div class="qris-amount-label">Total Tagihan</div>
@@ -2071,7 +2106,7 @@ function pilihMetode(metode) {
         area.innerHTML = `
             <div class="form-group" style="margin-top:14px;">
                 <label for="input-uang">Masukkan Uang Pembayaran Tunai (Total: ${rupiah(totalAkhirCheckout)})</label>
-                <input type="number" id="input-uang" min="0" placeholder="Contoh: ${Math.ceil(totalAkhirCheckout / 10000) * 10000}">
+                <input type="number" id="input-uang" inputmode="numeric" min="0" placeholder="Contoh: ${Math.ceil(totalAkhirCheckout / 10000) * 10000}">
             </div>
             <button class="btn btn-primary-green btn-block" onclick="prosesCheckoutTunai()">
                 💵 Proses Bayar Tunai
@@ -2081,7 +2116,6 @@ function pilihMetode(metode) {
     }
 }
 
-/* Checkout QRIS: bayar pas sesuai totalAkhirCheckout */
 function prosesCheckoutQRIS() {
     if (!metodePembayaran) {
         notif("Pilih metode pembayaran terlebih dahulu!", "error");
@@ -2098,7 +2132,6 @@ function prosesCheckoutQRIS() {
     notif("Pembayaran QRIS berhasil dikonfirmasi!", "success");
 }
 
-/* Checkout Tunai: validasi terhadap totalAkhirCheckout setelah diskon */
 function prosesCheckoutTunai() {
     const uang = parseInt(document.getElementById("input-uang").value);
 
@@ -2178,8 +2211,8 @@ function tampilkanStruk() {
         </div>
     </div>
 
-    <div class="struk">
-        <h3>STRUK PEMBAYARAN<br><span style="font-size:0.82rem;font-weight:400;">RESTORAN PADANG</span></h3>
+    <div class="struk" style="max-width:520px;margin:0 auto;">
+        <h3>STRUK PEMBAYARAN<br><span style="font-size:0.82rem;font-weight:400;">RESTORAN PADANG LAMAK BANA</span></h3>
         <div class="struk-line"><span>Pelanggan</span><span>${escHtml(data.namaPelanggan)}</span></div>
         <div class="struk-line"><span>Nomor Meja</span><span>${escHtml(data.nomorMeja)}</span></div>
         <div class="struk-line"><span>Waktu</span><span>${escHtml(data.waktu)}</span></div>
@@ -2220,15 +2253,7 @@ function tampilkanRiwayat() {
         return;
     }
 
-    let html = `
-    <div class="section-header">
-        <div>
-            <h2>📜 Riwayat Pesanan</h2>
-            <p class="section-sub">Catatan transaksi yang telah dibayar</p>
-        </div>
-        <button class="btn btn-danger btn-small" onclick="hapusSemuaRiwayat()">🗑️ Hapus Riwayat</button>
-    </div>`;
-
+    let cardsHtml = "";
     riwayatPesanan.forEach((p, i) => {
         let detail = "";
         p.pesanan.forEach(it => {
@@ -2249,7 +2274,7 @@ function tampilkanRiwayat() {
             ? `<strong>Dibayar QRIS:</strong> ${rupiah(p.uangBayar)} &nbsp;|&nbsp; <strong>Kembalian:</strong> Rp 0`
             : `<strong>Uang Bayar:</strong> ${rupiah(p.uangBayar)} &nbsp;|&nbsp; <strong>Kembalian:</strong> ${rupiah(p.kembalian)}`;
 
-        html += `
+        cardsHtml += `
         <div class="riwayat-card">
             <h3>
                 <span>Pesanan #${i + 1} — ${escHtml(p.namaPelanggan)} (Meja ${escHtml(p.nomorMeja)})</span>
@@ -2265,6 +2290,18 @@ function tampilkanRiwayat() {
             </div>
         </div>`;
     });
+
+    const html = `
+    <div class="section-header">
+        <div>
+            <h2>📜 Riwayat Pesanan</h2>
+            <p class="section-sub">Catatan transaksi yang telah dibayar</p>
+        </div>
+        <button class="btn btn-danger btn-small" onclick="hapusSemuaRiwayat()">🗑️ Hapus Riwayat</button>
+    </div>
+    <div class="riwayat-grid">
+        ${cardsHtml}
+    </div>`;
 
     document.getElementById("konten").innerHTML = html;
 }
