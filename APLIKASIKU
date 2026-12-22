@@ -1,0 +1,74 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # agar bisa membuat Release
+
+env:
+  APP_NAME: "Aplikasiku"               # ganti dengan nama aplikasi
+  APP_ID: "com.contoh.aplikasiku"      # ganti, huruf kecil tanpa spasi
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Salin file web ke folder www
+        run: |
+          mkdir -p www
+          rsync -a --exclude .git --exclude .github --exclude www \
+            --exclude node_modules --exclude android --exclude assets/logo.png \
+            --exclude 'package*.json' --exclude 'capacitor.config.*' ./ www/
+
+      - name: Pasang Capacitor
+        run: |
+          [ -f package.json ] || npm init -y
+          npm install @capacitor/core@8 @capacitor/android@8
+          npm install -D @capacitor/cli@8
+
+      - name: Buat proyek Android
+        run: |
+          rm -f capacitor.config.*
+          printf '{"appId":"%s","appName":"%s","webDir":"www"}\n' "$APP_ID" "$APP_NAME" > capacitor.config.json
+          rm -rf android
+          npx cap add android
+
+      - name: Buat ikon dari logo.png
+        run: |
+          if [ -f logo.png ]; then
+            mkdir -p assets
+            cp logo.png assets/logo.png
+            npm install -D @capacitor/assets
+            npx capacitor-assets generate --android
+          fi
+
+      - name: Build APK
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../aplikasi.apk
+
+      - name: Terbitkan di Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}-${{ github.run_attempt }}" aplikasi.apk \
+            --title "APK build ${{ github.run_number }}" \
+            --notes "Dibuat otomatis oleh GitHub Actions." \
+            --target "${{ github.sha }}"
